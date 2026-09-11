@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bacteriology Unit — Urine Culture & Sensitivity</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-nav-shell">
+  <!-- Main App Header (Hidden on Print) -->
+  <header class="app-header">
+    <div class="brand-section">
+      <div class="brand-icon" aria-hidden="true">BU</div>
+      <div class="brand-titles">
+        <h1>Bacteriology Unit</h1>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <button id="btn-export-docx" class="btn btn-primary" title="Download Word (.docx) matching official template">
+        Export Word
+      </button>
+      <button id="btn-print-report" class="btn btn-secondary" title="Print directly or save as PDF">
+        Print
+      </button>
+      <button id="btn-database-toggle" class="btn btn-secondary header-db-btn" title="Open laboratory database">
+        Laboratory Database
+        <span class="tab-count" id="antibiotic-count-badge">45</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs (Hidden on Print) -->
+  <nav class="tabs-container" aria-label="Report steps">
+    <button type="button" class="tab-btn active" data-tab="report-tab" aria-current="step">
+      <span class="tab-step" aria-hidden="true">1</span> Report Form
+    </button>
+    <button type="button" class="tab-btn" data-tab="preview-tab">
+      <span class="tab-step" aria-hidden="true">2</span> Paper Preview
+    </button>
+  </nav>
+  </div>
+
+  <!-- Main Container -->
+  <main class="main-content">
+
+    <!-- TAB 1: CULTURE REPORT GENERATOR -->
+    <div id="report-tab-content" class="tab-content">
+      
+      <!-- Patient & Specimen Information Card (Section 2) -->
+      <section class="card patient-info-card">
+        <div class="card-heading-row">
+          <h2 style="font-size: 1.1rem; color: #1e3a8a; display: flex; align-items: center; gap: 0.5rem; margin: 0;">
+            <span>👤</span> Patient &amp; Specimen Information
+          </h2>
+          <div class="card-heading-actions">
+            <span>Section 2 of official report</span>
+            <button type="button" id="btn-reset-form" class="btn btn-secondary btn-sm" title="Clear current form">Clear Form</button>
+          </div>
+        </div>
+
+        <div class="form-grid-patient">
+          <!-- Patient Name with Title/Prefix Dropdown -->
+          <div class="field-group">
+            <label for="input-patient-name">Patient Name</label>
+            <div class="input-prefix-group">
+              <select id="input-patient-title" class="input-text prefix-select" title="Patient Title / Prefix">
+                <option value="الآنسة/">الآنسة /</option>
+                <option value="الاستاذ/">الاستاذ /</option>
+                <option value="الاستاذة/">الاستاذة /</option>
+                <option value="الطفل/">الطفل /</option>
+                <option value="الطفلة/">الطفلة /</option>
+                <option value="الحاج/">الحاج /</option>
+                <option value="الحاجة/">الحاجة /</option>
+                <option value="MR">MR</option>
+                <option value="Mrs.">Mrs.</option>
+                <option value="Miss">Miss</option>
+                <option value="Ms.">Ms.</option>
+                <option value="">بدون لقب</option>
+              </select>
+              <input type="text" id="input-patient-name" class="input-text prefix-input" placeholder="Enter patient name">
+            </div>
+            <span class="field-hint">Prefix &amp; patient name</span>
+          </div>
+
+          <!-- Age & Sex -->
+          <div class="field-group">
+            <label>Age &amp; Sex</label>
+            <div class="age-sex-group">
+              <input type="text" id="input-patient-age" class="input-text age-input" placeholder="e.g. 20">
+              <select id="input-patient-age-unit" class="input-text age-unit-select" title="Age Unit">
+                <option value="Years" selected>Years</option>
+                <option value="Months">Months</option>
+                <option value="Days">Days</option>
+              </select>
+              <select id="input-patient-sex" class="input-text sex-select" title="Sex / Gender">
+                <option value="Female" selected>Female</option>
+                <option value="Male">Male</option>
+              </select>
+            </div>
+            <span class="field-hint">e.g. 20 Years, Female</span>
+          </div>
+
+          <!-- Referred By with Doctor Prefix Dropdown -->
+          <div class="field-group">
+            <label for="input-doctor-name">Referred By</label>
+            <div class="input-prefix-group">
+              <select id="input-doctor-title" class="input-text prefix-select" title="Doctor Title">
+                <option value="الأستاذ الدكتور/" selected>الأستاذ الدكتور /</option>
+                <option value="الأستاذة الدكتورة/">الأستاذة الدكتورة /</option>
+                <option value="الدكتور/">الدكتور /</option>
+                <option value="الدكتورة/">الدكتورة /</option>
+                <option value="Prof. Dr.">Prof. Dr.</option>
+                <option value="Dr.">Dr.</option>
+                <option value="">بدون لقب</option>
+              </select>
+              <input type="text" id="input-doctor-name" class="input-text prefix-input" placeholder="Doctor's name (optional)">
+            </div>
+            <span class="field-hint">e.g. الأستاذ الدكتور/</span>
+          </div>
+
+          <!-- Date of Sampling -->
+          <div class="field-group">
+            <label for="input-date-sampling">Date of Sampling</label>
+            <input type="date" id="input-date-sampling" class="input-text">
+            <span class="field-hint">Sample collection date (defaults to today)</span>
+          </div>
+
+          <!-- Lab Code No. -->
+          <div class="field-group">
+            <label for="input-lab-code">Lab. Code No.</label>
+            <input type="text" id="input-lab-code" class="input-text" placeholder="e.g. 790370/2137039/9/2026">
+            <span class="field-hint">Laboratory specimen reference code</span>
+          </div>
+
+          <!-- Date of Report -->
+          <div class="field-group">
+            <label for="input-date-report">Date of Report</label>
+            <input type="date" id="input-date-report" class="input-text">
+            <span class="field-hint">Report issue date (defaults to today)</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Specimen & Patient Findings Card -->
+      <section class="card specimen-header-card">
+        <h2 style="font-size: 1.1rem; color: #1e3a8a; display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem;">
+          <span>📋</span> 2- Urine Culture & Sensitivity Findings
+        </h2>
+
+        <div class="form-grid-3">
+          <!-- Bacterial Count -->
+          <div class="field-group">
+            <label for="input-bacterial-count">2A- Bacterial Count</label>
+            <input type="text" id="input-bacterial-count" class="input-text" 
+                   value=">105 organisms/ml of the same species" 
+                   placeholder="e.g. >105 organisms/ml of the same species"
+                   list="bacterial-count-options">
+            <datalist id="bacterial-count-options">
+              <option value=">105 organisms/ml of the same species">
+              <option value="104 - 105 organisms/ml of the same species">
+              <option value="<104 organisms/ml (Non-significant bacteriuria)">
+            </datalist>
+            <span class="field-hint">Paragraph 2A text</span>
+          </div>
+
+          <!-- Organism Revealed -->
+          <div class="field-group">
+            <label for="input-organism">2B- Culture Revealed Growth Of</label>
+            <div class="autocomplete-wrapper">
+              <input type="text" id="input-organism" class="input-text" 
+                     placeholder="Type organism (e.g. E. coli, Escherichia coli...)"
+                     autocomplete="off">
+              <div id="organism-dropdown" class="autocomplete-dropdown"></div>
+            </div>
+            <span class="field-hint">Scientific organism name (italicized in report)</span>
+          </div>
+
+          <!-- Sensitivity Guideline Standard -->
+          <div class="field-group">
+            <label for="input-standard">* Sensitivity According To</label>
+            <input type="text" id="input-standard" class="input-text" 
+                   value="" 
+                   placeholder="Leave empty to omit, or enter CLSI"
+                   list="standard-options">
+            <datalist id="standard-options">
+              <option value="CLSI">
+              <option value="CLSI (M100)">
+              <option value="EUCAST">
+            </datalist>
+            <span class="field-hint">Omitted from document if left empty</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Antibiotic Sensitivity Table Card -->
+      <section class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+          <div>
+            <h2 style="font-size: 1.1rem; color: #1e293b;">Antibiotic Susceptibility Testing</h2>
+            <p style="font-size: 0.8rem; color: var(--text-muted);">
+              Type in column 1 (e.g. "L" or "cip"). Empty rows are automatically omitted from the final document and printout.
+            </p>
+          </div>
+        </div>
+
+        <div id="interactive-report-form">
+          <!-- Column Titles Bar -->
+          <div class="table-header-row">
+            <div>Generic Name (Scientific Name)</div>
+            <div>Trade Name (Commercial Name) — Egyptian Market</div>
+            <div style="text-align: right;">Actions</div>
+          </div>
+
+          <!-- 1. Sensitive To Section -->
+          <div class="sensitivity-section section-sensitive">
+            <div class="section-header">
+              <div class="section-header-left">
+                <span>Sensitive to</span>
+                <span class="badge">Potency Order</span>
+              </div>
+              <div class="section-header-right">
+                <span style="font-size: 0.75rem; font-weight: normal; opacity: 0.85;">(Listed by in-vitro potency)</span>
+              </div>
+            </div>
+            <div id="sensitive-rows" class="antibiotic-rows-container">
+              <!-- Dynamically populated rows -->
+            </div>
+            <div class="add-row-bar">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="addAntibioticRow('sensitive')">
+                <span>➕</span> Add Sensitive Antibiotic
+              </button>
+            </div>
+          </div>
+
+          <!-- 2. Intermediate To Section -->
+          <div class="sensitivity-section section-intermediate">
+            <div class="section-header">
+              <div class="section-header-left">
+                <span>Intermediate to</span>
+                <span class="badge">Alphabetical</span>
+              </div>
+              <div class="section-header-right">
+                <button type="button" class="btn btn-secondary btn-sm btn-sort" onclick="sortSectionAlphabetical('intermediate')" title="Sort section alphabetically A-Z">
+                  <span>🔤</span> Sort A–Z
+                </button>
+              </div>
+            </div>
+            <div id="intermediate-rows" class="antibiotic-rows-container">
+              <!-- Dynamically populated rows -->
+            </div>
+            <div class="add-row-bar">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="addAntibioticRow('intermediate')">
+                <span>➕</span> Add Intermediate Antibiotic
+              </button>
+            </div>
+          </div>
+
+          <!-- 3. Resistant To Section -->
+          <div class="sensitivity-section section-resistant">
+            <div class="section-header">
+              <div class="section-header-left">
+                <span>Resistant to</span>
+                <span class="badge">Alphabetical</span>
+              </div>
+              <div class="section-header-right">
+                <button type="button" class="btn btn-secondary btn-sm btn-sort" onclick="sortSectionAlphabetical('resistant')" title="Sort section alphabetically A-Z">
+                  <span>🔤</span> Sort A–Z
+                </button>
+              </div>
+            </div>
+            <div id="resistant-rows" class="antibiotic-rows-container">
+              <!-- Dynamically populated rows -->
+            </div>
+            <div class="add-row-bar">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="addAntibioticRow('resistant')">
+                <span>➕</span> Add Resistant Antibiotic
+              </button>
+            </div>
+          </div>
+
+          <!-- Comment Section -->
+          <div style="margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border-light);">
+            <!-- Optional Comment Field: Strictly Under N.B. -->
+            <div class="field-group" style="margin-bottom: 0.5rem;">
+              <label for="input-comment">
+                <strong>Comment:</strong> (Placed directly <u>UNDER N.B.</u> footnotes — omitted if empty)
+              </label>
+              <textarea id="input-comment" class="input-text" rows="3" 
+                        placeholder="e.g. This is a case of bacteruria without significant pyuria. It has to be mentioned that, if the urine sample was properly collected..."></textarea>
+              <span class="field-hint">If left empty, no comment section will be added to the Word document or printout.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- TAB 2: OFFICIAL PAPER PREVIEW (Exact match to Word template) -->
+    <div id="preview-tab-content" class="tab-content" style="display: none;">
+      <div class="preview-actions-bar">
+        <button type="button" class="btn btn-primary" onclick="handleExportDocx()">
+          <span>📥</span> Download Official Word Document (.docx)
+        </button>
+        <button type="button" class="btn btn-secondary" onclick="window.print()">
+          <span>🖨️</span> Print Page / Save as PDF
+        </button>
+        <button type="button" class="btn btn-secondary" onclick="openTemplateModal()">
+          <span>⚙️</span> Edit Template Labels
+        </button>
+        <button type="button" class="btn btn-secondary" onclick="switchTab('report-tab')">
+          <span>✏️</span> Back to Editing Form
+        </button>
+      </div>
+
+      <!-- Sheet Container matching official template -->
+      <div class="official-paper-sheet" id="official-paper-sheet">
+        <div class="doc-header-divider" id="preview-doc-divider"></div>
+        <!-- Section 1: Top Doctor Header (Stationery) -->
+        <div id="preview-doctor-header" class="official-doctor-header">
+          <div class="doctor-header-col doctor-header-left">
+            <div class="doc-header-line-1" id="preview-doc-left-1">مدير فرع الزقازيق</div>
+            <div class="doc-header-line-2" id="preview-doc-left-2">أ.د./ حسام الشرقاوي</div>
+            <div class="doc-header-line-3" id="preview-doc-left-3">أستاذ الميكروبيولوجيا والمناعة</div>
+          </div>
+          <div class="doctor-header-col doctor-header-right">
+            <div class="doc-header-line-1" id="preview-doc-right-1">وحدة الميكروبيولوجيا والمناعة</div>
+            <div class="doc-header-line-2" id="preview-doc-right-2">أ.د./ امل عطا</div>
+            <div class="doc-header-line-3" id="preview-doc-right-3">أستاذ الميكروبيولوجيا والمناعة</div>
+          </div>
+        </div>
+        <!-- Section 2: Patient & Customer Information Block -->
+        <div class="official-patient-block" id="preview-patient-block">
+          <div class="patient-grid">
+            <div class="patient-col">
+              <div class="patient-row">
+                <span class="patient-label">Name</span>
+                <span class="patient-sep">:</span>
+                <span class="patient-value" id="preview-patient-name-val"></span>
+              </div>
+              <div class="patient-row">
+                <span class="patient-label">Referred By</span>
+                <span class="patient-sep">:</span>
+                <span class="patient-value" id="preview-patient-referred-val"></span>
+              </div>
+              <div class="patient-row">
+                <span class="patient-label">Lab. Code No.</span>
+                <span class="patient-sep">:</span>
+                <span class="patient-value" id="preview-patient-labcode-val"></span>
+              </div>
+            </div>
+            <div class="patient-col">
+              <div class="patient-row">
+                <span class="patient-label">Age &amp; Sex</span>
+                <span class="patient-sep">:</span>
+                <span class="patient-value" id="preview-patient-agesex-val"></span>
+              </div>
+              <div class="patient-row">
+                <span class="patient-label">Date of Sampling</span>
+                <span class="patient-sep">:</span>
+                <span class="patient-value" id="preview-patient-datesampling-val"></span>
+              </div>
+              <div class="patient-row">
+                <span class="patient-label">Date of Report</span>
+                <span class="patient-sep">:</span>
+                <span class="patient-value" id="preview-patient-datereport-val"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Official Logo Header -->
+        <div class="official-logo-wrapper">
+          <img src="header_logo.png" alt="Bacteriology Unit" class="official-header-img" id="preview-header-img">
+          <div id="preview-header-unit-custom" class="official-header-box" style="display: none;"></div>
+        </div>
+
+        <div class="official-title" id="preview-official-title">2- Urine Culture & Sensitivity:</div>
+        <div class="official-subtitle-line" id="preview-line-2a">
+          <span id="preview-lbl-2a">2A- The bacterial count is </span><span id="preview-count-val">&gt;10<sup>5</sup> organisms/ml of the same species</span>
+        </div>
+        <div class="official-subtitle-line" id="preview-line-2b">
+          <span id="preview-lbl-2b-prefix">2B- Culture revealed the growth of </span><span id="preview-organism" class="official-organism"></span><span id="preview-lbl-2b-suffix">, which is:</span>
+        </div>
+        <div class="official-subtitle-line" id="preview-line-sensitivity">
+          <span id="preview-lbl-sens-prefix">* Sensitivity according to </span><span id="preview-standard">CLSI</span><span id="preview-lbl-sens-suffix"> :-</span>
+        </div>
+
+        <!-- Official 2-Column Table -->
+        <table class="official-table">
+          <colgroup>
+            <col class="col-generic">
+            <col class="col-trade">
+          </colgroup>
+          <thead>
+            <tr>
+              <th class="col-generic" id="preview-col-generic">Generic Name <strong>(Scientific Name)</strong></th>
+              <th class="col-trade" id="preview-col-trade">Trade Name <strong>(Commercial Name)</strong></th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Sensitive -->
+            <tr class="section-row">
+              <td colspan="2" id="preview-lbl-sensitive"><span>Sensitive to</span></td>
+            </tr>
+          </tbody>
+          <tbody id="preview-sensitive-body"></tbody>
+
+          <tbody>
+            <!-- Intermediate -->
+            <tr class="section-row">
+              <td colspan="2" id="preview-lbl-intermediate"><span>Intermediate to</span></td>
+            </tr>
+          </tbody>
+          <tbody id="preview-intermediate-body"></tbody>
+
+          <tbody>
+            <!-- Resistant -->
+            <tr class="section-row">
+              <td colspan="2" id="preview-lbl-resistant"><span>Resistant to</span></td>
+            </tr>
+          </tbody>
+          <tbody id="preview-resistant-body"></tbody>
+        </table>
+
+        <!-- Official Footnotes -->
+        <div class="official-footnotes" id="preview-footnotes">
+          <p id="preview-fn-1"><strong>N.B.: 1– </strong>Commercial names are listed alphabetically according to pharmaceutical Egyptian market, so far.</p>
+          <p id="preview-fn-2" style="margin-left: 1.5rem;">2–Intermediate &amp; resistant antibiotics are listed alphabetically.</p>
+        </div>
+
+        <!-- Optional Comment (Placed strictly UNDER N.B. Footnotes) -->
+        <div id="preview-comment-container" class="official-comment-container" style="display: none;">
+          <p><strong>Comment: </strong><span id="preview-comment-text"></span></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: LABORATORY DATABASE MANAGER -->
+    <div id="db-tab-content" class="tab-content" style="display: none;">
+      <section class="card">
+        <div class="db-manager-header">
+          <div>
+            <h2 style="font-size: 1.2rem; color: #1e3a8a;">Laboratory Master Database</h2>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">
+              Manage Egyptian market antibiotics and clinical organisms. All data persists automatically in your browser's local storage and updates autocompletion in real time.
+            </p>
+          </div>
+          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+            <button type="button" class="btn btn-primary btn-sm" id="btn-add-db-item" onclick="openAddCurrentModal()">
+              <span>➕</span> Add New Antibiotic
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="exportDatabaseData()">
+              <span>📥</span> Export Data
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('db-import-file').click()">
+              <span>📤</span> Import Data
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="resetDatabaseToDefault()">
+              <span>↩️</span> Reset Defaults
+            </button>
+            <input type="file" id="db-import-file" accept=".json" style="display: none;" onchange="handleImportDatabase(event)">
+          </div>
+        </div>
+
+        <!-- Subtabs: Antibiotics vs Organisms -->
+        <div class="db-subtabs">
+          <button type="button" id="subtab-btn-antibiotics" class="db-subtab-btn active" onclick="switchDbSubtab('antibiotics')">
+            <span>💊</span> Antibiotics (<span id="subtab-ab-count">45</span>)
+          </button>
+          <button type="button" id="subtab-btn-organisms" class="db-subtab-btn" onclick="switchDbSubtab('organisms')">
+            <span>🦠</span> Organisms / Pathogens (<span id="subtab-org-count">23</span>)
+          </button>
+        </div>
+
+        <!-- Section 1: Antibiotics View -->
+        <div id="db-antibiotics-view">
+          <div style="margin-bottom: 1rem;">
+            <input type="text" id="db-search-input" class="input-text db-search-input" 
+                   placeholder="Search generic names or Egyptian commercial brands..."
+                   oninput="filterAntibioticsTable(this.value)">
+          </div>
+
+          <div style="overflow-x: auto;">
+            <table class="db-table">
+              <thead>
+                <tr>
+                  <th style="width: 25%;">Generic / Scientific Name</th>
+                  <th style="width: 20%;">Category / Class</th>
+                  <th style="width: 45%;">Egyptian Trade / Commercial Names</th>
+                  <th style="width: 10%; text-align: right;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="db-table-body">
+                <!-- Dynamically rendered -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Section 2: Organisms View -->
+        <div id="db-organisms-view" style="display: none;">
+          <div style="margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;">
+            <input type="text" id="db-org-search-input" class="input-text db-search-input" 
+                   placeholder="Search organism names or classifications..."
+                   oninput="filterOrganismsTable(this.value)">
+            <button type="button" class="btn btn-primary btn-sm" onclick="openAddOrganismModal()">
+              <span>➕</span> Add New Organism
+            </button>
+          </div>
+
+          <div style="overflow-x: auto;">
+            <table class="db-table">
+              <thead>
+                <tr>
+                  <th style="width: 45%;">Organism / Scientific Name</th>
+                  <th style="width: 40%;">Category / Classification</th>
+                  <th style="width: 15%; text-align: right;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="db-org-table-body">
+                <!-- Dynamically rendered -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- PRINT ONLY CONTAINER (Active exclusively during browser print) -->
+  <div class="print-only-container">
+    <div class="official-paper-sheet">
+      <div class="doc-header-divider" id="print-doc-divider"></div>
+      <!-- Section 1: Top Doctor Header (Stationery) -->
+      <div id="print-doctor-header" class="official-doctor-header">
+        <div class="doctor-header-col doctor-header-left">
+          <div class="doc-header-line-1" id="print-doc-left-1">مدير فرع الزقازيق</div>
+          <div class="doc-header-line-2" id="print-doc-left-2">أ.د./ حسام الشرقاوي</div>
+          <div class="doc-header-line-3" id="print-doc-left-3">أستاذ الميكروبيولوجيا والمناعة</div>
+        </div>
+        <div class="doctor-header-col doctor-header-right">
+          <div class="doc-header-line-1" id="print-doc-right-1">وحدة الميكروبيولوجيا والمناعة</div>
+          <div class="doc-header-line-2" id="print-doc-right-2">أ.د./ امل عطا</div>
+          <div class="doc-header-line-3" id="print-doc-right-3">أستاذ الميكروبيولوجيا والمناعة</div>
+        </div>
+      </div>
+      <!-- Section 2: Patient & Customer Information Block -->
+      <div class="official-patient-block" id="print-patient-block">
+        <div class="patient-grid">
+          <div class="patient-col">
+            <div class="patient-row">
+              <span class="patient-label">Name</span>
+              <span class="patient-sep">:</span>
+              <span class="patient-value" id="print-patient-name-val"></span>
+            </div>
+            <div class="patient-row">
+              <span class="patient-label">Referred By</span>
+              <span class="patient-sep">:</span>
+              <span class="patient-value" id="print-patient-referred-val"></span>
+            </div>
+            <div class="patient-row">
+              <span class="patient-label">Lab. Code No.</span>
+              <span class="patient-sep">:</span>
+              <span class="patient-value" id="print-patient-labcode-val"></span>
+            </div>
+          </div>
+          <div class="patient-col">
+            <div class="patient-row">
+              <span class="patient-label">Age &amp; Sex</span>
+              <span class="patient-sep">:</span>
+              <span class="patient-value" id="print-patient-agesex-val"></span>
+            </div>
+            <div class="patient-row">
+              <span class="patient-label">Date of Sampling</span>
+              <span class="patient-sep">:</span>
+              <span class="patient-value" id="print-patient-datesampling-val"></span>
+            </div>
+            <div class="patient-row">
+              <span class="patient-label">Date of Report</span>
+              <span class="patient-sep">:</span>
+              <span class="patient-value" id="print-patient-datereport-val"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Official Logo Header -->
+      <div class="official-logo-wrapper">
+        <img src="header_logo.png" alt="Bacteriology Unit" class="official-header-img" id="print-header-img">
+        <div id="print-header-unit-custom" class="official-header-box" style="display: none;"></div>
+      </div>
+
+      <div class="official-title" id="print-official-title">2- Urine Culture & Sensitivity:</div>
+      <div class="official-subtitle-line" id="print-line-2a">
+        <span id="print-lbl-2a">2A- The bacterial count is </span><span id="print-count-val">&gt;10<sup>5</sup> organisms/ml of the same species</span>
+      </div>
+      <div class="official-subtitle-line" id="print-line-2b">
+        <span id="print-lbl-2b-prefix">2B- Culture revealed the growth of </span><span id="print-organism" class="official-organism"></span><span id="print-lbl-2b-suffix">, which is:</span>
+      </div>
+      <div class="official-subtitle-line" id="print-line-sensitivity">
+        <span id="print-lbl-sens-prefix">* Sensitivity according to </span><span id="print-standard">CLSI</span><span id="print-lbl-sens-suffix"> :-</span>
+      </div>
+
+      <table class="official-table">
+        <colgroup>
+          <col class="col-generic">
+          <col class="col-trade">
+        </colgroup>
+        <thead>
+          <tr>
+            <th class="col-generic" id="print-col-generic">Generic Name <strong>(Scientific Name)</strong></th>
+            <th class="col-trade" id="print-col-trade">Trade Name <strong>(Commercial Name)</strong></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="section-row">
+            <td colspan="2" id="print-lbl-sensitive"><span>Sensitive to</span></td>
+          </tr>
+        </tbody>
+        <tbody id="print-sensitive-body"></tbody>
+
+        <tbody>
+          <tr class="section-row">
+            <td colspan="2" id="print-lbl-intermediate"><span>Intermediate to</span></td>
+          </tr>
+        </tbody>
+        <tbody id="print-intermediate-body"></tbody>
+
+        <tbody>
+          <tr class="section-row">
+            <td colspan="2" id="print-lbl-resistant"><span>Resistant to</span></td>
+          </tr>
+        </tbody>
+        <tbody id="print-resistant-body"></tbody>
+      </table>
+
+      <div class="official-footnotes" id="print-footnotes">
+        <p id="print-fn-1"><strong>N.B.: 1– </strong>Commercial names are listed alphabetically according to pharmaceutical Egyptian market, so far.</p>
+        <p id="print-fn-2" style="margin-left: 1.5rem;">2–Intermediate &amp; resistant antibiotics are listed alphabetically.</p>
+      </div>
+
+      <!-- Optional Comment (Print) - Strictly Under N.B. Footnotes -->
+      <div id="print-comment-container" class="official-comment-container" style="display: none;">
+        <p><strong>Comment: </strong><span id="print-comment-text"></span></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal for Adding / Editing Antibiotic -->
+  <div id="antibiotic-modal" class="modal-backdrop" style="display: none;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modal-title" style="font-size: 1.1rem; color: #1e293b;">Add Antibiotic</h3>
+        <button type="button" class="btn-icon-only" onclick="closeAntibioticModal()">✕</button>
+      </div>
+
+      <form id="antibiotic-form" onsubmit="handleSaveAntibiotic(event)">
+        <input type="hidden" id="modal-antibiotic-id">
+
+        <div class="field-group" style="margin-bottom: 0.9rem;">
+          <label for="modal-generic">Generic / Scientific Name *</label>
+          <input type="text" id="modal-generic" class="input-text" required placeholder="e.g. Ciprofloxacin">
+        </div>
+
+        <div class="field-group" style="margin-bottom: 0.9rem;">
+          <label for="modal-category">Category / Class</label>
+          <input type="text" id="modal-category" class="input-text" placeholder="e.g. Fluoroquinolones" list="category-options">
+          <datalist id="category-options">
+            <option value="Fluoroquinolones">
+            <option value="Penicillins + BLI">
+            <option value="Cephalosporins (1st Gen)">
+            <option value="Cephalosporins (2nd Gen)">
+            <option value="Cephalosporins (3rd Gen)">
+            <option value="Cephalosporins (4th Gen)">
+            <option value="Carbapenems">
+            <option value="Aminoglycosides">
+            <option value="Urinary Tract Specifics">
+            <option value="Folate Pathway Inhibitors">
+            <option value="Glycopeptides">
+            <option value="Oxazolidinones">
+            <option value="Polymyxins">
+            <option value="Macrolides">
+            <option value="Tetracyclines">
+          </datalist>
+        </div>
+
+        <div class="field-group" style="margin-bottom: 0.9rem;">
+          <label for="modal-trade-names">Egyptian Trade / Commercial Names (comma separated) *</label>
+          <textarea id="modal-trade-names" class="input-text" rows="3" required
+                    placeholder="e.g. Baflox, Cifran, Cipro, Ciprocin, Ciprofar, Miocen, Raniflox, Serviflox"></textarea>
+          <span class="field-hint">Commercial names will be sorted alphabetically according to Egyptian market standards</span>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeAntibioticModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Antibiotic</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal for Adding / Editing Organism -->
+  <div id="organism-modal" class="modal-backdrop" style="display: none;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="organism-modal-title" style="font-size: 1.15rem; color: #1e3a8a;">Add Organism</h3>
+        <button type="button" class="btn-icon-only" onclick="closeOrganismModal()">✕</button>
+      </div>
+
+      <form id="organism-form" onsubmit="handleSaveOrganism(event)">
+        <input type="hidden" id="modal-organism-id">
+
+        <div class="field-group" style="margin-bottom: 1rem;">
+          <label for="modal-organism-name">Organism / Scientific Name *</label>
+          <input type="text" id="modal-organism-name" class="input-text" required 
+                 placeholder="e.g. Escherichia coli, E. coli, Klebsiella pneumoniae...">
+          <span class="field-hint">This name will appear in autocompletion and be italicized in reports</span>
+        </div>
+
+        <div class="field-group" style="margin-bottom: 1.25rem;">
+          <label for="modal-organism-category">Category / Classification</label>
+          <input type="text" id="modal-organism-category" class="input-text" 
+                 placeholder="e.g. Gram-Negative Bacillus" list="organism-category-options">
+          <datalist id="organism-category-options">
+            <option value="Gram-Negative Bacillus">
+            <option value="Gram-Negative Non-Fermenter">
+            <option value="Gram-Positive Coccus">
+            <option value="Gram-Positive Bacillus">
+            <option value="Yeast / Fungus">
+          </datalist>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeOrganismModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Organism</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal for Customizing Template Labels -->
+  <div id="template-modal" class="modal-backdrop" style="display: none;">
+    <div class="modal-content template-modal-content">
+      <div class="modal-header">
+        <div>
+          <h3 style="font-size: 1.15rem; color: #1e3a8a; margin-bottom: 2px;">Customize Report Template</h3>
+          <p style="font-size: 0.8rem; color: var(--text-muted); margin: 0;">
+            Edit the fixed laboratory wording, section titles, and report headers. Saved automatically in your browser's local storage.
+          </p>
+        </div>
+        <button type="button" class="btn-icon-only" onclick="closeTemplateModal()">✕</button>
+      </div>
+
+      <form id="template-form" onsubmit="handleSaveTemplate(event)">
+        <div class="template-form-grid">
+
+          <div class="template-form-section-title">0. Top Doctor Header (Laboratory Stationery)</div>
+          <div class="field-group template-col-span-2">
+            <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; font-weight: 600;">
+              <input type="checkbox" id="tpl-show-doc-header" checked>
+              <span>Display Doctor Header at the top of report &amp; printout</span>
+            </label>
+            <span class="field-hint">Static 2-column header as shown in official laboratory stationery</span>
+          </div>
+          <div class="field-group">
+            <label for="tpl-doc-left-1">Left Side — Branch / Title (Line 1)</label>
+            <input type="text" id="tpl-doc-left-1" class="input-text" dir="rtl" placeholder="مدير فرع الزقازيق">
+          </div>
+          <div class="field-group">
+            <label for="tpl-doc-right-1">Right Side — Title (Line 1)</label>
+            <input type="text" id="tpl-doc-right-1" class="input-text" dir="rtl" placeholder="وحدة الميكروبيولوجيا والمناعة">
+          </div>
+          <div class="field-group">
+            <label for="tpl-doc-left-2">Left Side — Doctor Name (Line 2)</label>
+            <input type="text" id="tpl-doc-left-2" class="input-text" dir="rtl" placeholder="أ.د./ حسام الشرقاوي">
+          </div>
+          <div class="field-group">
+            <label for="tpl-doc-right-2">Right Side — Doctor Name (Line 2)</label>
+            <input type="text" id="tpl-doc-right-2" class="input-text" dir="rtl" placeholder="أ.د./ امل عطا">
+          </div>
+          <div class="field-group">
+            <label for="tpl-doc-left-3">Left Side — Position / Department (Line 3)</label>
+            <input type="text" id="tpl-doc-left-3" class="input-text" dir="rtl" placeholder="أستاذ الميكروبيولوجيا والمناعة">
+          </div>
+          <div class="field-group">
+            <label for="tpl-doc-right-3">Right Side — Position / Department (Line 3)</label>
+            <input type="text" id="tpl-doc-right-3" class="input-text" dir="rtl" placeholder="أستاذ الميكروبيولوجيا والمناعة">
+          </div>
+
+          <div class="template-form-section-title">1. Document Header &amp; Main Title</div>
+          <div class="field-group">
+            <label for="tpl-unit-name">Laboratory Unit / Header Title</label>
+            <input type="text" id="tpl-unit-name" class="input-text" placeholder="Bacteriology Unit">
+            <span class="field-hint">e.g. Bacteriology Unit</span>
+          </div>
+          <div class="field-group">
+            <label for="tpl-report-title">Report Title (Numbered Heading)</label>
+            <input type="text" id="tpl-report-title" class="input-text" placeholder="2- Urine Culture &amp; Sensitivity:">
+            <span class="field-hint">e.g. 2- Urine Culture &amp; Sensitivity:</span>
+          </div>
+
+          <div class="template-form-section-title">2. Findings Statements (2A &amp; 2B)</div>
+          <div class="field-group">
+            <label for="tpl-label-2a">2A Bacterial Count Prefix</label>
+            <input type="text" id="tpl-label-2a" class="input-text" placeholder="2A- The bacterial count is ">
+          </div>
+          <div class="field-group">
+            <label for="tpl-label-2b-prefix">2B Organism Growth Prefix</label>
+            <input type="text" id="tpl-label-2b-prefix" class="input-text" placeholder="2B- Culture revealed the growth of ">
+          </div>
+          <div class="field-group">
+            <label for="tpl-label-2b-suffix">2B Organism Growth Suffix</label>
+            <input type="text" id="tpl-label-2b-suffix" class="input-text" placeholder=", which is:">
+          </div>
+          <div class="field-group">
+            <label for="tpl-sens-prefix">Sensitivity Standard Prefix</label>
+            <input type="text" id="tpl-sens-prefix" class="input-text" placeholder="* Sensitivity according to ">
+          </div>
+
+          <div class="template-form-section-title">3. Sensitivity Table Labels</div>
+          <div class="field-group">
+            <label for="tpl-col-generic">Column 1 Header (Scientific)</label>
+            <input type="text" id="tpl-col-generic" class="input-text" placeholder="Generic Name (Scientific Name)">
+          </div>
+          <div class="field-group">
+            <label for="tpl-col-trade">Column 2 Header (Commercial)</label>
+            <input type="text" id="tpl-col-trade" class="input-text" placeholder="Trade Name (Commercial Name)">
+          </div>
+          <div class="field-group">
+            <label for="tpl-sec-sensitive">Sensitive Section Header</label>
+            <input type="text" id="tpl-sec-sensitive" class="input-text" placeholder="Sensitive to">
+          </div>
+          <div class="field-group">
+            <label for="tpl-sec-intermediate">Intermediate Section Header</label>
+            <input type="text" id="tpl-sec-intermediate" class="input-text" placeholder="Intermediate to">
+          </div>
+          <div class="field-group template-col-span-2">
+            <label for="tpl-sec-resistant">Resistant Section Header</label>
+            <input type="text" id="tpl-sec-resistant" class="input-text" placeholder="Resistant to">
+          </div>
+
+          <div class="template-form-section-title">4. Footnotes &amp; Notes Format</div>
+          <div class="field-group template-col-span-2">
+            <label for="tpl-footnote-1">N.B. Footnote 1 (Egyptian market alphabetical)</label>
+            <input type="text" id="tpl-footnote-1" class="input-text" placeholder="Commercial names are listed alphabetically according to pharmaceutical Egyptian market, so far.">
+          </div>
+          <div class="field-group template-col-span-2">
+            <label for="tpl-footnote-2">N.B. Footnote 2 (Intermediate &amp; resistant alphabetical)</label>
+            <input type="text" id="tpl-footnote-2" class="input-text" placeholder="Intermediate &amp; resistant antibiotics are listed alphabetically.">
+          </div>
+
+        </div>
+
+        <div class="modal-footer" style="justify-content: space-between; margin-top: 1.5rem;">
+          <button type="button" class="btn btn-secondary" onclick="handleRestoreDefaultTemplate()" style="color: #dc2626;">
+            <span>↩️</span> Restore Default Template
+          </button>
+          <div style="display: flex; gap: 0.5rem;">
+            <button type="button" class="btn btn-secondary" onclick="closeTemplateModal()">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Template</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast">
+    <span id="toast-icon">ℹ️</span>
+    <span id="toast-message">Message</span>
+  </div>
+
+  <!-- Scripts -->
+  <script src="docx_builder.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
