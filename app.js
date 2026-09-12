@@ -789,12 +789,18 @@ const DEFAULT_TEMPLATE_CONFIG = {
   footnote2: "Intermediate & resistant antibiotics are listed alphabetically.",
   // Doctor Header (Official Egyptian laboratory stationery)
   showDocHeader: true,
-  docHeaderRight1: "وحدة الميكروبيولوجيا والمناعة",
-  docHeaderRight2: "أ.د./ امل عطا",
-  docHeaderRight3: "أستاذ الميكروبيولوجيا والمناعة",
-  docHeaderLeft1: "مدير فرع الزقازيق",
+  docHeaderRight1: "مدير فرع منيا القمح",
+  docHeaderRight2: "أ.د./ محمد حجاب",
+  docHeaderRight3: "أستاذ الطفيليات الطبية",
+  docHeaderLeft1: "رئيس مجلس الإدارة",
   docHeaderLeft2: "أ.د./ حسام الشرقاوي",
-  docHeaderLeft3: "أستاذ الميكروبيولوجيا والمناعة"
+  docHeaderLeft3: "أستاذ الميكروبيولوجي والمناعة",
+  // Signature block & footer (Official Egyptian laboratory stationery)
+  medicalDirectorLabel: "Medical Director",
+  medicalDirectorName: "D/. Mohamed Hegab",
+  unitConsultantLabel: "Unit Consultant",
+  unitConsultantName: "Dr. / Hosam Elsharkawy",
+  footerAddress: "فرع منيا القمح: شارع سعد زغلول (امام موقف الاتوبيس) - تليفون وفاكس: (+2) 055 3662407 - محمول: (+2) 01065785553"
 };
 
 let templateConfig = { ...DEFAULT_TEMPLATE_CONFIG };
@@ -1629,6 +1635,18 @@ function syncOfficialPaperPreview() {
     const fn2 = document.getElementById(`${prefix}-fn-2`);
     if (fn2) fn2.innerHTML = `2–${escapeHtml(templateConfig.footnote2)}`;
 
+    // Signature block & footer address
+    const mdLabelEl = document.getElementById(`${prefix}-md-label`);
+    if (mdLabelEl) mdLabelEl.textContent = templateConfig.medicalDirectorLabel;
+    const mdNameEl = document.getElementById(`${prefix}-md-name`);
+    if (mdNameEl) mdNameEl.textContent = templateConfig.medicalDirectorName;
+    const ucLabelEl = document.getElementById(`${prefix}-uc-label`);
+    if (ucLabelEl) ucLabelEl.textContent = templateConfig.unitConsultantLabel;
+    const ucNameEl = document.getElementById(`${prefix}-uc-name`);
+    if (ucNameEl) ucNameEl.textContent = templateConfig.unitConsultantName;
+    const footerAddrEl = document.getElementById(`${prefix}-footer-address`);
+    if (footerAddrEl) footerAddrEl.innerHTML = isolatePhoneNumbers(templateConfig.footerAddress);
+
     // Comment
     const commentBox = document.getElementById(`${prefix}-comment-container`);
     const commentTextEl = document.getElementById(`${prefix}-comment-text`);
@@ -1682,6 +1700,14 @@ function openTemplateModal() {
   document.getElementById('tpl-sec-resistant').value = templateConfig.secResistant || '';
   document.getElementById('tpl-footnote-1').value = templateConfig.footnote1 || '';
   document.getElementById('tpl-footnote-2').value = templateConfig.footnote2 || '';
+
+  // Signature block & footer
+  document.getElementById('tpl-md-label').value = templateConfig.medicalDirectorLabel || '';
+  document.getElementById('tpl-md-name').value = templateConfig.medicalDirectorName || '';
+  document.getElementById('tpl-uc-label').value = templateConfig.unitConsultantLabel || '';
+  document.getElementById('tpl-uc-name').value = templateConfig.unitConsultantName || '';
+  document.getElementById('tpl-footer-address').value = templateConfig.footerAddress || '';
+
   document.getElementById('template-modal').style.display = 'flex';
 }
 
@@ -1714,7 +1740,13 @@ function handleSaveTemplate(e) {
     docHeaderRight3: document.getElementById('tpl-doc-right-3')?.value.trim() || DEFAULT_TEMPLATE_CONFIG.docHeaderRight3,
     docHeaderLeft1: document.getElementById('tpl-doc-left-1')?.value.trim() || DEFAULT_TEMPLATE_CONFIG.docHeaderLeft1,
     docHeaderLeft2: document.getElementById('tpl-doc-left-2')?.value.trim() || DEFAULT_TEMPLATE_CONFIG.docHeaderLeft2,
-    docHeaderLeft3: document.getElementById('tpl-doc-left-3')?.value.trim() || DEFAULT_TEMPLATE_CONFIG.docHeaderLeft3
+    docHeaderLeft3: document.getElementById('tpl-doc-left-3')?.value.trim() || DEFAULT_TEMPLATE_CONFIG.docHeaderLeft3,
+    // Signature block & footer
+    medicalDirectorLabel: document.getElementById('tpl-md-label')?.value.trim() || DEFAULT_TEMPLATE_CONFIG.medicalDirectorLabel,
+    medicalDirectorName: document.getElementById('tpl-md-name')?.value.trim() || DEFAULT_TEMPLATE_CONFIG.medicalDirectorName,
+    unitConsultantLabel: document.getElementById('tpl-uc-label')?.value.trim() || DEFAULT_TEMPLATE_CONFIG.unitConsultantLabel,
+    unitConsultantName: document.getElementById('tpl-uc-name')?.value.trim() || DEFAULT_TEMPLATE_CONFIG.unitConsultantName,
+    footerAddress: document.getElementById('tpl-footer-address')?.value.trim() || DEFAULT_TEMPLATE_CONFIG.footerAddress
   };
 
   saveTemplateConfig();
@@ -1728,6 +1760,51 @@ function handleRestoreDefaultTemplate() {
     closeTemplateModal();
     showToast('Template restored to default', 'info');
   }
+}
+
+function exportTemplateData() {
+  const bundle = {
+    appName: "Bacteriology Lab Assistant",
+    type: "template_config",
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    templateConfig
+  };
+  const jsonStr = JSON.stringify(bundle, null, 2);
+  const blob = new Blob([jsonStr], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'bacteriology_report_template.json';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+  showToast('Template exported successfully!', 'success');
+}
+
+function handleImportTemplate(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try {
+      const data = JSON.parse(e.target.result);
+      const imported = (data && typeof data === 'object' && data.templateConfig) ? data.templateConfig : data;
+      if (!imported || typeof imported !== 'object') {
+        showToast('Unrecognized template file format', 'error');
+        return;
+      }
+      templateConfig = { ...DEFAULT_TEMPLATE_CONFIG, ...imported };
+      saveTemplateConfig();
+      openTemplateModal();
+      showToast('Template imported successfully!', 'success');
+    } catch (err) {
+      showToast('Error importing template: ' + err.message, 'error');
+    }
+  };
+  reader.readAsText(file);
 }
 
 /* ----------------------------------------------------
@@ -2127,4 +2204,10 @@ function escapeHtml(str) {
 
 function formatColumnHeader(text) {
   return escapeHtml(text).replace(/(\([^)]*\))/g, '<strong>$1</strong>');
+}
+
+// Isolates phone-number-like runs (digits/+/()/-) in <bdi dir="ltr"> so they don't
+// get visually reordered inside an RTL paragraph (e.g. Arabic footer address).
+function isolatePhoneNumbers(text) {
+  return escapeHtml(text).replace(/[\d+()][\d+()\s-]*[\d)]/g, m => `<bdi dir="ltr">${m}</bdi>`);
 }

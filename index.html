@@ -67,13 +67,13 @@
             <label for="input-patient-name">Patient Name</label>
             <div class="input-prefix-group">
               <select id="input-patient-title" class="input-text prefix-select" title="Patient Title / Prefix">
+                <option value="السيدة/">السيدة /</option>
+                <option value="السيد/">السيد /</option>
                 <option value="الآنسة/">الآنسة /</option>
                 <option value="الاستاذ/">الاستاذ /</option>
                 <option value="الاستاذة/">الاستاذة /</option>
                 <option value="الطفل/">الطفل /</option>
                 <option value="الطفلة/">الطفلة /</option>
-                <option value="الحاج/">الحاج /</option>
-                <option value="الحاجة/">الحاجة /</option>
                 <option value="MR">MR</option>
                 <option value="Mrs.">Mrs.</option>
                 <option value="Miss">Miss</option>
@@ -321,14 +321,14 @@
         <!-- Section 1: Top Doctor Header (Stationery) -->
         <div id="preview-doctor-header" class="official-doctor-header">
           <div class="doctor-header-col doctor-header-left">
-            <div class="doc-header-line-1" id="preview-doc-left-1">مدير فرع الزقازيق</div>
+            <div class="doc-header-line-1" id="preview-doc-left-1">رئيس مجلس الإدارة</div>
             <div class="doc-header-line-2" id="preview-doc-left-2">أ.د./ حسام الشرقاوي</div>
-            <div class="doc-header-line-3" id="preview-doc-left-3">أستاذ الميكروبيولوجيا والمناعة</div>
+            <div class="doc-header-line-3" id="preview-doc-left-3">أستاذ الميكروبيولوجي والمناعة</div>
           </div>
           <div class="doctor-header-col doctor-header-right">
-            <div class="doc-header-line-1" id="preview-doc-right-1">وحدة الميكروبيولوجيا والمناعة</div>
-            <div class="doc-header-line-2" id="preview-doc-right-2">أ.د./ امل عطا</div>
-            <div class="doc-header-line-3" id="preview-doc-right-3">أستاذ الميكروبيولوجيا والمناعة</div>
+            <div class="doc-header-line-1" id="preview-doc-right-1">مدير فرع منيا القمح</div>
+            <div class="doc-header-line-2" id="preview-doc-right-2">أ.د./ محمد حجاب</div>
+            <div class="doc-header-line-3" id="preview-doc-right-3">أستاذ الطفيليات الطبية</div>
           </div>
         </div>
         <!-- Section 2: Patient & Customer Information Block -->
@@ -341,21 +341,21 @@
                 <span class="patient-value" id="preview-patient-name-val"></span>
               </div>
               <div class="patient-row">
+                <span class="patient-label">Age &amp; Sex</span>
+                <span class="patient-sep">:</span>
+                <span class="patient-value" id="preview-patient-agesex-val"></span>
+              </div>
+              <div class="patient-row">
                 <span class="patient-label">Referred By</span>
                 <span class="patient-sep">:</span>
                 <span class="patient-value" id="preview-patient-referred-val"></span>
               </div>
+            </div>
+            <div class="patient-col">
               <div class="patient-row">
                 <span class="patient-label">Lab. Code No.</span>
                 <span class="patient-sep">:</span>
                 <span class="patient-value" id="preview-patient-labcode-val"></span>
-              </div>
-            </div>
-            <div class="patient-col">
-              <div class="patient-row">
-                <span class="patient-label">Age &amp; Sex</span>
-                <span class="patient-sep">:</span>
-                <span class="patient-value" id="preview-patient-agesex-val"></span>
               </div>
               <div class="patient-row">
                 <span class="patient-label">Date of Sampling</span>
@@ -435,6 +435,24 @@
         <div id="preview-comment-container" class="official-comment-container" style="display: none;">
           <p><strong>Comment: </strong><span id="preview-comment-text"></span></p>
         </div>
+
+        <footer class="official-report-footer">
+          <div class="official-signatures">
+            <div class="official-signature">
+              <strong id="preview-md-label">Medical Director</strong>
+              <span id="preview-md-name">D/. Mohamed Hegab</span>
+            </div>
+            <div class="official-signature">
+              <strong id="preview-uc-label">Unit Consultant</strong>
+              <span id="preview-uc-name">Dr. / Hosam Elsharkawy</span>
+            </div>
+          </div>
+          <p class="official-address" dir="rtl" id="preview-footer-address">
+            فرع منيا القمح: شارع سعد زغلول (امام موقف الاتوبيس) - تليفون وفاكس:
+            <bdi dir="ltr">(+2) 055 3662407</bdi> - محمول:
+            <bdi dir="ltr">(+2) 01065785553</bdi>
+          </p>
+        </footer>
       </div>
     </div>
 
@@ -538,14 +556,14 @@
       <!-- Section 1: Top Doctor Header (Stationery) -->
       <div id="print-doctor-header" class="official-doctor-header">
         <div class="doctor-header-col doctor-header-left">
-          <div class="doc-header-line-1" id="print-doc-left-1">مدير فرع الزقازيق</div>
+          <div class="doc-header-line-1" id="print-doc-left-1">رئيس مجلس الإدارة</div>
           <div class="doc-header-line-2" id="print-doc-left-2">أ.د./ حسام الشرقاوي</div>
-          <div class="doc-header-line-3" id="print-doc-left-3">أستاذ الميكروبيولوجيا والمناعة</div>
+          <div class="doc-header-line-3" id="print-doc-left-3">أستاذ الميكروبيولوجي والمناعة</div>
         </div>
         <div class="doctor-header-col doctor-header-right">
-          <div class="doc-header-line-1" id="print-doc-right-1">وحدة الميكروبيولوجيا والمناعة</div>
-          <div class="doc-header-line-2" id="print-doc-right-2">أ.د./ امل عطا</div>
-          <div class="doc-header-line-3" id="print-doc-right-3">أستاذ الميكروبيولوجيا والمناعة</div>
+          <div class="doc-header-line-1" id="print-doc-right-1">مدير فرع منيا القمح</div>
+          <div class="doc-header-line-2" id="print-doc-right-2">أ.د./ محمد حجاب</div>
+          <div class="doc-header-line-3" id="print-doc-right-3">أستاذ الطفيليات الطبية</div>
         </div>
       </div>
       <!-- Section 2: Patient & Customer Information Block -->
@@ -558,21 +576,21 @@
               <span class="patient-value" id="print-patient-name-val"></span>
             </div>
             <div class="patient-row">
+              <span class="patient-label">Age &amp; Sex</span>
+              <span class="patient-sep">:</span>
+              <span class="patient-value" id="print-patient-agesex-val"></span>
+            </div>
+            <div class="patient-row">
               <span class="patient-label">Referred By</span>
               <span class="patient-sep">:</span>
               <span class="patient-value" id="print-patient-referred-val"></span>
             </div>
+          </div>
+          <div class="patient-col">
             <div class="patient-row">
               <span class="patient-label">Lab. Code No.</span>
               <span class="patient-sep">:</span>
               <span class="patient-value" id="print-patient-labcode-val"></span>
-            </div>
-          </div>
-          <div class="patient-col">
-            <div class="patient-row">
-              <span class="patient-label">Age &amp; Sex</span>
-              <span class="patient-sep">:</span>
-              <span class="patient-value" id="print-patient-agesex-val"></span>
             </div>
             <div class="patient-row">
               <span class="patient-label">Date of Sampling</span>
@@ -647,6 +665,24 @@
       <div id="print-comment-container" class="official-comment-container" style="display: none;">
         <p><strong>Comment: </strong><span id="print-comment-text"></span></p>
       </div>
+
+      <footer class="official-report-footer">
+        <div class="official-signatures">
+          <div class="official-signature">
+            <strong id="print-md-label">Medical Director</strong>
+            <span id="print-md-name">D/. Mohamed Hegab</span>
+          </div>
+          <div class="official-signature">
+            <strong id="print-uc-label">Unit Consultant</strong>
+            <span id="print-uc-name">Dr. / Hosam Elsharkawy</span>
+          </div>
+        </div>
+        <p class="official-address" dir="rtl" id="print-footer-address">
+          فرع منيا القمح: شارع سعد زغلول (امام موقف الاتوبيس) - تليفون وفاكس:
+          <bdi dir="ltr">(+2) 055 3662407</bdi> - محمول:
+          <bdi dir="ltr">(+2) 01065785553</bdi>
+        </p>
+      </footer>
     </div>
   </div>
 
@@ -755,6 +791,16 @@
         <button type="button" class="btn-icon-only" onclick="closeTemplateModal()">✕</button>
       </div>
 
+      <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem;">
+        <button type="button" class="btn btn-secondary btn-sm" onclick="exportTemplateData()">
+          <span>📥</span> Export Template
+        </button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('tpl-import-file').click()">
+          <span>📤</span> Import Template
+        </button>
+        <input type="file" id="tpl-import-file" accept=".json" style="display: none;" onchange="handleImportTemplate(event)">
+      </div>
+
       <form id="template-form" onsubmit="handleSaveTemplate(event)">
         <div class="template-form-grid">
 
@@ -768,11 +814,11 @@
           </div>
           <div class="field-group">
             <label for="tpl-doc-left-1">Left Side — Branch / Title (Line 1)</label>
-            <input type="text" id="tpl-doc-left-1" class="input-text" dir="rtl" placeholder="مدير فرع الزقازيق">
+            <input type="text" id="tpl-doc-left-1" class="input-text" dir="rtl" placeholder="رئيس مجلس الإدارة">
           </div>
           <div class="field-group">
             <label for="tpl-doc-right-1">Right Side — Title (Line 1)</label>
-            <input type="text" id="tpl-doc-right-1" class="input-text" dir="rtl" placeholder="وحدة الميكروبيولوجيا والمناعة">
+            <input type="text" id="tpl-doc-right-1" class="input-text" dir="rtl" placeholder="مدير فرع منيا القمح">
           </div>
           <div class="field-group">
             <label for="tpl-doc-left-2">Left Side — Doctor Name (Line 2)</label>
@@ -780,15 +826,15 @@
           </div>
           <div class="field-group">
             <label for="tpl-doc-right-2">Right Side — Doctor Name (Line 2)</label>
-            <input type="text" id="tpl-doc-right-2" class="input-text" dir="rtl" placeholder="أ.د./ امل عطا">
+            <input type="text" id="tpl-doc-right-2" class="input-text" dir="rtl" placeholder="أ.د./ محمد حجاب">
           </div>
           <div class="field-group">
             <label for="tpl-doc-left-3">Left Side — Position / Department (Line 3)</label>
-            <input type="text" id="tpl-doc-left-3" class="input-text" dir="rtl" placeholder="أستاذ الميكروبيولوجيا والمناعة">
+            <input type="text" id="tpl-doc-left-3" class="input-text" dir="rtl" placeholder="أستاذ الميكروبيولوجي والمناعة">
           </div>
           <div class="field-group">
             <label for="tpl-doc-right-3">Right Side — Position / Department (Line 3)</label>
-            <input type="text" id="tpl-doc-right-3" class="input-text" dir="rtl" placeholder="أستاذ الميكروبيولوجيا والمناعة">
+            <input type="text" id="tpl-doc-right-3" class="input-text" dir="rtl" placeholder="أستاذ الطفيليات الطبية">
           </div>
 
           <div class="template-form-section-title">1. Document Header &amp; Main Title</div>
@@ -851,6 +897,28 @@
           <div class="field-group template-col-span-2">
             <label for="tpl-footnote-2">N.B. Footnote 2 (Intermediate &amp; resistant alphabetical)</label>
             <input type="text" id="tpl-footnote-2" class="input-text" placeholder="Intermediate &amp; resistant antibiotics are listed alphabetically.">
+          </div>
+
+          <div class="template-form-section-title">5. Signature Block &amp; Footer</div>
+          <div class="field-group">
+            <label for="tpl-md-label">Medical Director — Label</label>
+            <input type="text" id="tpl-md-label" class="input-text" placeholder="Medical Director">
+          </div>
+          <div class="field-group">
+            <label for="tpl-md-name">Medical Director — Name</label>
+            <input type="text" id="tpl-md-name" class="input-text" placeholder="D/. Mohamed Hegab">
+          </div>
+          <div class="field-group">
+            <label for="tpl-uc-label">Unit Consultant — Label</label>
+            <input type="text" id="tpl-uc-label" class="input-text" placeholder="Unit Consultant">
+          </div>
+          <div class="field-group">
+            <label for="tpl-uc-name">Unit Consultant — Name</label>
+            <input type="text" id="tpl-uc-name" class="input-text" placeholder="Dr. / Hosam Elsharkawy">
+          </div>
+          <div class="field-group template-col-span-2">
+            <label for="tpl-footer-address">Branch Address &amp; Phone (footer line)</label>
+            <input type="text" id="tpl-footer-address" class="input-text" dir="rtl" placeholder="فرع منيا القمح: شارع سعد زغلول (امام موقف الاتوبيس) - تليفون وفاكس: (+2) 055 3662407 - محمول: (+2) 01065785553">
           </div>
 
         </div>

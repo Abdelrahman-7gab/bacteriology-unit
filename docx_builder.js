@@ -122,13 +122,14 @@ function docxBase64ToUint8(base64) {
 }
 
 function generateDocxClientSide(data) {
-  if (!window.DOCX_TEMPLATE_FILES) {
+  const templateFiles =
+    /** @type {Window & { DOCX_TEMPLATE_FILES?: Record<string, string> }} */
+    (window).DOCX_TEMPLATE_FILES;
+  if (!templateFiles) {
     throw new Error('Template files not loaded');
   }
 
-  let docXml = (typeof atob !== 'undefined') 
-    ? decodeURIComponent(escape(atob(window.DOCX_TEMPLATE_FILES['word/document.xml'])))
-    : Buffer.from(window.DOCX_TEMPLATE_FILES['word/document.xml'], 'base64').toString('utf8');
+  let docXml = new TextDecoder().decode(docxBase64ToUint8(templateFiles['word/document.xml']));
 
   function findParagraphStart(xml, fromIdx) {
     const p1 = xml.lastIndexOf('<w:p>', fromIdx);
@@ -139,25 +140,29 @@ function generateDocxClientSide(data) {
   const tpl = data.template_config || {};
 
   function buildDoctorHeaderXml(tpl) {
-    const r1 = docxEscapeXml(tpl.docHeaderRight1 || "وحدة الميكروبيولوجيا والمناعة");
-    const r2 = docxEscapeXml(tpl.docHeaderRight2 || "أ.د./ امل عطا");
-    const r3 = docxEscapeXml(tpl.docHeaderRight3 || "أستاذ الميكروبيولوجيا والمناعة");
-    const l1 = docxEscapeXml(tpl.docHeaderLeft1 || "مدير فرع الزقازيق");
+    const r1 = docxEscapeXml(tpl.docHeaderRight1 || "مدير فرع منيا القمح");
+    const r2 = docxEscapeXml(tpl.docHeaderRight2 || "أ.د./ محمد حجاب");
+    const r3 = docxEscapeXml(tpl.docHeaderRight3 || "أستاذ الطفيليات الطبية");
+    const l1 = docxEscapeXml(tpl.docHeaderLeft1 || "رئيس مجلس الإدارة");
     const l2 = docxEscapeXml(tpl.docHeaderLeft2 || "أ.د./ حسام الشرقاوي");
-    const l3 = docxEscapeXml(tpl.docHeaderLeft3 || "أستاذ الميكروبيولوجيا والمناعة");
+    const l3 = docxEscapeXml(tpl.docHeaderLeft3 || "أستاذ الميكروبيولوجي والمناعة");
 
-    return '<w:tbl><w:tblPr><w:tblW w:type="dxa" w:w="15200"/><w:tblBorders>' +
-      '<w:top w:val="single" w:sz="10" w:space="0" w:color="111111"/><w:left w:val="none"/><w:bottom w:val="none"/><w:right w:val="none"/><w:insideH w:val="none"/><w:insideV w:val="none"/>' +
-      '</w:tblBorders></w:tblPr><w:tblGrid><w:gridCol w:w="7600"/><w:gridCol w:w="7600"/></w:tblGrid><w:tr>' +
-      '<w:tc><w:tcPr><w:tcW w:type="dxa" w:w="7600"/></w:tcPr>' +
-      '<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:before="0" w:after="20" w:line="240" w:lineRule="auto"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/><w:b/><w:sz w:val="22"/></w:rPr><w:t xml:space="preserve">' + l1 + '</w:t></w:r></w:p>' +
-      '<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:before="0" w:after="20" w:line="240" w:lineRule="auto"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/><w:b/><w:sz w:val="26"/></w:rPr><w:t xml:space="preserve">' + l2 + '</w:t></w:r></w:p>' +
-      '<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:before="0" w:after="20" w:line="240" w:lineRule="auto"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/><w:sz w:val="21"/></w:rPr><w:t xml:space="preserve">' + l3 + '</w:t></w:r></w:p>' +
+    // Arabic is a complex script: Word honours bCs/szCs for it, not b/sz.
+    const line = (text, size, bold) =>
+      '<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:before="0" w:after="20" w:line="240" w:lineRule="auto"/></w:pPr>' +
+      '<w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>' +
+      (bold ? '<w:b/><w:bCs/>' : '') +
+      '<w:sz w:val="' + size + '"/><w:szCs w:val="' + size + '"/></w:rPr>' +
+      '<w:t xml:space="preserve">' + text + '</w:t></w:r></w:p>';
+
+    return '<w:tbl><w:tblPr><w:tblW w:type="dxa" w:w="10704"/><w:tblInd w:w="-108" w:type="dxa"/><w:tblBorders>' +
+      '<w:top w:val="none"/><w:left w:val="none"/><w:bottom w:val="none"/><w:right w:val="none"/><w:insideH w:val="none"/><w:insideV w:val="none"/>' +
+      '</w:tblBorders><w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid><w:gridCol w:w="5211"/><w:gridCol w:w="5493"/></w:tblGrid><w:tr>' +
+      '<w:tc><w:tcPr><w:tcW w:type="dxa" w:w="5211"/></w:tcPr>' +
+      line(l1, 22, false) + line(l2, 26, true) + line(l3, 22, false) +
       '</w:tc>' +
-      '<w:tc><w:tcPr><w:tcW w:type="dxa" w:w="7600"/></w:tcPr>' +
-      '<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:before="0" w:after="20" w:line="240" w:lineRule="auto"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/><w:b/><w:sz w:val="22"/></w:rPr><w:t xml:space="preserve">' + r1 + '</w:t></w:r></w:p>' +
-      '<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:before="0" w:after="20" w:line="240" w:lineRule="auto"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/><w:b/><w:sz w:val="26"/></w:rPr><w:t xml:space="preserve">' + r2 + '</w:t></w:r></w:p>' +
-      '<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:before="0" w:after="20" w:line="240" w:lineRule="auto"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/><w:sz w:val="21"/></w:rPr><w:t xml:space="preserve">' + r3 + '</w:t></w:r></w:p>' +
+      '<w:tc><w:tcPr><w:tcW w:type="dxa" w:w="5493"/></w:tcPr>' +
+      line(r1, 22, false) + line(r2, 26, true) + line(r3, 22, false) +
       '</w:tc>' +
       '</w:tr></w:tbl>';
   }
@@ -171,34 +176,92 @@ function generateDocxClientSide(data) {
     const dateSampVal = docxEscapeXml(p.dateSampling || '');
     const dateRepVal = docxEscapeXml(p.dateReport || '');
 
+    // Reference stationery: grey-filled cells, Times New Roman 12pt, bold labels
+    // and bold left-hand values. Arabic needs bCs/szCs alongside b/sz.
+    const SHADE = '<w:shd w:val="clear" w:color="auto" w:fill="C0C0C0"/>';
+    const cell = (width, align, bold, text) =>
+      '<w:tc><w:tcPr><w:tcW w:type="dxa" w:w="' + width + '"/>' + SHADE + '<w:vAlign w:val="center"/></w:tcPr>' +
+      '<w:p><w:pPr>' + (align ? '<w:jc w:val="' + align + '"/>' : '') +
+      '<w:spacing w:before="15" w:after="15" w:line="240" w:lineRule="auto"/></w:pPr>' +
+      '<w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>' +
+      (bold ? '<w:b/><w:bCs/>' : '') +
+      '<w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr>' +
+      '<w:t xml:space="preserve">' + text + '</w:t></w:r></w:p></w:tc>';
+
     function makeRow(lbl1, val1, lbl2, val2) {
       return '<w:tr>' +
-        '<w:tc><w:tcPr><w:tcW w:type="dxa" w:w="1800"/></w:tcPr>' +
-        '<w:p><w:pPr><w:spacing w:before="15" w:after="15" w:line="240" w:lineRule="auto"/></w:pPr>' +
-        '<w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/><w:b/><w:sz w:val="22"/></w:rPr><w:t xml:space="preserve">' + lbl1 + '</w:t></w:r></w:p></w:tc>' +
-        '<w:tc><w:tcPr><w:tcW w:type="dxa" w:w="6000"/></w:tcPr>' +
-        '<w:p><w:pPr><w:jc w:val="right"/><w:spacing w:before="15" w:after="15" w:line="240" w:lineRule="auto"/></w:pPr>' +
-        '<w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/><w:sz w:val="22"/></w:rPr><w:t xml:space="preserve">' + val1 + '</w:t></w:r></w:p></w:tc>' +
-        '<w:tc><w:tcPr><w:tcW w:type="dxa" w:w="2400"/></w:tcPr>' +
-        '<w:p><w:pPr><w:spacing w:before="15" w:after="15" w:line="240" w:lineRule="auto"/></w:pPr>' +
-        '<w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/><w:b/><w:sz w:val="22"/></w:rPr><w:t xml:space="preserve">' + lbl2 + '</w:t></w:r></w:p></w:tc>' +
-        '<w:tc><w:tcPr><w:tcW w:type="dxa" w:w="5000"/></w:tcPr>' +
-        '<w:p><w:pPr><w:jc w:val="left"/><w:spacing w:before="15" w:after="15" w:line="240" w:lineRule="auto"/></w:pPr>' +
-        '<w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/><w:sz w:val="22"/></w:rPr><w:t xml:space="preserve">' + val2 + '</w:t></w:r></w:p></w:tc>' +
+        cell(1505, null, true, lbl1) +
+        cell(278, 'center', true, ':') +
+        cell(3634, 'center', true, val1) +
+        cell(1817, null, true, lbl2) +
+        cell(278, 'center', true, ':') +
+        cell(3526, 'center', false, val2) +
         '</w:tr>';
     }
 
-    return '<w:tbl><w:tblPr><w:tblW w:type="dxa" w:w="15200"/><w:tblBorders>' +
+    return '<w:tbl><w:tblPr><w:tblW w:type="dxa" w:w="11038"/><w:tblInd w:w="-108" w:type="dxa"/><w:tblBorders>' +
       '<w:top w:val="single" w:sz="10" w:space="0" w:color="111111"/>' +
       '<w:bottom w:val="single" w:sz="10" w:space="0" w:color="111111"/>' +
       '<w:left w:val="none"/><w:right w:val="none"/><w:insideH w:val="none"/><w:insideV w:val="none"/>' +
-      '</w:tblBorders></w:tblPr><w:tblGrid>' +
-      '<w:gridCol w:w="1800"/><w:gridCol w:w="6000"/><w:gridCol w:w="2400"/><w:gridCol w:w="5000"/>' +
+      '</w:tblBorders><w:tblLayout w:type="fixed"/>' +
+      '<w:tblCellMar><w:top w:w="0" w:type="dxa"/><w:left w:w="0" w:type="dxa"/><w:bottom w:w="0" w:type="dxa"/><w:right w:w="0" w:type="dxa"/></w:tblCellMar>' +
+      '</w:tblPr><w:tblGrid>' +
+      '<w:gridCol w:w="1505"/><w:gridCol w:w="278"/><w:gridCol w:w="3634"/><w:gridCol w:w="1817"/><w:gridCol w:w="278"/><w:gridCol w:w="3526"/>' +
       '</w:tblGrid>' +
-      makeRow('Name            : ', nameVal, 'Age &amp; Sex        : ', ageSexVal) +
-      makeRow('Referred By     : ', refVal, 'Date of Sampling : ', dateSampVal) +
-      makeRow('Lab. Code No.   : ', labVal, 'Date of Report   : ', dateRepVal) +
+      makeRow('Name', nameVal, 'Lab. Code No.', labVal) +
+      makeRow('Age &amp; Sex', ageSexVal, 'Date of Sampling', dateSampVal) +
+      makeRow('Referred By', refVal, 'Date of Report', dateRepVal) +
       '</w:tbl>';
+  }
+
+  function buildSignatureBlockXml(tpl) {
+    tpl = tpl || {};
+    const mdLabel = docxEscapeXml(tpl.medicalDirectorLabel || 'Medical Director');
+    const mdName = docxEscapeXml(tpl.medicalDirectorName || 'D/. Mohamed Hegab');
+    const ucLabel = docxEscapeXml(tpl.unitConsultantLabel || 'Unit Consultant');
+    const ucName = docxEscapeXml(tpl.unitConsultantName || 'Dr. / Hosam Elsharkawy');
+
+    return '<w:p><w:pPr><w:spacing w:before="1200" w:after="80"/></w:pPr></w:p>' +
+      '<w:tbl><w:tblPr><w:tblW w:type="dxa" w:w="10704"/><w:tblInd w:w="-108" w:type="dxa"/><w:tblBorders>' +
+      '<w:top w:val="none"/><w:left w:val="none"/><w:bottom w:val="none"/><w:right w:val="none"/><w:insideH w:val="none"/><w:insideV w:val="none"/>' +
+      '</w:tblBorders><w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid><w:gridCol w:w="5352"/><w:gridCol w:w="5352"/></w:tblGrid><w:tr>' +
+      '<w:tc><w:tcPr><w:tcW w:type="dxa" w:w="5352"/></w:tcPr>' +
+      '<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:after="20"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/><w:b/><w:i/><w:sz w:val="22"/></w:rPr><w:t xml:space="preserve">' + mdLabel + '</w:t></w:r></w:p>' +
+      '<w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/><w:i/><w:sz w:val="21"/></w:rPr><w:t xml:space="preserve">' + mdName + '</w:t></w:r></w:p></w:tc>' +
+      '<w:tc><w:tcPr><w:tcW w:type="dxa" w:w="5352"/></w:tcPr>' +
+      '<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:after="20"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/><w:b/><w:i/><w:sz w:val="22"/></w:rPr><w:t xml:space="preserve">' + ucLabel + '</w:t></w:r></w:p>' +
+      '<w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/><w:i/><w:sz w:val="21"/></w:rPr><w:t xml:space="preserve">' + ucName + '</w:t></w:r></w:p></w:tc>' +
+      '</w:tr></w:tbl>' +
+      '<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="120" w:lineRule="exact"/><w:rPr><w:sz w:val="6"/></w:rPr></w:pPr></w:p>';
+  }
+
+  function buildAddressFooterXml(tpl) {
+    tpl = tpl || {};
+    const arabicRun = text => '<w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Traditional Arabic"/><w:rtl/><w:sz w:val="16"/><w:szCs w:val="16"/></w:rPr><w:t xml:space="preserve">' + text + '</w:t></w:r>';
+    const phoneRun = text => '<w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Traditional Arabic"/><w:rtl w:val="0"/><w:sz w:val="16"/><w:szCs w:val="16"/></w:rPr><w:t xml:space="preserve">' + text + '</w:t></w:r>';
+
+    const addressText = (tpl.footerAddress && tpl.footerAddress.trim()) ||
+      'فرع منيا القمح: شارع سعد زغلول (امام موقف الاتوبيس) - تليفون وفاكس: (+2) 055 3662407 - محمول: (+2) 01065785553';
+
+    // In an RTL paragraph the bidi algorithm orders separate number groups
+    // right-to-left, which pushes "(+2)" to the right of its number. U+202D/U+202C
+    // (LTR override) pins the token as one left-to-right unit. Verified against a
+    // real renderer: embeddings (U+202A) and isolates (U+2066) are ignored, the
+    // override is honoured.
+    const phoneToken = /^[\d+()][\d+()\s-]*[\d)]$/;
+    const bodyRuns = addressText
+      .split(/([\d+()][\d+()\s-]*[\d)])/g)
+      .filter(Boolean)
+      .map(part => phoneToken.test(part)
+        ? phoneRun('‭' + docxEscapeXml(part) + '‬')
+        : arabicRun(docxEscapeXml(part)))
+      .join('');
+
+    return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<w:ftr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">' +
+      '<w:p><w:pPr><w:bidi/><w:jc w:val="center"/><w:spacing w:before="0" w:after="0" w:line="220" w:lineRule="auto"/></w:pPr>' +
+      bodyRuns +
+      '</w:p></w:ftr>';
   }
 
 
@@ -376,6 +439,15 @@ function generateDocxClientSide(data) {
   });
 
   newTbl += '</w:tbl>';
+  newTbl = newTbl
+    .replace(/w:w="15200"/g, 'w:w="11180"')
+    .replace(/w:w="4600"/g, 'w:w="3077"')
+    .replace(/w:w="10600"/g, 'w:w="8103"')
+    // Default cell padding (108 twips a side) wastes width and wraps long trade
+    // name lists; the reference stationery uses a much tighter inset.
+    .replace('</w:tblBorders></w:tblPr>',
+      '</w:tblBorders><w:tblCellMar><w:top w:w="0" w:type="dxa"/><w:left w:w="60" w:type="dxa"/>' +
+      '<w:bottom w:w="0" w:type="dxa"/><w:right w:w="60" w:type="dxa"/></w:tblCellMar></w:tblPr>');
   docXml = docXml.substring(0, tblStart) + newTbl + docXml.substring(tblEnd + 8);
 
   // 3. Footnote formatting (reference format, editable in template settings)
@@ -410,10 +482,25 @@ function generateDocxClientSide(data) {
     }
   }
 
+  // 5. Signatures and address from the active laboratory stationery (editable in template settings)
+  const signaturePos = docXml.indexOf('<w:sectPr');
+  if (signaturePos !== -1) {
+    docXml = docXml.substring(0, signaturePos) + buildSignatureBlockXml(tpl) + docXml.substring(signaturePos);
+  }
+
+  docXml = docXml
+    .replace(/<w:sectPr([^>]*)>/, '<w:sectPr$1><w:footerReference w:type="default" r:id="rIdReportFooter"/>')
+    .replace(/<w:pgSz\b[^>]*\/>/, '<w:pgSz w:w="11906" w:h="16838"/>')
+    .replace(/<w:pgMar\b[^>]*\/>/, '<w:pgMar w:top="851" w:right="709" w:bottom="1559" w:left="709" w:header="0" w:footer="930" w:gutter="0"/>');
+
+  // Word merges two tables that touch with no paragraph between them, which would
+  // force the header's 2 cells onto the patient table's 6-column grid.
+  const tableSeparator = '<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="120" w:lineRule="exact"/><w:rPr><w:sz w:val="6"/></w:rPr></w:pPr></w:p>';
+
   // Prepend Doctor Header & Patient Info Block before Bacteriology Unit header
   let prependedXml = '';
   if (tpl.showDocHeader !== false) {
-    prependedXml += buildDoctorHeaderXml(tpl);
+    prependedXml += buildDoctorHeaderXml(tpl) + tableSeparator;
   }
   prependedXml += buildPatientInfoTableXml(data.patient || {});
   prependedXml += '<w:p><w:pPr><w:spacing w:before="0" w:after="80" w:line="120" w:lineRule="auto"/></w:pPr></w:p>';
@@ -425,19 +512,37 @@ function generateDocxClientSide(data) {
 
   // Build files list
   const encoder = new TextEncoder();
+  const decoder = new TextDecoder();
+  const decodeTemplateXml = name =>
+    decoder.decode(docxBase64ToUint8(templateFiles[name]));
   const updatedDocXmlBytes = encoder.encode(docXml);
+  const updatedContentTypesBytes = encoder.encode(
+    decodeTemplateXml('[Content_Types].xml').replace(
+      '</Types>',
+      '<Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/></Types>'
+    )
+  );
+  const updatedDocumentRelsBytes = encoder.encode(
+    decodeTemplateXml('word/_rels/document.xml.rels').replace(
+      '</Relationships>',
+      '<Relationship Id="rIdReportFooter" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footer1.xml"/></Relationships>'
+    )
+  );
 
+  /** @type {{ name: string, data: Uint8Array }[]} */
   const files = [];
-  for (const [name, b64] of Object.entries(window.DOCX_TEMPLATE_FILES)) {
+  for (const [name, b64] of Object.entries(templateFiles)) {
     if (name === 'word/document.xml') {
       files.push({ name, data: updatedDocXmlBytes });
+    } else if (name === '[Content_Types].xml') {
+      files.push({ name, data: updatedContentTypesBytes });
+    } else if (name === 'word/_rels/document.xml.rels') {
+      files.push({ name, data: updatedDocumentRelsBytes });
     } else {
-      const bytes = (typeof atob !== 'undefined')
-        ? docxBase64ToUint8(b64)
-        : new Uint8Array(Buffer.from(b64, 'base64'));
-      files.push({ name, data: bytes });
+      files.push({ name, data: docxBase64ToUint8(b64) });
     }
   }
+  files.push({ name: 'word/footer1.xml', data: encoder.encode(buildAddressFooterXml(tpl)) });
 
   const zipBytes = docxBuildZip(files);
   return new Blob([zipBytes], {
