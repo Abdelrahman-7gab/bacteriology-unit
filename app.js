@@ -787,6 +787,9 @@ const DEFAULT_TEMPLATE_CONFIG = {
   secResistant: "Resistant to",
   footnote1: "Commercial names are listed alphabetically according to pharmaceutical Egyptian market, so far.",
   footnote2: "Intermediate & resistant antibiotics are listed alphabetically.",
+  // Page Margins (Inches)
+  topMargin: 1.85,
+  bottomMargin: 1.20,
   // Doctor Header (Official Egyptian laboratory stationery)
   showDocHeader: true,
   docHeaderRight1: "مدير فرع منيا القمح",
@@ -1486,6 +1489,22 @@ function getReportData() {
 function syncOfficialPaperPreview() {
   const data = getReportData();
 
+  const topMarginVal = templateConfig.topMargin !== undefined ? templateConfig.topMargin : DEFAULT_TEMPLATE_CONFIG.topMargin;
+  const bottomMarginVal = templateConfig.bottomMargin !== undefined ? templateConfig.bottomMargin : DEFAULT_TEMPLATE_CONFIG.bottomMargin;
+  const previewSheet = document.getElementById('official-paper-sheet') || document.getElementById('preview-sheet');
+  if (previewSheet) {
+    previewSheet.style.paddingTop = `${topMarginVal}in`;
+    previewSheet.style.paddingBottom = `${bottomMarginVal}in`;
+  }
+  let dynStyle = document.getElementById('dynamic-print-page-style');
+  if (!dynStyle) {
+    dynStyle = document.createElement('style');
+    dynStyle.id = 'dynamic-print-page-style';
+    document.head.appendChild(dynStyle);
+  }
+  const printableHeight = Math.max(7.0, (11.693 - topMarginVal - bottomMarginVal).toFixed(2));
+  dynStyle.textContent = `@media print { @page { margin-top: ${topMarginVal}in !important; margin-bottom: ${bottomMarginVal}in !important; } #print-sheet { min-height: ${printableHeight}in !important; } }`;
+
   function updateSheet(prefix) {
     // 0. Top Doctor Header (Stationery)
     const docHeaderEl = document.getElementById(`${prefix}-doctor-header`);
@@ -1533,22 +1552,13 @@ function syncOfficialPaperPreview() {
     const elDateRep = document.getElementById(`${prefix}-patient-datereport-val`);
     if (elDateRep) elDateRep.textContent = data.patient.dateReport || '';
 
-    // Header Unit Title: Show custom boxed header and HIDE the image when customized
+    // Header Unit Title: Always render clean compact text box with white background
     const customHeaderEl = document.getElementById(`${prefix}-header-unit-custom`);
     const headerImgEl = document.getElementById(`${prefix}-header-img`);
-    const isCustomUnit = !!(templateConfig.unitName && templateConfig.unitName.trim() !== "Bacteriology Unit");
-
-    if (isCustomUnit) {
-      if (headerImgEl) headerImgEl.style.display = 'none';
-      if (customHeaderEl) {
-        customHeaderEl.textContent = templateConfig.unitName.trim();
-        customHeaderEl.style.display = 'inline-block';
-      }
-    } else {
-      if (headerImgEl) headerImgEl.style.display = 'block';
-      if (customHeaderEl) {
-        customHeaderEl.style.display = 'none';
-      }
+    if (headerImgEl) headerImgEl.style.display = 'none';
+    if (customHeaderEl) {
+      customHeaderEl.textContent = (templateConfig.unitName && templateConfig.unitName.trim()) || "Bacteriology Unit";
+      customHeaderEl.style.display = 'inline-block';
     }
 
     // Title
@@ -1673,6 +1683,10 @@ function openTemplateModal() {
   // Doctor Header
   const chkDocHeader = document.getElementById('tpl-show-doc-header');
   if (chkDocHeader) chkDocHeader.checked = templateConfig.showDocHeader !== false;
+  const topMarEl = document.getElementById('tpl-top-margin');
+  if (topMarEl) topMarEl.value = templateConfig.topMargin !== undefined ? templateConfig.topMargin : DEFAULT_TEMPLATE_CONFIG.topMargin;
+  const bottomMarEl = document.getElementById('tpl-bottom-margin');
+  if (bottomMarEl) bottomMarEl.value = templateConfig.bottomMargin !== undefined ? templateConfig.bottomMargin : DEFAULT_TEMPLATE_CONFIG.bottomMargin;
   const r1 = document.getElementById('tpl-doc-right-1');
   const r2 = document.getElementById('tpl-doc-right-2');
   const r3 = document.getElementById('tpl-doc-right-3');
@@ -1718,6 +1732,10 @@ function closeTemplateModal() {
 function handleSaveTemplate(e) {
   e.preventDefault();
   const chkDocHeader = document.getElementById('tpl-show-doc-header');
+  const topMarInput = document.getElementById('tpl-top-margin');
+  const bottomMarInput = document.getElementById('tpl-bottom-margin');
+  const parsedTopMar = topMarInput ? parseFloat(topMarInput.value) : NaN;
+  const parsedBottomMar = bottomMarInput ? parseFloat(bottomMarInput.value) : NaN;
   templateConfig = {
     unitName: document.getElementById('tpl-unit-name').value.trim() || DEFAULT_TEMPLATE_CONFIG.unitName,
     reportTitle: document.getElementById('tpl-report-title').value.trim() || DEFAULT_TEMPLATE_CONFIG.reportTitle,
@@ -1733,6 +1751,9 @@ function handleSaveTemplate(e) {
     secResistant: document.getElementById('tpl-sec-resistant').value.trim() || DEFAULT_TEMPLATE_CONFIG.secResistant,
     footnote1: document.getElementById('tpl-footnote-1').value.trim() || DEFAULT_TEMPLATE_CONFIG.footnote1,
     footnote2: document.getElementById('tpl-footnote-2').value.trim() || DEFAULT_TEMPLATE_CONFIG.footnote2,
+    // Page Margins
+    topMargin: !isNaN(parsedTopMar) && parsedTopMar > 0 ? parsedTopMar : DEFAULT_TEMPLATE_CONFIG.topMargin,
+    bottomMargin: !isNaN(parsedBottomMar) && parsedBottomMar > 0 ? parsedBottomMar : DEFAULT_TEMPLATE_CONFIG.bottomMargin,
     // Doctor Header
     showDocHeader: chkDocHeader ? chkDocHeader.checked : DEFAULT_TEMPLATE_CONFIG.showDocHeader,
     docHeaderRight1: document.getElementById('tpl-doc-right-1')?.value.trim() || DEFAULT_TEMPLATE_CONFIG.docHeaderRight1,

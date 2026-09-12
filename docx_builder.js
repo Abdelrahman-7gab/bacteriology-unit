@@ -234,12 +234,11 @@ function generateDocxClientSide(data) {
     const dateSampVal = docxEscapeXml(p.dateSampling || '');
     const dateRepVal = docxEscapeXml(p.dateReport || '');
 
-    // Reference stationery: grey-filled cells, Times New Roman 12pt, bold labels
+    // Patient details table: clean white cells, Times New Roman 10pt, bold labels
     // and bold left-hand values. Arabic needs bCs/szCs alongside b/sz.
-    const SHADE = '<w:shd w:val="clear" w:color="auto" w:fill="C0C0C0"/>';
     const cell = (width, align, bold, text) => {
       const rtl = docxHasArabic(text);
-      return '<w:tc><w:tcPr><w:tcW w:type="dxa" w:w="' + width + '"/>' + SHADE + '<w:vAlign w:val="center"/></w:tcPr>' +
+      return '<w:tc><w:tcPr><w:tcW w:type="dxa" w:w="' + width + '"/><w:vAlign w:val="center"/></w:tcPr>' +
         '<w:p><w:pPr>' + (rtl ? '<w:bidi/>' : '') + (align ? '<w:jc w:val="' + align + '"/>' : '') +
         '<w:spacing w:before="15" w:after="15" w:line="240" w:lineRule="auto"/></w:pPr>' +
         '<w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>' +
@@ -281,7 +280,7 @@ function generateDocxClientSide(data) {
     const ucLabel = docxEscapeXml(tpl.unitConsultantLabel || 'Unit Consultant');
     const ucName = docxEscapeXml(tpl.unitConsultantName || 'Dr. / Hosam Elsharkawy');
 
-    return '<w:p><w:pPr><w:spacing w:before="1200" w:after="80"/></w:pPr></w:p>' +
+    return '<w:p><w:pPr><w:spacing w:before="480" w:after="60"/></w:pPr></w:p>' +
       '<w:tbl><w:tblPr><w:tblW w:type="dxa" w:w="' + DOCX_TABLE_W + '"/><w:tblBorders>' +
       '<w:top w:val="none"/><w:left w:val="none"/><w:bottom w:val="none"/><w:right w:val="none"/><w:insideH w:val="none"/><w:insideV w:val="none"/>' +
       '</w:tblBorders><w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid><w:gridCol w:w="5150"/><w:gridCol w:w="5150"/></w:tblGrid><w:tr>' +
@@ -325,18 +324,22 @@ function generateDocxClientSide(data) {
   }
 
 
-  // Custom Unit Name: Replace original graphic header image paragraph if customized
-  if (tpl.unitName && tpl.unitName.trim() !== "Bacteriology Unit") {
-    const drawingIdx = docXml.indexOf('<w:drawing>');
-    if (drawingIdx !== -1) {
-      const pStart = findParagraphStart(docXml, drawingIdx);
-      const pEnd = docXml.indexOf('</w:p>', drawingIdx);
-      if (pStart !== -1 && pEnd !== -1) {
-        const boxedUnitXml = '<w:p><w:pPr><w:jc w:val="center"/><w:pBdr><w:top w:val="single" w:sz="18" w:space="8" w:color="222222"/><w:left w:val="single" w:sz="18" w:space="36" w:color="222222"/><w:bottom w:val="single" w:sz="18" w:space="8" w:color="222222"/><w:right w:val="single" w:sz="18" w:space="36" w:color="222222"/></w:pBdr><w:spacing w:before="0" w:after="160" w:line="240" w:lineRule="auto"/></w:pPr>' +
-          '<w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/><w:b/><w:i/><w:sz w:val="42"/><w:color w:val="111111"/></w:rPr>' +
-          '<w:t xml:space="preserve">' + docxEscapeXml(tpl.unitName.trim()) + '</w:t></w:r></w:p>';
-        docXml = docXml.substring(0, pStart) + boxedUnitXml + docXml.substring(pEnd + 6);
-      }
+  // Unit Name Header: Always use compact text box with clean borders & white background instead of heavy graphic
+  const unitText = docxEscapeXml((tpl.unitName && tpl.unitName.trim()) || "Bacteriology Unit");
+  const drawingIdx = docXml.indexOf('<w:drawing>');
+  if (drawingIdx !== -1) {
+    const pStart = findParagraphStart(docXml, drawingIdx);
+    const pEnd = docXml.indexOf('</w:p>', drawingIdx);
+    if (pStart !== -1 && pEnd !== -1) {
+      const boxedUnitXml = '<w:p><w:pPr><w:jc w:val="center"/><w:pBdr>' +
+        '<w:top w:val="single" w:sz="12" w:space="4" w:color="000000"/>' +
+        '<w:left w:val="single" w:sz="12" w:space="24" w:color="000000"/>' +
+        '<w:bottom w:val="single" w:sz="12" w:space="4" w:color="000000"/>' +
+        '<w:right w:val="single" w:sz="12" w:space="24" w:color="000000"/>' +
+        '</w:pBdr><w:spacing w:before="0" w:after="80" w:line="240" w:lineRule="auto"/></w:pPr>' +
+        '<w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/><w:b/><w:i/><w:sz w:val="30"/><w:szCs w:val="30"/><w:color w:val="000000"/></w:rPr>' +
+        '<w:t xml:space="preserve">' + unitText + '</w:t></w:r></w:p>';
+      docXml = docXml.substring(0, pStart) + boxedUnitXml + docXml.substring(pEnd + 6);
     }
   }
 
@@ -347,8 +350,18 @@ function generateDocxClientSide(data) {
   }
 
   // 1. Update BACTERIA_NAME & AGE (Sensitivity Standard)
-  docXml = docXml.replace(/(<w:tag w:val="BACTERIA_NAME"[\s\S]*?<w:t[\s>][^>]*>)([\s\S]*?)(<\/w:t>)/, 
-    (m, p1, p2, p3) => p1 + docxEscapeXml(data.bacteria_name || ' ') + p3);
+  // Ensure bacteria name is bolded, italicized, and underlined
+  docXml = docXml.replace(/(<w:tag w:val="BACTERIA_NAME"[\s\S]*?<w:rPr>)([\s\S]*?)(<\/w:rPr>[\s\S]*?<w:t[\s>][^>]*>)([\s\S]*?)(<\/w:t>)/, 
+    (m, rprPre, rprBody, rprPost, textOld, tClose) => {
+      let rprNew = rprBody;
+      if (!rprNew.includes('<w:b/>') && !rprNew.includes('<w:b ')) {
+        rprNew += '<w:b/><w:bCs/>';
+      }
+      if (!rprNew.includes('<w:u ') && !rprNew.includes('<w:u/>')) {
+        rprNew += '<w:u w:val="single"/>';
+      }
+      return rprPre + rprNew + rprPost + docxEscapeXml(data.bacteria_name || ' ') + tClose;
+    });
 
   // Custom 2B Prefix and Suffix
   if (tpl.label2bPrefix) {
@@ -503,14 +516,20 @@ function generateDocxClientSide(data) {
     .replace(/w:w="15200"/g, 'w:w="' + DOCX_TABLE_W + '"')
     .replace(/w:w="4600"/g, 'w:w="2835"')
     .replace(/w:w="10600"/g, 'w:w="7465"')
-    // Dense table: the template's 11.5-13pt body type wastes vertical space
-    .replace(/<w:sz w:val="23"\/>/g, '<w:sz w:val="18"/>')
-    .replace(/<w:sz w:val="26"\/>/g, '<w:sz w:val="20"/>')
-    // Default cell padding (108 twips a side) wastes width and wraps long trade
-    // name lists; the reference stationery uses a much tighter inset.
+    // Dense table: 8pt body type and 9pt section type to fit more antibiotics vertically
+    .replace(/<w:sz w:val="23"\/>/g, '<w:sz w:val="16"/><w:szCs w:val="16"/>')
+    .replace(/<w:sz w:val="26"\/>/g, '<w:sz w:val="18"/><w:szCs w:val="18"/>')
+    // Reduce row heights vertically
+    .replace(/<w:trHeight w:val="400"[^>]*\/>/g, '<w:trHeight w:val="260" w:hRule="atLeast"/>')
+    .replace(/<w:trHeight w:val="360"[^>]*\/>/g, '<w:trHeight w:val="260" w:hRule="atLeast"/>')
+    .replace(/<w:trHeight w:val="320"[^>]*\/>/g, '<w:trHeight w:val="220" w:hRule="atLeast"/>')
+    // Reduce line spacing inside table cells to fit wrapped lines tightly
+    .replace(/<w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"\/>/g,
+      '<w:spacing w:before="0" w:after="0" w:line="180" w:lineRule="auto"/>')
+    // Cell padding: 50 twips left/right, 0 top/bottom
     .replace('</w:tblBorders></w:tblPr>',
-      '</w:tblBorders><w:tblCellMar><w:top w:w="0" w:type="dxa"/><w:left w:w="60" w:type="dxa"/>' +
-      '<w:bottom w:w="0" w:type="dxa"/><w:right w:w="60" w:type="dxa"/></w:tblCellMar></w:tblPr>');
+      '</w:tblBorders><w:tblCellMar><w:top w:w="0" w:type="dxa"/><w:left w:w="50" w:type="dxa"/>' +
+      '<w:bottom w:w="0" w:type="dxa"/><w:right w:w="50" w:type="dxa"/></w:tblCellMar></w:tblPr>');
   docXml = docXml.substring(0, tblStart) + newTbl + docXml.substring(tblEnd + 8);
 
   // 3. Footnote formatting (reference format, editable in template settings)
@@ -551,10 +570,16 @@ function generateDocxClientSide(data) {
     docXml = docXml.substring(0, signaturePos) + buildSignatureBlockXml(tpl) + docXml.substring(signaturePos);
   }
 
+  const topMarginInches = parseFloat(tpl.topMargin) || 1.85;
+  const bottomMarginInches = parseFloat(tpl.bottomMargin) || 1.20;
+  const topTwips = Math.round(topMarginInches * 1440);
+  const bottomTwips = Math.round(bottomMarginInches * 1440);
+  const footerTwips = Math.max(720, Math.round((bottomMarginInches - 0.15) * 1440));
+
   docXml = docXml
     .replace(/<w:sectPr([^>]*)>/, '<w:sectPr$1><w:footerReference w:type="default" r:id="rIdReportFooter"/>')
     .replace(/<w:pgSz\b[^>]*\/>/, '<w:pgSz w:w="11906" w:h="16838"/>')
-    .replace(/<w:pgMar\b[^>]*\/>/, '<w:pgMar w:top="2016" w:right="720" w:bottom="1134" w:left="720" w:header="0" w:footer="680" w:gutter="0"/>');
+    .replace(/<w:pgMar\b[^>]*\/>/, '<w:pgMar w:top="' + topTwips + '" w:right="720" w:bottom="' + (bottomTwips + 150) + '" w:left="720" w:header="0" w:footer="' + footerTwips + '" w:gutter="0"/>');
 
   // Word merges two tables that touch with no paragraph between them, which would
   // force the header's 2 cells onto the patient table's 6-column grid.

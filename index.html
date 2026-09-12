@@ -371,10 +371,9 @@
           </div>
         </div>
 
-        <!-- Official Logo Header -->
+        <!-- Official Unit Header -->
         <div class="official-logo-wrapper">
-          <img src="header_logo.png" alt="Bacteriology Unit" class="official-header-img" id="preview-header-img">
-          <div id="preview-header-unit-custom" class="official-header-box" style="display: none;"></div>
+          <div id="preview-header-unit-custom" class="official-header-box">Bacteriology Unit</div>
         </div>
 
         <div class="official-title" id="preview-official-title">2- Urine Culture & Sensitivity:</div>
@@ -551,7 +550,7 @@
 
   <!-- PRINT ONLY CONTAINER (Active exclusively during browser print) -->
   <div class="print-only-container">
-    <div class="official-paper-sheet">
+    <div class="official-paper-sheet" id="print-sheet">
       <div class="doc-header-divider" id="print-doc-divider"></div>
       <!-- Section 1: Top Doctor Header (Stationery) -->
       <div id="print-doctor-header" class="official-doctor-header">
@@ -606,10 +605,9 @@
         </div>
       </div>
 
-      <!-- Official Logo Header -->
+      <!-- Official Unit Header -->
       <div class="official-logo-wrapper">
-        <img src="header_logo.png" alt="Bacteriology Unit" class="official-header-img" id="print-header-img">
-        <div id="print-header-unit-custom" class="official-header-box" style="display: none;"></div>
+        <div id="print-header-unit-custom" class="official-header-box">Bacteriology Unit</div>
       </div>
 
       <div class="official-title" id="print-official-title">2- Urine Culture & Sensitivity:</div>
@@ -811,6 +809,16 @@
               <span>Display Doctor Header at the top of report &amp; printout</span>
             </label>
             <span class="field-hint">Static 2-column header as shown in official laboratory stationery</span>
+          </div>
+          <div class="field-group">
+            <label for="tpl-top-margin">Top Page Margin (Inches)</label>
+            <input type="number" id="tpl-top-margin" class="input-text" step="0.05" min="0.5" max="4.0" placeholder="1.85">
+            <span class="field-hint">Top clearance for pre-printed letterhead paper (default: 1.85 inches / ~4.7 cm). Increase if the patient details header touches your printed letterhead.</span>
+          </div>
+          <div class="field-group">
+            <label for="tpl-bottom-margin">Bottom Page Margin (Inches)</label>
+            <input type="number" id="tpl-bottom-margin" class="input-text" step="0.05" min="0.5" max="4.0" placeholder="1.20">
+            <span class="field-hint">Bottom clearance for pre-printed letterhead paper (default: 1.20 inches / ~3.0 cm). Increase if the bottom address line touches your paper's bottom branding.</span>
           </div>
           <div class="field-group">
             <label for="tpl-doc-left-1">Left Side — Branch / Title (Line 1)</label>
