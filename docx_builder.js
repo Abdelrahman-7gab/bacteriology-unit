@@ -140,6 +140,42 @@ function docxEscapeXml(str) {
             .replace(/'/g, '&apos;');
 }
 
+function parseBacterialCountTokens(text) {
+  if (!text) return [];
+  let normalized = text
+    .replace(/10\^([0-9]+)/g, '10__SUP__$1__END__')
+    .replace(/10([⁴⁵⁶⁷⁸⁹])/g, (m, sup) => {
+      const map = { '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9' };
+      return '10__SUP__' + map[sup] + '__END__';
+    })
+    .replace(/(^|[\s><~])10([456789])(?=[\s,/.)-]|$)/g, '$110__SUP__$2__END__');
+
+  const tokens = [];
+  const parts = normalized.split(/(__SUP__[0-9]+__END__)/g);
+  for (const part of parts) {
+    if (part.startsWith('__SUP__') && part.endsWith('__END__')) {
+      const exp = part.slice(7, -7);
+      tokens.push({ text: exp, sup: true });
+    } else if (part.length > 0) {
+      tokens.push({ text: part, sup: false });
+    }
+  }
+  return tokens;
+}
+
+function buildCountDocxRuns(text) {
+  const tokens = parseBacterialCountTokens(text);
+  if (!tokens.length) return '';
+  return tokens.map(tok => {
+    const escaped = docxEscapeXml(tok.text);
+    if (tok.sup) {
+      return '<w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/><w:b w:val="0"/><w:i w:val="0"/><w:sz w:val="20"/><w:vertAlign w:val="superscript"/></w:rPr><w:t>' + escaped + '</w:t></w:r>';
+    } else {
+      return '<w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/><w:b w:val="0"/><w:i w:val="0"/><w:sz w:val="20"/></w:rPr><w:t xml:space="preserve">' + escaped + '</w:t></w:r>';
+    }
+  }).join('');
+}
+
 function docxBase64ToUint8(base64) {
   const binaryString = atob(base64);
   const len = binaryString.length;
@@ -324,21 +360,45 @@ function generateDocxClientSide(data) {
   }
 
 
-  // Unit Name Header: Always use compact text box with clean borders & white background instead of heavy graphic
+  // Unit Name Header: Centered boxed table with clean borders & white background (replaces heavy graphic)
   const unitText = docxEscapeXml((tpl.unitName && tpl.unitName.trim()) || "Bacteriology Unit");
+  const boxWidth = Math.max(3800, Math.min(6500, unitText.length * 195 + 600));
   const drawingIdx = docXml.indexOf('<w:drawing>');
   if (drawingIdx !== -1) {
     const pStart = findParagraphStart(docXml, drawingIdx);
     const pEnd = docXml.indexOf('</w:p>', drawingIdx);
     if (pStart !== -1 && pEnd !== -1) {
-      const boxedUnitXml = '<w:p><w:pPr><w:jc w:val="center"/><w:pBdr>' +
-        '<w:top w:val="single" w:sz="12" w:space="4" w:color="000000"/>' +
-        '<w:left w:val="single" w:sz="12" w:space="24" w:color="000000"/>' +
-        '<w:bottom w:val="single" w:sz="12" w:space="4" w:color="000000"/>' +
-        '<w:right w:val="single" w:sz="12" w:space="24" w:color="000000"/>' +
-        '</w:pBdr><w:spacing w:before="0" w:after="80" w:line="240" w:lineRule="auto"/></w:pPr>' +
+      const boxedUnitXml = '<w:tbl>' +
+        '<w:tblPr>' +
+        '<w:tblW w:type="dxa" w:w="' + boxWidth + '"/>' +
+        '<w:jc w:val="center"/>' +
+        '<w:tblBorders>' +
+        '<w:top w:val="single" w:sz="12" w:space="0" w:color="000000"/>' +
+        '<w:left w:val="single" w:sz="12" w:space="0" w:color="000000"/>' +
+        '<w:bottom w:val="single" w:sz="12" w:space="0" w:color="000000"/>' +
+        '<w:right w:val="single" w:sz="12" w:space="0" w:color="000000"/>' +
+        '<w:insideH w:val="none"/><w:insideV w:val="none"/>' +
+        '</w:tblBorders>' +
+        '<w:tblLayout w:type="fixed"/>' +
+        '<w:tblCellMar>' +
+        '<w:top w:w="40" w:type="dxa"/>' +
+        '<w:bottom w:w="40" w:type="dxa"/>' +
+        '<w:left w:w="160" w:type="dxa"/>' +
+        '<w:right w:w="160" w:type="dxa"/>' +
+        '</w:tblCellMar>' +
+        '</w:tblPr>' +
+        '<w:tblGrid><w:gridCol w:w="' + boxWidth + '"/></w:tblGrid>' +
+        '<w:tr>' +
+        '<w:trPr><w:cantSplit/><w:trHeight w:val="340" w:hRule="atLeast"/></w:trPr>' +
+        '<w:tc>' +
+        '<w:tcPr>' +
+        '<w:tcW w:type="dxa" w:w="' + boxWidth + '"/>' +
+        '<w:vAlign w:val="center"/>' +
+        '</w:tcPr>' +
+        '<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:before="30" w:after="30" w:line="240" w:lineRule="auto"/></w:pPr>' +
         '<w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/><w:b/><w:i/><w:sz w:val="30"/><w:szCs w:val="30"/><w:color w:val="000000"/></w:rPr>' +
-        '<w:t xml:space="preserve">' + unitText + '</w:t></w:r></w:p>';
+        '<w:t xml:space="preserve">' + unitText + '</w:t></w:r>' +
+        '</w:p></w:tc></w:tr></w:tbl>';
       docXml = docXml.substring(0, pStart) + boxedUnitXml + docXml.substring(pEnd + 6);
     }
   }
@@ -404,22 +464,23 @@ function generateDocxClientSide(data) {
     const pEnd = docXml.indexOf('</w:p>', idx2A);
     if (pStart !== -1 && pEnd !== -1) {
       const lbl2a = (tpl.label2a !== undefined && tpl.label2a !== null) ? tpl.label2a : "2A- The bacterial count is ";
-      const countVal = (data.bacterial_count && data.bacterial_count.trim()) 
+      const rawCount = (data.bacterial_count && data.bacterial_count.trim()) 
         ? data.bacterial_count.trim() 
-        : ">10⁵ organisms/ml of the same species";
+        : ">105 organisms/ml of the same species";
       
       const newP2a = '<w:p><w:pPr><w:spacing w:before="0" w:after="20" w:line="240" w:lineRule="auto"/></w:pPr>' +
         '<w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/><w:b w:val="0"/><w:i w:val="0"/><w:sz w:val="20"/></w:rPr>' +
         '<w:t xml:space="preserve">' + docxEscapeXml(lbl2a) + '</w:t></w:r>' +
-        '<w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/><w:b w:val="0"/><w:i w:val="0"/><w:sz w:val="20"/></w:rPr>' +
-        '<w:t xml:space="preserve">' + docxEscapeXml(countVal) + '</w:t></w:r></w:p>';
+        buildCountDocxRuns(rawCount) +
+        '</w:p>';
       
       docXml = docXml.substring(0, pStart) + newP2a + docXml.substring(pEnd + 6);
     }
   }
 
-  // 2. Extract rows from template
-  const tblStart = docXml.indexOf('<w:tbl>');
+  // 2. Extract rows from sensitivity template table
+  const genericNameIdx = docXml.indexOf('Generic Name');
+  const tblStart = genericNameIdx !== -1 ? docXml.lastIndexOf('<w:tbl>', genericNameIdx) : docXml.indexOf('<w:tbl>');
   const firstTr = docXml.indexOf('<w:tr', tblStart);
   const tblEnd = docXml.indexOf('</w:tbl>', tblStart);
 
@@ -529,12 +590,13 @@ function generateDocxClientSide(data) {
     // Cell padding: 50 twips left/right, 0 top/bottom
     .replace('</w:tblBorders></w:tblPr>',
       '</w:tblBorders><w:tblCellMar><w:top w:w="0" w:type="dxa"/><w:left w:w="50" w:type="dxa"/>' +
-      '<w:bottom w:w="0" w:type="dxa"/><w:right w:w="50" w:type="dxa"/></w:tblCellMar></w:tblPr>');
+      '<w:bottom w:w="0" w:type="dxa"/><w:right w:w="50" w:type="dxa"/></w:tblCellMar></w:tblPr>')
+    // Strip all cell background shading (w:shd) so all headers and cells are pure white/unshaded
+    .replace(/<w:shd\b[^>]*\/>/g, '');
   docXml = docXml.substring(0, tblStart) + newTbl + docXml.substring(tblEnd + 8);
 
-  // 3. Footnote formatting (reference format, editable in template settings)
   const footnote1 = (tpl.footnote1) ? tpl.footnote1 : "Commercial names are listed alphabetically according to pharmaceutical Egyptian market, so far.";
-  const footnote2 = (tpl.footnote2) ? tpl.footnote2 : "Intermediate & resistant antibiotics are listed alphabetically.";
+  const footnote2 = (tpl.footnote2) ? tpl.footnote2 : "Sensitive antibiotics are listed according to their in-vitro potency on the isolated organism whereas intermediate & resistant antibiotics are listed alphabetically.";
 
   const nbIdx = docXml.indexOf('N.B. 1-');
   const sectPrIdx = docXml.indexOf('<w:sectPr');
@@ -597,6 +659,9 @@ function generateDocxClientSide(data) {
   if (bodyStartIdx !== -1) {
     docXml = docXml.substring(0, bodyStartIdx + 8) + prependedXml + docXml.substring(bodyStartIdx + 8);
   }
+
+  // Remove all background shading from all table cells throughout the document (pure white cells)
+  docXml = docXml.replace(/<w:shd\b[^>]*\/>/g, '');
 
   // Catch-all: any run holding Arabic gets marked right-to-left, wherever it came
   // from (comment, unit name, footnotes, signatures, customised labels). Without

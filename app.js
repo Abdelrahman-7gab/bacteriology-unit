@@ -786,7 +786,7 @@ const DEFAULT_TEMPLATE_CONFIG = {
   secIntermediate: "Intermediate to",
   secResistant: "Resistant to",
   footnote1: "Commercial names are listed alphabetically according to pharmaceutical Egyptian market, so far.",
-  footnote2: "Intermediate & resistant antibiotics are listed alphabetically.",
+  footnote2: "Sensitive antibiotics are listed according to their in-vitro potency on the isolated organism whereas intermediate & resistant antibiotics are listed alphabetically.",
   // Page Margins (Inches)
   topMargin: 1.85,
   bottomMargin: 1.20,
@@ -813,6 +813,9 @@ function loadTemplateConfig() {
   if (saved) {
     try {
       const parsed = JSON.parse(saved);
+      if (parsed.footnote2 === "Intermediate & resistant antibiotics are listed alphabetically.") {
+        parsed.footnote2 = DEFAULT_TEMPLATE_CONFIG.footnote2;
+      }
       templateConfig = { ...DEFAULT_TEMPLATE_CONFIG, ...parsed };
     } catch (e) {
       templateConfig = { ...DEFAULT_TEMPLATE_CONFIG };
@@ -1482,6 +1485,38 @@ function getReportData() {
   };
 }
 
+function parseBacterialCountTokens(text) {
+  if (!text) return [];
+  let normalized = text
+    .replace(/10\^([0-9]+)/g, '10__SUP__$1__END__')
+    .replace(/10([⁴⁵⁶⁷⁸⁹])/g, (m, sup) => {
+      const map = { '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9' };
+      return '10__SUP__' + map[sup] + '__END__';
+    })
+    .replace(/(^|[\s><~])10([456789])(?=[\s,/.)-]|$)/g, '$110__SUP__$2__END__');
+
+  const tokens = [];
+  const parts = normalized.split(/(__SUP__[0-9]+__END__)/g);
+  for (const part of parts) {
+    if (part.startsWith('__SUP__') && part.endsWith('__END__')) {
+      const exp = part.slice(7, -7);
+      tokens.push({ text: exp, sup: true });
+    } else if (part.length > 0) {
+      tokens.push({ text: part, sup: false });
+    }
+  }
+  return tokens;
+}
+
+function formatBacterialCountHtml(text) {
+  const tokens = parseBacterialCountTokens(text);
+  if (!tokens.length) return '';
+  return tokens.map(tok => {
+    const escaped = escapeHtml(tok.text);
+    return tok.sup ? `<sup>${escaped}</sup>` : escaped;
+  }).join('');
+}
+
 /* ----------------------------------------------------
    OFFICIAL PAPER PREVIEW & PRINT SYNCING
    Matches the official paper report layout
@@ -1572,8 +1607,7 @@ function syncOfficialPaperPreview() {
     const countValEl = document.getElementById(`${prefix}-count-val`);
     if (countValEl) {
       const countText = data.bacterial_count || '>105 organisms/ml of the same species';
-      const formattedCount = escapeHtml(countText).replace('&gt;105', '&gt;10<sup>5</sup>');
-      countValEl.innerHTML = formattedCount;
+      countValEl.innerHTML = formatBacterialCountHtml(countText);
     }
 
     // 2B line labels and organism
@@ -1643,7 +1677,7 @@ function syncOfficialPaperPreview() {
     const fn1 = document.getElementById(`${prefix}-fn-1`);
     if (fn1) fn1.innerHTML = `<strong>N.B.: 1– </strong>${escapeHtml(templateConfig.footnote1)}`;
     const fn2 = document.getElementById(`${prefix}-fn-2`);
-    if (fn2) fn2.innerHTML = `2–${escapeHtml(templateConfig.footnote2)}`;
+    if (fn2) fn2.innerHTML = `2– ${escapeHtml(templateConfig.footnote2)}`;
 
     // Signature block & footer address
     const mdLabelEl = document.getElementById(`${prefix}-md-label`);
