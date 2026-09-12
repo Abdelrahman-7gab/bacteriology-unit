@@ -979,7 +979,7 @@ function exportDatabaseData() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = 'bacteriology_lab_data.json';
+  a.download = buildExportFileName('bacteriology_lab_data', '', '.json');
   document.body.appendChild(a);
   a.click();
   a.remove();
@@ -1775,7 +1775,7 @@ function exportTemplateData() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = 'bacteriology_report_template.json';
+  a.download = buildExportFileName('bacteriology_report_template', '', '.json');
   document.body.appendChild(a);
   a.click();
   a.remove();
@@ -1817,7 +1817,7 @@ function handleExportDocx() {
   try {
     if (typeof window.generateDocxClientSide !== 'function') throw new Error('Word export is unavailable');
     const blob = window.generateDocxClientSide(data);
-    triggerDownload(blob, data.bacteria_name);
+    triggerDownload(blob, data.patient);
     showToast('Word document downloaded successfully!', 'success');
   } catch (err) {
     console.error('Docx generation error:', err);
@@ -1825,12 +1825,12 @@ function handleExportDocx() {
   }
 }
 
-function triggerDownload(blob, bacteriaName) {
+function triggerDownload(blob, patient) {
   const url = window.URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  const safeName = (bacteriaName || 'Urine_Culture').replace(/[^a-zA-Z0-9_-]/g, '_');
-  a.download = `Bacteriology_Report_${safeName}.docx`;
+  const p = patient || {};
+  a.download = buildExportFileName('Bacteriology_Report', p.name, '.docx', p.dateReportRaw);
   document.body.appendChild(a);
   a.click();
   a.remove();
@@ -2204,6 +2204,26 @@ function escapeHtml(str) {
 
 function formatColumnHeader(text) {
   return escapeHtml(text).replace(/(\([^)]*\))/g, '<strong>$1</strong>');
+}
+
+// Strips characters that are illegal in filenames while keeping Arabic letters,
+// which the previous ASCII-only filter turned into a row of underscores.
+function sanitizeFileNamePart(text) {
+  return (text || '')
+    .replace(/[\\/:*?"<>|]+/g, ' ')
+    .replace(/\s+/g, '_')
+    .replace(/^_+|_+$/g, '')
+    .slice(0, 60);
+}
+
+// Reports for the same patient are exported repeatedly, so the date and a short
+// random suffix keep each download distinct instead of silently overwriting.
+function buildExportFileName(prefix, label, extension, isoDate) {
+  const date = /^\d{4}-\d{2}-\d{2}$/.test(isoDate || '')
+    ? isoDate
+    : new Date().toISOString().slice(0, 10);
+  const suffix = String(Math.floor(Math.random() * 1000000)).padStart(6, '0');
+  return [prefix, sanitizeFileNamePart(label), date, suffix].filter(Boolean).join('_') + extension;
 }
 
 // Isolates phone-number-like runs (digits/+/()/-) in <bdi dir="ltr"> so they don't

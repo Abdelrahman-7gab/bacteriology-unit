@@ -633,7 +633,7 @@ body {
   max-width: 210mm;
   min-height: 297mm;
   margin: 0 auto;
-  padding: 0.591in 0.492in 1.083in;
+  padding: 1.4in 0.5in 0.79in;
   border: 1px solid #cbd5e1;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
   font-family: Arial, Helvetica, sans-serif;
@@ -667,19 +667,19 @@ body {
 }
 
 .doc-header-line-1 {
-  font-size: 11pt;
+  font-size: 9pt;
   font-weight: normal;
   letter-spacing: 0.2px;
 }
 
 .doc-header-line-2 {
-  font-size: 13pt;
+  font-size: 11pt;
   font-weight: bold;
   color: #000000;
 }
 
 .doc-header-line-3 {
-  font-size: 11pt;
+  font-size: 9pt;
   font-weight: normal;
 }
 
@@ -692,10 +692,10 @@ body {
   border-top: 1.5px solid #000000;
   border-bottom: 1.5px solid #000000;
   background-color: #c0c0c0;
-  padding: 6px 4px;
-  margin-bottom: 16px;
+  padding: 4px 4px;
+  margin-bottom: 11px;
   font-family: "Times New Roman", Times, serif;
-  font-size: 11pt;
+  font-size: 10pt;
   color: #000000;
 }
 
@@ -719,17 +719,17 @@ body {
 }
 
 .patient-col:first-child .patient-label {
-  flex: 0 0 130px;
+  flex: 0 0 112px;
   font-weight: bold;
   color: #000000;
-  font-size: 12pt;
+  font-size: 10pt;
 }
 
 .patient-col:last-child .patient-label {
-  flex: 0 0 165px;
+  flex: 0 0 142px;
   font-weight: bold;
   color: #000000;
-  font-size: 12pt;
+  font-size: 10pt;
 }
 
 .patient-sep {
@@ -743,7 +743,7 @@ body {
   flex: 1;
   font-weight: bold;
   color: #000000;
-  font-size: 12pt;
+  font-size: 10pt;
 }
 
 .patient-col:first-child .patient-value {
@@ -783,14 +783,14 @@ body {
 }
 
 .official-title {
-  font-size: 16pt;
+  font-size: 11pt;
   font-weight: bold;
   margin-bottom: 4px;
   color: black;
 }
 
 .official-subtitle-line {
-  font-size: 13pt;
+  font-size: 9.5pt;
   font-weight: normal;
   margin-bottom: 4px;
   color: black;
@@ -808,8 +808,8 @@ body {
   table-layout: fixed;
   border-collapse: collapse;
   border: 1.5px solid black;
-  margin-top: 10px;
-  margin-bottom: 10px;
+  margin-top: 7px;
+  margin-bottom: 7px;
   direction: ltr;
 }
 
@@ -817,8 +817,8 @@ body {
 .official-table td {
   border-left: 1px solid black;
   border-right: 1px solid black;
-  padding: 1px 6px;
-  font-size: 11pt;
+  padding: 1px 5px;
+  font-size: 9pt;
   line-height: 1.05;
   vertical-align: middle;
   box-sizing: border-box;
@@ -886,7 +886,7 @@ body {
 .official-table tr.data-row td {
   border-top: 1px dotted #888;
   border-bottom: 1px dotted #888;
-  height: 16pt;
+  height: 13pt;
 }
 
 #preview-sensitive-body td,
@@ -899,16 +899,16 @@ body {
 }
 
 .official-footnotes {
-  font-size: 9.5pt;
-  line-height: 1.45;
-  margin-top: 10px;
+  font-size: 9pt;
+  line-height: 1.4;
+  margin-top: 8px;
   color: black;
 }
 
 .official-comment-container {
-  margin: 12px 0 8px;
-  font-size: 11pt;
-  line-height: 1.4;
+  margin: 9px 0 6px;
+  font-size: 9.5pt;
+  line-height: 1.35;
   color: black;
 }
 
@@ -1164,7 +1164,7 @@ body {
 @media print {
   @page {
     size: A4 portrait;
-    margin: 0.591in 0.492in 1.083in;
+    margin: 1.4in 0.5in 0.79in;
   }
 
   body {
@@ -1201,7 +1201,7 @@ body {
     padding: 0 !important;
     margin: 0 !important;
     max-width: 100% !important;
-    min-height: 10.02in !important;
+    min-height: 8.8in !important;
   }
 
   .official-header-img {

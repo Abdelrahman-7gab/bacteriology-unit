@@ -102,6 +102,35 @@ function docxBuildZip(files) {
   return out;
 }
 
+// Arabic / Arabic Supplement / Presentation Forms. Runs holding this text need
+// an explicit <w:rtl/> or older Word renders the words in reverse order.
+function docxHasArabic(str) {
+  return /[؀-ۿݐ-ݿﭐ-﷿ﹰ-﻿]/.test(str || '');
+}
+
+// Marks every run containing Arabic as RTL and its paragraph as bidi. Element
+// order matters in OOXML: <w:rtl/> belongs at the end of <w:rPr>, and <w:bidi/>
+// goes after <w:pStyle> but before spacing/indent/justification.
+function docxApplyArabicDirection(xml) {
+  return xml.replace(/<w:p(?: [^>]*)?>[\s\S]*?<\/w:p>/g, para => {
+    if (!docxHasArabic(para.replace(/<[^>]*>/g, ''))) return para;
+
+    let out = para.replace(/<w:r(?: [^>]*)?>[\s\S]*?<\/w:r>/g, run => {
+      const text = (run.match(/<w:t[^>]*>([\s\S]*?)<\/w:t>/) || ['', ''])[1];
+      if (!docxHasArabic(text) || /<w:rtl\b/.test(run)) return run;
+      if (/<w:rPr>/.test(run)) return run.replace('</w:rPr>', '<w:rtl/></w:rPr>');
+      return run.replace(/<w:r(?: [^>]*)?>/, m => m + '<w:rPr><w:rtl/></w:rPr>');
+    });
+
+    if (/<w:bidi\b/.test(out)) return out;
+    if (/<w:pPr\/>/.test(out)) return out.replace('<w:pPr/>', '<w:pPr><w:bidi/></w:pPr>');
+    if (/<w:pPr>/.test(out)) {
+      return out.replace(/<w:pPr>((?:<w:pStyle[^>]*\/>)?)/, '<w:pPr>$1<w:bidi/>');
+    }
+    return out.replace(/<w:p(?: [^>]*)?>/, m => m + '<w:pPr><w:bidi/></w:pPr>');
+  });
+}
+
 function docxEscapeXml(str) {
   if (!str) return ' ';
   return str.replace(/&/g, '&amp;')
@@ -137,7 +166,32 @@ function generateDocxClientSide(data) {
     return Math.max(p1, p2);
   }
 
+  // Rescale every run in the paragraph holding `marker`. The template ships the
+  // headings at 16.5pt and the findings lines at 13.5pt, which dwarf the 9pt
+  // results table and push long reports onto a second page.
+  function resizeParagraph(xml, marker, halfPoints) {
+    const idx = xml.indexOf(marker);
+    if (idx === -1) return xml;
+    const start = findParagraphStart(xml, idx);
+    const end = xml.indexOf('</w:p>', idx);
+    if (start === -1 || end === -1) return xml;
+    const para = xml.substring(start, end)
+      .replace(/<w:sz w:val="\d+"\/>/g, '<w:sz w:val="' + halfPoints + '"/>')
+      .replace(/<w:szCs w:val="\d+"\/>/g, '<w:szCs w:val="' + halfPoints + '"/>');
+    return xml.substring(0, start) + para + xml.substring(end);
+  }
+
   const tpl = data.template_config || {};
+
+  // Done before the text substitutions below, which only swap <w:t> contents.
+  docXml = resizeParagraph(docXml, '2- Urine Culture &amp; Sensitivity:', 24);
+  docXml = resizeParagraph(docXml, '2B- Culture revealed the growth of', 20);
+  docXml = resizeParagraph(docXml, '* Sensitivity according to', 20);
+
+  // Every table is sized to sit inside the printable area. The reference
+  // stationery runs its tables wider than the margins, which printers clip on
+  // the right-hand edge, so we stay within the text column instead.
+  const DOCX_TABLE_W = 10300;
 
   function buildDoctorHeaderXml(tpl) {
     const r1 = docxEscapeXml(tpl.docHeaderRight1 || "مدير فرع منيا القمح");
@@ -147,22 +201,26 @@ function generateDocxClientSide(data) {
     const l2 = docxEscapeXml(tpl.docHeaderLeft2 || "أ.د./ حسام الشرقاوي");
     const l3 = docxEscapeXml(tpl.docHeaderLeft3 || "أستاذ الميكروبيولوجي والمناعة");
 
-    // Arabic is a complex script: Word honours bCs/szCs for it, not b/sz.
+    // Arabic is a complex script: Word honours bCs/szCs for it, not b/sz, and
+    // without an explicit bidi/rtl marking older Word lays the words out
+    // left-to-right, which reverses their order on screen and in print.
     const line = (text, size, bold) =>
-      '<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:before="0" w:after="20" w:line="240" w:lineRule="auto"/></w:pPr>' +
+      '<w:p><w:pPr>' + (docxHasArabic(text) ? '<w:bidi/>' : '') +
+      '<w:jc w:val="center"/><w:spacing w:before="0" w:after="20" w:line="240" w:lineRule="auto"/></w:pPr>' +
       '<w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>' +
       (bold ? '<w:b/><w:bCs/>' : '') +
-      '<w:sz w:val="' + size + '"/><w:szCs w:val="' + size + '"/></w:rPr>' +
+      '<w:sz w:val="' + size + '"/><w:szCs w:val="' + size + '"/>' +
+      (docxHasArabic(text) ? '<w:rtl/>' : '') + '</w:rPr>' +
       '<w:t xml:space="preserve">' + text + '</w:t></w:r></w:p>';
 
-    return '<w:tbl><w:tblPr><w:tblW w:type="dxa" w:w="10704"/><w:tblInd w:w="-108" w:type="dxa"/><w:tblBorders>' +
+    return '<w:tbl><w:tblPr><w:tblW w:type="dxa" w:w="' + DOCX_TABLE_W + '"/><w:tblBorders>' +
       '<w:top w:val="none"/><w:left w:val="none"/><w:bottom w:val="none"/><w:right w:val="none"/><w:insideH w:val="none"/><w:insideV w:val="none"/>' +
-      '</w:tblBorders><w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid><w:gridCol w:w="5211"/><w:gridCol w:w="5493"/></w:tblGrid><w:tr>' +
-      '<w:tc><w:tcPr><w:tcW w:type="dxa" w:w="5211"/></w:tcPr>' +
-      line(l1, 22, false) + line(l2, 26, true) + line(l3, 22, false) +
+      '</w:tblBorders><w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid><w:gridCol w:w="5014"/><w:gridCol w:w="5286"/></w:tblGrid><w:tr>' +
+      '<w:tc><w:tcPr><w:tcW w:type="dxa" w:w="5014"/></w:tcPr>' +
+      line(l1, 18, false) + line(l2, 22, true) + line(l3, 18, false) +
       '</w:tc>' +
-      '<w:tc><w:tcPr><w:tcW w:type="dxa" w:w="5493"/></w:tcPr>' +
-      line(r1, 22, false) + line(r2, 26, true) + line(r3, 22, false) +
+      '<w:tc><w:tcPr><w:tcW w:type="dxa" w:w="5286"/></w:tcPr>' +
+      line(r1, 18, false) + line(r2, 22, true) + line(r3, 18, false) +
       '</w:tc>' +
       '</w:tr></w:tbl>';
   }
@@ -179,34 +237,36 @@ function generateDocxClientSide(data) {
     // Reference stationery: grey-filled cells, Times New Roman 12pt, bold labels
     // and bold left-hand values. Arabic needs bCs/szCs alongside b/sz.
     const SHADE = '<w:shd w:val="clear" w:color="auto" w:fill="C0C0C0"/>';
-    const cell = (width, align, bold, text) =>
-      '<w:tc><w:tcPr><w:tcW w:type="dxa" w:w="' + width + '"/>' + SHADE + '<w:vAlign w:val="center"/></w:tcPr>' +
-      '<w:p><w:pPr>' + (align ? '<w:jc w:val="' + align + '"/>' : '') +
-      '<w:spacing w:before="15" w:after="15" w:line="240" w:lineRule="auto"/></w:pPr>' +
-      '<w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>' +
-      (bold ? '<w:b/><w:bCs/>' : '') +
-      '<w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr>' +
-      '<w:t xml:space="preserve">' + text + '</w:t></w:r></w:p></w:tc>';
+    const cell = (width, align, bold, text) => {
+      const rtl = docxHasArabic(text);
+      return '<w:tc><w:tcPr><w:tcW w:type="dxa" w:w="' + width + '"/>' + SHADE + '<w:vAlign w:val="center"/></w:tcPr>' +
+        '<w:p><w:pPr>' + (rtl ? '<w:bidi/>' : '') + (align ? '<w:jc w:val="' + align + '"/>' : '') +
+        '<w:spacing w:before="15" w:after="15" w:line="240" w:lineRule="auto"/></w:pPr>' +
+        '<w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>' +
+        (bold ? '<w:b/><w:bCs/>' : '') +
+        '<w:sz w:val="20"/><w:szCs w:val="20"/>' + (rtl ? '<w:rtl/>' : '') + '</w:rPr>' +
+        '<w:t xml:space="preserve">' + text + '</w:t></w:r></w:p></w:tc>';
+    };
 
     function makeRow(lbl1, val1, lbl2, val2) {
       return '<w:tr>' +
-        cell(1505, null, true, lbl1) +
-        cell(278, 'center', true, ':') +
-        cell(3634, 'center', true, val1) +
-        cell(1817, null, true, lbl2) +
-        cell(278, 'center', true, ':') +
-        cell(3526, 'center', false, val2) +
+        cell(1404, null, true, lbl1) +
+        cell(259, 'center', true, ':') +
+        cell(3391, 'center', true, val1) +
+        cell(1695, null, true, lbl2) +
+        cell(259, 'center', true, ':') +
+        cell(3292, 'center', false, val2) +
         '</w:tr>';
     }
 
-    return '<w:tbl><w:tblPr><w:tblW w:type="dxa" w:w="11038"/><w:tblInd w:w="-108" w:type="dxa"/><w:tblBorders>' +
+    return '<w:tbl><w:tblPr><w:tblW w:type="dxa" w:w="' + DOCX_TABLE_W + '"/><w:tblBorders>' +
       '<w:top w:val="single" w:sz="10" w:space="0" w:color="111111"/>' +
       '<w:bottom w:val="single" w:sz="10" w:space="0" w:color="111111"/>' +
       '<w:left w:val="none"/><w:right w:val="none"/><w:insideH w:val="none"/><w:insideV w:val="none"/>' +
       '</w:tblBorders><w:tblLayout w:type="fixed"/>' +
       '<w:tblCellMar><w:top w:w="0" w:type="dxa"/><w:left w:w="0" w:type="dxa"/><w:bottom w:w="0" w:type="dxa"/><w:right w:w="0" w:type="dxa"/></w:tblCellMar>' +
       '</w:tblPr><w:tblGrid>' +
-      '<w:gridCol w:w="1505"/><w:gridCol w:w="278"/><w:gridCol w:w="3634"/><w:gridCol w:w="1817"/><w:gridCol w:w="278"/><w:gridCol w:w="3526"/>' +
+      '<w:gridCol w:w="1404"/><w:gridCol w:w="259"/><w:gridCol w:w="3391"/><w:gridCol w:w="1695"/><w:gridCol w:w="259"/><w:gridCol w:w="3292"/>' +
       '</w:tblGrid>' +
       makeRow('Name', nameVal, 'Lab. Code No.', labVal) +
       makeRow('Age &amp; Sex', ageSexVal, 'Date of Sampling', dateSampVal) +
@@ -222,15 +282,15 @@ function generateDocxClientSide(data) {
     const ucName = docxEscapeXml(tpl.unitConsultantName || 'Dr. / Hosam Elsharkawy');
 
     return '<w:p><w:pPr><w:spacing w:before="1200" w:after="80"/></w:pPr></w:p>' +
-      '<w:tbl><w:tblPr><w:tblW w:type="dxa" w:w="10704"/><w:tblInd w:w="-108" w:type="dxa"/><w:tblBorders>' +
+      '<w:tbl><w:tblPr><w:tblW w:type="dxa" w:w="' + DOCX_TABLE_W + '"/><w:tblBorders>' +
       '<w:top w:val="none"/><w:left w:val="none"/><w:bottom w:val="none"/><w:right w:val="none"/><w:insideH w:val="none"/><w:insideV w:val="none"/>' +
-      '</w:tblBorders><w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid><w:gridCol w:w="5352"/><w:gridCol w:w="5352"/></w:tblGrid><w:tr>' +
-      '<w:tc><w:tcPr><w:tcW w:type="dxa" w:w="5352"/></w:tcPr>' +
-      '<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:after="20"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/><w:b/><w:i/><w:sz w:val="22"/></w:rPr><w:t xml:space="preserve">' + mdLabel + '</w:t></w:r></w:p>' +
-      '<w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/><w:i/><w:sz w:val="21"/></w:rPr><w:t xml:space="preserve">' + mdName + '</w:t></w:r></w:p></w:tc>' +
-      '<w:tc><w:tcPr><w:tcW w:type="dxa" w:w="5352"/></w:tcPr>' +
-      '<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:after="20"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/><w:b/><w:i/><w:sz w:val="22"/></w:rPr><w:t xml:space="preserve">' + ucLabel + '</w:t></w:r></w:p>' +
-      '<w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/><w:i/><w:sz w:val="21"/></w:rPr><w:t xml:space="preserve">' + ucName + '</w:t></w:r></w:p></w:tc>' +
+      '</w:tblBorders><w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid><w:gridCol w:w="5150"/><w:gridCol w:w="5150"/></w:tblGrid><w:tr>' +
+      '<w:tc><w:tcPr><w:tcW w:type="dxa" w:w="5150"/></w:tcPr>' +
+      '<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:after="20"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/><w:b/><w:i/><w:sz w:val="20"/></w:rPr><w:t xml:space="preserve">' + mdLabel + '</w:t></w:r></w:p>' +
+      '<w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/><w:i/><w:sz w:val="19"/></w:rPr><w:t xml:space="preserve">' + mdName + '</w:t></w:r></w:p></w:tc>' +
+      '<w:tc><w:tcPr><w:tcW w:type="dxa" w:w="5150"/></w:tcPr>' +
+      '<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:after="20"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/><w:b/><w:i/><w:sz w:val="20"/></w:rPr><w:t xml:space="preserve">' + ucLabel + '</w:t></w:r></w:p>' +
+      '<w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/><w:i/><w:sz w:val="19"/></w:rPr><w:t xml:space="preserve">' + ucName + '</w:t></w:r></w:p></w:tc>' +
       '</w:tr></w:tbl>' +
       '<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="120" w:lineRule="exact"/><w:rPr><w:sz w:val="6"/></w:rPr></w:pPr></w:p>';
   }
@@ -336,9 +396,9 @@ function generateDocxClientSide(data) {
         : ">10⁵ organisms/ml of the same species";
       
       const newP2a = '<w:p><w:pPr><w:spacing w:before="0" w:after="20" w:line="240" w:lineRule="auto"/></w:pPr>' +
-        '<w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/><w:b w:val="0"/><w:i w:val="0"/><w:sz w:val="27"/></w:rPr>' +
+        '<w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/><w:b w:val="0"/><w:i w:val="0"/><w:sz w:val="20"/></w:rPr>' +
         '<w:t xml:space="preserve">' + docxEscapeXml(lbl2a) + '</w:t></w:r>' +
-        '<w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/><w:b w:val="0"/><w:i w:val="0"/><w:sz w:val="27"/></w:rPr>' +
+        '<w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/><w:b w:val="0"/><w:i w:val="0"/><w:sz w:val="20"/></w:rPr>' +
         '<w:t xml:space="preserve">' + docxEscapeXml(countVal) + '</w:t></w:r></w:p>';
       
       docXml = docXml.substring(0, pStart) + newP2a + docXml.substring(pEnd + 6);
@@ -440,9 +500,12 @@ function generateDocxClientSide(data) {
 
   newTbl += '</w:tbl>';
   newTbl = newTbl
-    .replace(/w:w="15200"/g, 'w:w="11180"')
-    .replace(/w:w="4600"/g, 'w:w="3077"')
-    .replace(/w:w="10600"/g, 'w:w="8103"')
+    .replace(/w:w="15200"/g, 'w:w="' + DOCX_TABLE_W + '"')
+    .replace(/w:w="4600"/g, 'w:w="2835"')
+    .replace(/w:w="10600"/g, 'w:w="7465"')
+    // Dense table: the template's 11.5-13pt body type wastes vertical space
+    .replace(/<w:sz w:val="23"\/>/g, '<w:sz w:val="18"/>')
+    .replace(/<w:sz w:val="26"\/>/g, '<w:sz w:val="20"/>')
     // Default cell padding (108 twips a side) wastes width and wraps long trade
     // name lists; the reference stationery uses a much tighter inset.
     .replace('</w:tblBorders></w:tblPr>',
@@ -459,8 +522,8 @@ function generateDocxClientSide(data) {
   if (nbIdx !== -1 && sectPrIdx !== -1) {
     const pStart = findParagraphStart(docXml, nbIdx);
     if (pStart !== -1) {
-      const customNbXml = '<w:p><w:pPr><w:spacing w:before="40" w:after="0" w:line="240" w:lineRule="auto"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/><w:b/><w:sz w:val="21"/></w:rPr><w:t xml:space="preserve">N.B.: 1– </w:t></w:r><w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/><w:sz w:val="21"/></w:rPr><w:t>' + docxEscapeXml(footnote1) + '</w:t></w:r></w:p>' +
-        '<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/><w:ind w:left="680" w:hanging="0"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/><w:sz w:val="21"/></w:rPr><w:t>2– ' + docxEscapeXml(footnote2) + '</w:t></w:r></w:p>';
+      const customNbXml = '<w:p><w:pPr><w:spacing w:before="40" w:after="0" w:line="240" w:lineRule="auto"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/><w:b/><w:sz w:val="18"/></w:rPr><w:t xml:space="preserve">N.B.: 1– </w:t></w:r><w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/><w:sz w:val="18"/></w:rPr><w:t>' + docxEscapeXml(footnote1) + '</w:t></w:r></w:p>' +
+        '<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/><w:ind w:left="680" w:hanging="0"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/><w:sz w:val="18"/></w:rPr><w:t>2– ' + docxEscapeXml(footnote2) + '</w:t></w:r></w:p>';
       docXml = docXml.substring(0, pStart) + customNbXml + docXml.substring(sectPrIdx);
     }
   }
@@ -468,8 +531,8 @@ function generateDocxClientSide(data) {
   // 4. Optional Comment: Placed strictly UNDER the N.B. Footnotes (before <w:sectPr)
   if (data.comment && data.comment.trim()) {
     const commentP = '<w:p><w:pPr><w:spacing w:before="180" w:after="40" w:line="240" w:lineRule="auto"/></w:pPr>' +
-      '<w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/><w:b/><w:sz w:val="23"/></w:rPr><w:t xml:space="preserve">Comment: </w:t></w:r>' +
-      '<w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/><w:sz w:val="23"/></w:rPr><w:t>' + docxEscapeXml(data.comment.trim()) + '</w:t></w:r></w:p>';
+      '<w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/><w:b/><w:sz w:val="19"/></w:rPr><w:t xml:space="preserve">Comment: </w:t></w:r>' +
+      '<w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/><w:sz w:val="19"/></w:rPr><w:t>' + docxEscapeXml(data.comment.trim()) + '</w:t></w:r></w:p>';
     
     const sectPrIdx = docXml.indexOf('<w:sectPr');
     if (sectPrIdx !== -1) {
@@ -491,7 +554,7 @@ function generateDocxClientSide(data) {
   docXml = docXml
     .replace(/<w:sectPr([^>]*)>/, '<w:sectPr$1><w:footerReference w:type="default" r:id="rIdReportFooter"/>')
     .replace(/<w:pgSz\b[^>]*\/>/, '<w:pgSz w:w="11906" w:h="16838"/>')
-    .replace(/<w:pgMar\b[^>]*\/>/, '<w:pgMar w:top="851" w:right="709" w:bottom="1559" w:left="709" w:header="0" w:footer="930" w:gutter="0"/>');
+    .replace(/<w:pgMar\b[^>]*\/>/, '<w:pgMar w:top="2016" w:right="720" w:bottom="1134" w:left="720" w:header="0" w:footer="680" w:gutter="0"/>');
 
   // Word merges two tables that touch with no paragraph between them, which would
   // force the header's 2 cells onto the patient table's 6-column grid.
@@ -509,6 +572,11 @@ function generateDocxClientSide(data) {
   if (bodyStartIdx !== -1) {
     docXml = docXml.substring(0, bodyStartIdx + 8) + prependedXml + docXml.substring(bodyStartIdx + 8);
   }
+
+  // Catch-all: any run holding Arabic gets marked right-to-left, wherever it came
+  // from (comment, unit name, footnotes, signatures, customised labels). Without
+  // this older Word lays those words out left-to-right and reverses them.
+  docXml = docxApplyArabicDirection(docXml);
 
   // Build files list
   const encoder = new TextEncoder();
