@@ -1,0 +1,386 @@
+/* The printed report, exactly as the first version printed it.
+   The rules below the scoping block are copied unchanged from that version's style.css
+   (the .official-* sheet and its print rules), so a printout matches the old one line for line.
+   The Word file is not affected: it is built by docx_builder.js. */
+
+/* The first version's global reset and body type, applied only inside the print sheet.
+   :where() keeps the reset at the same weight as the old "*" rule. */
+:where(.print-only-container, .print-only-container *) { box-sizing: border-box; margin: 0; padding: 0; }
+.print-only-container {
+  display: none;
+  font-family: Arial, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, sans-serif;
+  font-size: 16px;
+  color: #0f172a;
+  line-height: 1.5;
+  -webkit-font-smoothing: auto;
+}
+/* base.css limits plain paragraphs to 65ch and balances their lines; the old sheet did neither. */
+.print-only-container p { max-width: none; text-wrap: wrap; }
+
+.official-paper-sheet {
+  background: white;
+  width: 100%;
+  max-width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto;
+  padding: 1.85in 0.5in 1.2in;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  font-family: Arial, Helvetica, sans-serif;
+  color: black;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Section 1: Top Doctor Header */
+.official-doctor-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 6px;
+  padding: 0 4px;
+  font-family: "Times New Roman", Times, serif;
+  color: #000000;
+}
+
+.doctor-header-col {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.35;
+}
+
+.doctor-header-left,
+.doctor-header-right {
+  text-align: center;
+  direction: rtl;
+}
+
+.doc-header-line-1 {
+  font-size: 9pt;
+  font-weight: normal;
+  letter-spacing: 0.2px;
+}
+
+.doc-header-line-2 {
+  font-size: 11pt;
+  font-weight: bold;
+  color: #000000;
+}
+
+.doc-header-line-3 {
+  font-size: 9pt;
+  font-weight: normal;
+}
+
+.doc-header-divider {
+  display: none;
+}
+
+/* Section 2: Patient & Customer Information Block */
+.official-patient-block {
+  border-top: 1.5px solid #000000;
+  border-bottom: 1.5px solid #000000;
+  background-color: #ffffff;
+  padding: 4px 4px;
+  margin-bottom: 8px;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 10pt;
+  color: #000000;
+}
+
+.patient-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  column-gap: 24px;
+  row-gap: 3px;
+}
+
+.patient-col {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.patient-row {
+  display: flex;
+  align-items: baseline;
+  min-height: 22px;
+}
+
+.patient-col:first-child .patient-label {
+  flex: 0 0 112px;
+  font-weight: bold;
+  color: #000000;
+  font-size: 10pt;
+}
+
+.patient-col:last-child .patient-label {
+  flex: 0 0 142px;
+  font-weight: bold;
+  color: #000000;
+  font-size: 10pt;
+}
+
+.patient-sep {
+  flex: 0 0 14px;
+  font-weight: bold;
+  text-align: left;
+  color: #000000;
+}
+
+.patient-value {
+  flex: 1;
+  font-weight: bold;
+  color: #000000;
+  font-size: 10pt;
+}
+
+.patient-col:first-child .patient-value {
+  text-align: right;
+  padding-right: 15px;
+}
+
+.official-logo-wrapper {
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+.official-header-img {
+  display: none;
+}
+
+.official-header-box {
+  display: inline-block;
+  background: #ffffff;
+  border: 1.5px solid #111827;
+  box-shadow: none;
+  padding: 2px 18px;
+  margin: 0 auto;
+  font-family: "Times New Roman", Times, Georgia, "Palatino Linotype", serif;
+  font-style: italic;
+  font-weight: bold;
+  font-size: 15pt;
+  color: #111827;
+  text-align: center;
+  letter-spacing: 0.5px;
+  line-height: 1.2;
+}
+
+.official-title {
+  font-size: 10.5pt;
+  font-weight: bold;
+  margin-bottom: 3px;
+  color: black;
+}
+
+.official-subtitle-line {
+  font-size: 9.5pt;
+  font-weight: normal;
+  margin-bottom: 3px;
+  color: black;
+}
+
+.official-organism {
+  font-style: italic;
+  font-weight: bold;
+  text-decoration: underline;
+  color: #000000;
+}
+
+/* Official 2-Column Table */
+.official-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  border: 1.5px solid black;
+  margin-top: 5px;
+  margin-bottom: 5px;
+  direction: ltr;
+}
+
+.official-table th,
+.official-table td {
+  border-left: 1px solid black;
+  border-right: 1px solid black;
+  padding: 1px 4px;
+  font-size: 8pt;
+  line-height: 1.0;
+  vertical-align: middle;
+  box-sizing: border-box;
+  overflow-wrap: break-word;
+  text-align: left;
+}
+
+.official-table th {
+  font-weight: normal;
+  font-style: italic;
+  border-bottom: 1.5px solid black;
+  background-color: white;
+  text-align: left;
+}
+
+.official-table th strong {
+  font-weight: bold;
+}
+
+.official-table thead tr {
+  height: 15pt;
+}
+
+.official-table col.col-generic,
+.official-table th.col-generic,
+.official-table td.cell-generic {
+  width: 30.263%;
+}
+
+.official-table td.cell-generic {
+  font-weight: normal;
+}
+
+.official-table col.col-trade,
+.official-table th.col-trade,
+.official-table td.cell-trade {
+  width: 69.737%;
+}
+
+.official-table td.cell-trade {
+  font-weight: normal;
+}
+
+.official-table tr.section-row td {
+  font-weight: bold;
+  font-style: italic;
+  text-align: left;
+  font-size: 10pt;
+  border-top: 1.5px solid black;
+  border-bottom: 1.5px solid black;
+  background-color: white;
+  padding: 1px 4px;
+  height: 14pt;
+  width: 100%;
+}
+
+.official-table tr.section-row td span {
+  position: relative;
+  left: 30.263%;
+  display: block;
+  width: max-content;
+  transform: translateX(-50%);
+}
+
+.official-table tr.data-row td {
+  border-top: 1px dotted #888;
+  border-bottom: 1px dotted #888;
+  height: 11pt;
+}
+
+#preview-sensitive-body td,
+#print-sensitive-body td {
+  font-weight: bold;
+}
+
+.official-table tr.data-row:first-of-type td {
+  border-top: none;
+}
+
+.official-footnotes {
+  font-size: 9pt;
+  line-height: 1.4;
+  margin-top: 8px;
+  color: black;
+}
+
+.official-comment-container {
+  margin: 9px 0 6px;
+  font-size: 9.5pt;
+  line-height: 1.35;
+  color: black;
+}
+
+.official-comment-container strong {
+  font-weight: bold;
+}
+
+.official-footnotes p {
+  margin-bottom: 2px;
+}
+
+.official-report-footer {
+  margin-top: auto;
+  padding-top: 8mm;
+  color: black;
+  break-inside: avoid;
+}
+
+.official-signatures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20mm;
+  margin: 0 8mm 6mm;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 10.5pt;
+  font-style: italic;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.official-signature {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.official-signature strong {
+  font-size: 11pt;
+}
+
+.official-address {
+  font-size: 9pt;
+  line-height: 1.3;
+  text-align: center;
+  margin-bottom: 2px;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 1.85in 0.5in 1.2in;
+  }
+
+  html, body {
+    background: white !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: block !important;
+    min-height: 0 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body > :not(.print-only-container) {
+    display: none !important;
+  }
+
+  .print-only-container {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 11pt !important;
+    color: black !important;
+  }
+
+  .official-paper-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+    min-height: 8.4in !important;
+  }
+
+  .official-header-img {
+    display: none !important;
+  }
+}

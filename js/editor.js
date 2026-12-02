@@ -121,10 +121,28 @@
     try {
       const blob = root.generateDocxClientSide(getReportData());
       await root.docx.renderAsync(blob, out, null, { className: 'docx', inWrapper: false, breakPages: true, renderHeaders: true, renderFooters: true, ignoreLastRenderedPageBreak: true });
+      keepTableEdgesOnly(out);
       fit();
       checkFit();
     } catch (err) {
       $('#fit-status').textContent = 'The preview could not be drawn: ' + err.message;
+    }
+  }
+
+  // The patient table in the Word file has a rule above and below the whole table only
+  // (tblBorders top and bottom, insideH none). docx-preview puts those rules on every cell, which
+  // draws a line between each row that Word does not. Keep them on the first and last row only.
+  function keepTableEdgesOnly(out) {
+    for (const table of $$('table', out)) {
+      const cells = $$(':scope > tbody > tr > td, :scope > tr > td', table);
+      if (!cells.length || !cells.every(td => td.style.borderLeftStyle === 'none' && td.style.borderRightStyle === 'none' && td.style.borderTopStyle === 'solid' && td.style.borderBottomStyle === 'solid')) continue;
+      const rows = [...table.rows];
+      rows.forEach((tr, i) => {
+        for (const td of tr.cells) {
+          if (i > 0) td.style.borderTopStyle = 'none';
+          if (i < rows.length - 1) td.style.borderBottomStyle = 'none';
+        }
+      });
     }
   }
 
@@ -168,10 +186,11 @@
     }
   }
 
+  // Prints the first version's report sheet (js/print.js), not the preview, so printouts match
+  // what the lab printed before. The beforeprint listener in init() covers the browser's own Print menu.
   function printReport() {
-    if (location.hash && location.hash !== '#report') location.hash = '#report';
-    clearTimeout(previewTimer);
-    renderPreview().then(() => root.print());
+    root.BU.print.fill(getReportData());
+    root.print();
   }
 
   async function newReport() {
@@ -251,6 +270,7 @@
 
     $('#btn-export').addEventListener('click', exportWord);
     $('#btn-print').addEventListener('click', printReport);
+    root.addEventListener('beforeprint', () => root.BU.print.fill(getReportData()));
     $('#btn-new').addEventListener('click', newReport);
     new ResizeObserver(() => fit()).observe($('#stage'));
 

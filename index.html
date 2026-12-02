@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600&family=Atkinson+Hyperlegible+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/print-sheet.css">
 </head>
 <body>
   <svg width="0" height="0" class="visually-hidden" aria-hidden="true">
@@ -284,6 +285,142 @@
   <p class="toast" id="toast" role="status" aria-live="polite"></p>
 
   <!-- Plain scripts, no build step: opening index.html straight from disk still works. -->
+  <!-- The printed report: the first version's sheet, filled by js/print.js just before printing -->
+  <div class="print-only-container">
+    <div class="official-paper-sheet" id="print-sheet">
+      <div class="doc-header-divider" id="print-doc-divider"></div>
+      <!-- Section 1: Top Doctor Header (Stationery) -->
+      <div id="print-doctor-header" class="official-doctor-header">
+        <div class="doctor-header-col doctor-header-left">
+          <div class="doc-header-line-1" id="print-doc-left-1">رئيس مجلس الإدارة</div>
+          <div class="doc-header-line-2" id="print-doc-left-2">أ.د./ حسام الشرقاوي</div>
+          <div class="doc-header-line-3" id="print-doc-left-3">أستاذ الميكروبيولوجي والمناعة</div>
+        </div>
+        <div class="doctor-header-col doctor-header-right">
+          <div class="doc-header-line-1" id="print-doc-right-1">مدير فرع منيا القمح</div>
+          <div class="doc-header-line-2" id="print-doc-right-2">أ.د./ محمد حجاب</div>
+          <div class="doc-header-line-3" id="print-doc-right-3">أستاذ الطفيليات الطبية</div>
+        </div>
+      </div>
+      <!-- Section 2: Patient & Customer Information Block -->
+      <div class="official-patient-block" id="print-patient-block">
+        <div class="patient-grid">
+          <div class="patient-col">
+            <div class="patient-row">
+              <span class="patient-label">Name</span>
+              <span class="patient-sep">:</span>
+              <span class="patient-value" id="print-patient-name-val"></span>
+            </div>
+            <div class="patient-row">
+              <span class="patient-label">Age &amp; Sex</span>
+              <span class="patient-sep">:</span>
+              <span class="patient-value" id="print-patient-agesex-val"></span>
+            </div>
+            <div class="patient-row">
+              <span class="patient-label">Referred By</span>
+              <span class="patient-sep">:</span>
+              <span class="patient-value" id="print-patient-referred-val"></span>
+            </div>
+          </div>
+          <div class="patient-col">
+            <div class="patient-row">
+              <span class="patient-label">Lab. Code No.</span>
+              <span class="patient-sep">:</span>
+              <span class="patient-value" id="print-patient-labcode-val"></span>
+            </div>
+            <div class="patient-row">
+              <span class="patient-label">Date of Sampling</span>
+              <span class="patient-sep">:</span>
+              <span class="patient-value" id="print-patient-datesampling-val"></span>
+            </div>
+            <div class="patient-row">
+              <span class="patient-label">Date of Report</span>
+              <span class="patient-sep">:</span>
+              <span class="patient-value" id="print-patient-datereport-val"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Official Unit Header -->
+      <div class="official-logo-wrapper">
+        <div id="print-header-unit-custom" class="official-header-box">Bacteriology Unit</div>
+      </div>
+
+      <div class="official-title" id="print-official-title">2- Urine Culture & Sensitivity:</div>
+      <div class="official-subtitle-line" id="print-line-2a">
+        <span id="print-lbl-2a">2A- The bacterial count is </span><span id="print-count-val">&gt;10<sup>5</sup> organisms/ml of the same species</span>
+      </div>
+      <div class="official-subtitle-line" id="print-line-2b">
+        <span id="print-lbl-2b-prefix">2B- Culture revealed the growth of </span><span id="print-organism" class="official-organism"></span><span id="print-lbl-2b-suffix">, which is:</span>
+      </div>
+      <div class="official-subtitle-line" id="print-line-sensitivity">
+        <span id="print-lbl-sens-prefix">* Sensitivity according to </span><span id="print-standard">CLSI</span><span id="print-lbl-sens-suffix"> :-</span>
+      </div>
+
+      <table class="official-table">
+        <colgroup>
+          <col class="col-generic">
+          <col class="col-trade">
+        </colgroup>
+        <thead>
+          <tr>
+            <th class="col-generic" id="print-col-generic">Generic Name <strong>(Scientific Name)</strong></th>
+            <th class="col-trade" id="print-col-trade">Trade Name <strong>(Commercial Name)</strong></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="section-row">
+            <td colspan="2" id="print-lbl-sensitive"><span>Sensitive to</span></td>
+          </tr>
+        </tbody>
+        <tbody id="print-sensitive-body"></tbody>
+
+        <tbody>
+          <tr class="section-row">
+            <td colspan="2" id="print-lbl-intermediate"><span>Intermediate to</span></td>
+          </tr>
+        </tbody>
+        <tbody id="print-intermediate-body"></tbody>
+
+        <tbody>
+          <tr class="section-row">
+            <td colspan="2" id="print-lbl-resistant"><span>Resistant to</span></td>
+          </tr>
+        </tbody>
+        <tbody id="print-resistant-body"></tbody>
+      </table>
+
+      <div class="official-footnotes" id="print-footnotes">
+        <p id="print-fn-1"><strong>N.B.: 1– </strong>Commercial names are listed alphabetically according to pharmaceutical Egyptian market, so far.</p>
+        <p id="print-fn-2" style="margin-left: 1.5rem;">2– Sensitive antibiotics are listed according to their in-vitro potency on the isolated organism whereas intermediate &amp; resistant antibiotics are listed alphabetically.</p>
+      </div>
+
+      <!-- Optional Comment (Print) - Strictly Under N.B. Footnotes -->
+      <div id="print-comment-container" class="official-comment-container" style="display: none;">
+        <p><strong>Comment: </strong><span id="print-comment-text"></span></p>
+      </div>
+
+      <footer class="official-report-footer">
+        <div class="official-signatures">
+          <div class="official-signature">
+            <strong id="print-md-label">Medical Director</strong>
+            <span id="print-md-name">D/. Mohamed Hegab</span>
+          </div>
+          <div class="official-signature">
+            <strong id="print-uc-label">Unit Consultant</strong>
+            <span id="print-uc-name">Dr. / Hosam Elsharkawy</span>
+          </div>
+        </div>
+        <p class="official-address" dir="rtl" id="print-footer-address">
+          فرع منيا القمح: شارع سعد زغلول (امام موقف الاتوبيس) - تليفون وفاكس:
+          <bdi dir="ltr">(+2) 055 3662407</bdi> - محمول:
+          <bdi dir="ltr">(+2) 01065785553</bdi>
+        </p>
+      </footer>
+    </div>
+  </div>
+
   <script src="vendor/jszip.min.js"></script>
   <script src="vendor/docx-preview.min.js"></script>
   <script src="js/data.js"></script>
@@ -292,6 +429,7 @@
   <script src="js/search.js"></script>
   <script src="js/storage.js"></script>
   <script src="js/ui.js"></script>
+  <script src="js/print.js"></script>
   <script src="js/editor.js"></script>
   <script src="js/database.js"></script>
   <script src="js/stationery.js"></script>

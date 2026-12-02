@@ -322,12 +322,4 @@ select[dir="rtl"] { background-position: left 14px center, left 19px center; }
   .db-tools, .db-tools .combo { width: 100%; margin-left: 0; }
 }
 
-@media print {
-  .topbar, .editor, .preview-head, .toast, .statusbar, .view--db, .view--st { display: none !important; }
-  body, .view--report { display: block; background: none; }
-  .preview, .stage { position: static; height: auto; padding: 0; background: none; overflow: visible; border: 0; display: block; }
-  .sheet-scale { width: auto !important; height: auto !important; overflow: visible; }
-  #docx-out { transform: none !important; }
-  #docx-out section.docx { margin: 0; box-shadow: none; border: 0; border-radius: 0; break-after: page; }
-  @page { size: A4; margin: 0; }
-}
+/* Printing uses the first version's report sheet: see css/print-sheet.css and js/print.js. */
