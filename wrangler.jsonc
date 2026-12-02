@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Static assets only, no Worker code. Serves bacteriology.abdelrahman-hegab.com and
+  // microbiology.abdelrahman-hegab.com (custom domains set in the Cloudflare dashboard).
+  // The project root is the site, so .assetsignore keeps everything else from being published.
+  "name": "bacteriology-unit",
+  "compatibility_date": "2026-11-29",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "."
+  }
+}

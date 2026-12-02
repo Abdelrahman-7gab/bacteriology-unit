@@ -18,7 +18,16 @@ Open `index.html` in a modern browser, or serve the folder with any static serve
 
 ## Deploy
 
-This is a static site. Upload the project files to Cloudflare Pages, GitHub Pages, Netlify or any static host. No build command is needed, and the output folder is the project root.
+The site runs as static assets on the Cloudflare Worker `bacteriology-unit`, at bacteriology.abdelrahman-hegab.com and microbiology.abdelrahman-hegab.com. There is no build step:
+
+```
+npm install
+npx wrangler login   # once per computer
+npm test
+npm run deploy       # wrangler deploy
+```
+
+`wrangler.jsonc` publishes the project root, and `.assetsignore` keeps everything that is not part of the site (README, package files, tests, the type file) from being published. Add a new non-site file there too. `_headers` sets the Content Security Policy and the other security headers.
 
 Keep the site on the same address as before. Saved antibiotics, organisms and stationery live in the browser and belong to the site's address, so a new domain or subdomain would start from the built-in lists.
 
@@ -47,6 +56,7 @@ npm run check   # type check of js/report.js, js/search.js and js/storage.js
 - `js/main.js` — start-up, screen switching and keyboard shortcuts.
 - `docx_builder.js` — in-browser `.docx` builder with the embedded report template. Do not edit it without updating the golden hashes on purpose.
 - `vendor/` — JSZip and docx-preview, used only to draw the preview. See `vendor/README.md`.
+- `wrangler.jsonc`, `.assetsignore`, `_headers` — deploying, and what is published.
 
 These are plain scripts, not ES modules, so opening `index.html` straight from disk still works.
 

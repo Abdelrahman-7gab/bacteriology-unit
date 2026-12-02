@@ -1,0 +1,16 @@
+# Files in the project root that are not part of the site. Wrangler publishes everything else.
+.git
+.gitignore
+.assetsignore
+.wrangler
+.dev.vars*
+.env*
+node_modules
+wrangler.jsonc
+package.json
+package-lock.json
+jsconfig.json
+README.md
+tests
+js/types.d.ts
+vendor/README.md
