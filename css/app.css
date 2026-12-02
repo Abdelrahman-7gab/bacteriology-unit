@@ -242,7 +242,7 @@ input[type="checkbox"] { width: 18px; min-height: 18px; accent-color: var(--colo
 .db-head h1 { font-size: var(--text-2xl); margin-right: var(--space-md); max-width: none; }
 .db-tools { margin-left: auto; display: flex; gap: var(--space-xs); align-items: center; flex-wrap: wrap; }
 .db-tools .combo { width: 300px; }
-.db-table-wrap { overflow-x: auto; background: var(--color-paper-2); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); box-shadow: var(--shadow-card); }
+.db-table-wrap { position: relative; /* keeps the hidden "Actions" label inside the scroll box */ overflow-x: auto; background: var(--color-paper-2); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); box-shadow: var(--shadow-card); }
 .db-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
 .db-table th { text-align: left; font-weight: 500; color: var(--color-muted); padding: var(--space-sm) var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule); white-space: nowrap; background: var(--color-paper-3); }
 .db-table td { padding: var(--space-sm) var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule); vertical-align: middle; }
@@ -254,9 +254,10 @@ input[type="checkbox"] { width: 18px; min-height: 18px; accent-color: var(--colo
 .db-table .a { font-family: var(--font-outlier); font-size: var(--text-xs); color: var(--color-muted); }
 .db-table .t { color: var(--color-ink-2); }
 .db-table .act { width: 1%; white-space: nowrap; text-align: right; }
-.db-table .act--edit { display: flex; gap: var(--space-2xs); justify-content: flex-end; }
+/* the cell stays a table cell; only the wrapper inside is flex, so the buttons keep their own column */
+.db-table .act-edit { display: flex; gap: var(--space-2xs); justify-content: flex-end; }
 .db-table tr.is-editing td { background: var(--color-accent-soft); }
-.db-table tr.is-editing input { min-height: 32px; font-size: var(--text-sm); }
+.db-table tr.is-editing input { width: 100%; min-width: 8rem; min-height: 32px; font-size: var(--text-sm); }
 .db-table .empty { color: var(--color-muted); text-align: center; padding: var(--space-xl); }
 
 /* ---------- stationery ---------- */

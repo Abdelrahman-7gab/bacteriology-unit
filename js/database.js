@@ -34,7 +34,7 @@
     const actions = r => `<td class="act">
       <button type="button" class="icon-btn" data-edit="${esc(r.id)}" aria-label="Edit ${esc(r.generic || r.name)}" title="Edit"><svg width="16" height="16"><use href="#i-pen"/></svg></button>
       <button type="button" class="icon-btn icon-btn--danger" data-del="${esc(r.id)}" aria-label="Delete ${esc(r.generic || r.name)}" title="Delete"><svg width="16" height="16"><use href="#i-x"/></svg></button></td>`;
-    const saveCell = '<td class="act act--edit"><button type="button" class="btn btn--sm" data-cancel>Cancel</button><button type="button" class="btn btn--sm btn--primary" data-save>Save</button></td>';
+    const saveCell = '<td class="act"><div class="act-edit"><button type="button" class="btn btn--sm" data-cancel>Cancel</button><button type="button" class="btn btn--sm btn--primary" data-save>Save</button></div></td>';
 
     $('#db-body').innerHTML = rows.length ? rows.map(r => {
       if (view.editing === r.id) {
