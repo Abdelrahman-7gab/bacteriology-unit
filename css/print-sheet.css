@@ -4,8 +4,9 @@
    The Word file is not affected: it is built by docx_builder.js. */
 
 /* The first version's global reset and body type, applied only inside the print sheet.
-   :where() keeps the reset at the same weight as the old "*" rule. */
-:where(.print-only-container, .print-only-container *) { box-sizing: border-box; margin: 0; padding: 0; }
+   It comes first, so every sheet rule below still overrides it, as they overrode the old "*" rule.
+   (Plain selectors, not :where(), so browsers older than Chrome 88 keep it.) */
+.print-only-container, .print-only-container * { box-sizing: border-box; margin: 0; padding: 0; }
 .print-only-container {
   display: none;
   font-family: Arial, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, sans-serif;

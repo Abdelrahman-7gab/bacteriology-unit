@@ -15,7 +15,7 @@
   --editor-max: 820px;
 }
 
-body { min-height: 100dvh; display: flex; flex-direction: column; }
+body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
 kbd {
   display: inline-block; min-width: 1.6em; text-align: center;
   font-family: var(--font-outlier); font-size: var(--text-xs); line-height: 1.5;
@@ -29,7 +29,7 @@ kbd {
 .topbar {
   position: sticky; top: 0; z-index: var(--z-sticky-nav);
   display: flex; align-items: center; gap: var(--space-lg);
-  height: var(--bar-h); padding-inline: var(--space-lg);
+  height: var(--bar-h); padding-left: var(--space-lg); padding-right: var(--space-lg);
   background: var(--color-paper-2); border-bottom: var(--rule-hair) solid var(--color-rule);
 }
 .wordmark { display: flex; align-items: center; gap: var(--space-xs); font-weight: 500; letter-spacing: var(--tracking-display); text-decoration: none; white-space: nowrap; }
@@ -69,14 +69,14 @@ kbd {
 .btn--accent { border-color: var(--color-accent); color: var(--color-accent); }
 .btn--accent:hover { background: var(--color-accent-soft); }
 .btn--danger { background: var(--color-bad); border-color: var(--color-bad); color: var(--color-accent-ink); }
-.btn--danger:hover { background: color-mix(in oklab, var(--color-bad) 88%, var(--color-ink)); }
+.btn--danger:hover { background: #9c2929; }
 
 .icon-btn {
   display: inline-grid; place-items: center; width: 30px; height: 30px; position: relative;
   border: 0; border-radius: 8px; background: transparent; color: var(--color-muted); cursor: pointer;
   transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
 }
-.icon-btn::after { content: ""; position: absolute; inset: -6px; }
+.icon-btn::after { content: ""; position: absolute; top: -6px; right: -6px; bottom: -6px; left: -6px; }
 .icon-btn:hover { background: var(--color-paper-3); color: var(--color-ink); }
 .icon-btn:active { transform: translateY(1px); }
 .icon-btn:disabled { opacity: 0.3; cursor: not-allowed; }
@@ -94,7 +94,7 @@ kbd {
 .view { flex: 1; }
 .view--report { display: grid; grid-template-columns: minmax(0, 1fr) var(--preview-w); min-height: 0; }
 .editor { display: flex; flex-direction: column; gap: var(--space-md); padding: var(--space-lg); border-right: var(--rule-hair) solid var(--color-rule); }
-.editor > * { width: 100%; max-width: var(--editor-max); margin-inline: auto; }
+.editor > * { width: 100%; max-width: var(--editor-max); margin-left: auto; margin-right: auto; }
 
 .panel {
   background: var(--color-paper-2); border: var(--rule-hair) solid var(--color-rule);
@@ -131,7 +131,7 @@ input[type="checkbox"] { width: 18px; min-height: 18px; accent-color: var(--colo
 /* Chrome draws its own arrow flush to the border and ignores padding, so draw one with room around it.
    It sits at the end of the line: on the right, or on the left for the right-to-left Arabic titles. */
 select {
-  appearance: none; cursor: pointer; padding-inline-end: 34px;
+  -webkit-appearance: none; -moz-appearance: none; appearance: none; cursor: pointer; padding-right: 34px;
   background-image: linear-gradient(45deg, transparent 50%, var(--color-muted) 50%), linear-gradient(135deg, var(--color-muted) 50%, transparent 50%);
   background-size: 5px 5px, 5px 5px; background-repeat: no-repeat;
   background-position: right 19px center, right 14px center;
@@ -186,7 +186,7 @@ select[dir="rtl"] { background-position: left 14px center, left 19px center; }
 .menu .m-empty:hover { background: transparent; }
 
 /* search fields */
-.quick-icon { position: absolute; left: var(--space-sm); top: 50%; translate: 0 -50%; color: var(--color-muted); pointer-events: none; }
+.quick-icon { position: absolute; left: var(--space-sm); top: 50%; transform: translateY(-50%); color: var(--color-muted); pointer-events: none; }
 .quick-input { padding-left: 36px; min-height: 44px; font-size: var(--text-lg); background: var(--color-paper-3); }
 
 /* the three lists */
@@ -223,7 +223,7 @@ select[dir="rtl"] { background-position: left 14px center, left 19px center; }
 
 /* ---------- preview ---------- */
 .preview {
-  position: sticky; top: var(--bar-h); height: calc(100dvh - var(--bar-h) - var(--foot-h));
+  position: sticky; top: var(--bar-h); height: calc(100vh - var(--bar-h) - var(--foot-h)); height: calc(100dvh - var(--bar-h) - var(--foot-h));
   display: flex; flex-direction: column; min-width: 0;
   background: var(--color-sheet-desk);
 }
@@ -237,7 +237,7 @@ select[dir="rtl"] { background-position: left 14px center, left 19px center; }
 /* the sheet copies the current app: white paper, thin grey edge, soft shadow */
 #docx-out section.docx {
   margin: 0 0 var(--space-md); background: var(--color-sheet); border: 1px solid var(--color-sheet-edge); border-radius: 4px;
-  box-shadow: 0 4px 20px color-mix(in oklab, var(--color-shadow) 8%, transparent);
+  box-shadow: 0 4px 20px rgb(23 19 15 / 8%);
 }
 
 /* ---------- footer ---------- */
@@ -251,7 +251,7 @@ select[dir="rtl"] { background-position: left 14px center, left 19px center; }
 .keys li { display: flex; align-items: center; gap: var(--space-2xs); }
 
 /* ---------- database ---------- */
-.view--db, .view--st { width: 100%; max-width: var(--container); margin-inline: auto; padding: var(--space-xl) var(--space-lg); }
+.view--db, .view--st { width: 100%; max-width: var(--container); margin-left: auto; margin-right: auto; padding: var(--space-xl) var(--space-lg); }
 .db-head { display: flex; align-items: center; gap: var(--space-md); flex-wrap: wrap; margin-bottom: var(--space-lg); }
 .db-head h1 { font-size: var(--text-2xl); margin-right: var(--space-md); max-width: none; }
 .db-tools { margin-left: auto; display: flex; gap: var(--space-xs); align-items: center; flex-wrap: wrap; }
@@ -287,16 +287,16 @@ select[dir="rtl"] { background-position: left 14px center, left 19px center; }
 .dialog {
   border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); padding: var(--space-lg); width: 420px; max-width: calc(100% - 32px);
   background: var(--color-paper-2); color: var(--color-ink);
-  box-shadow: 0 24px 60px -20px color-mix(in oklab, var(--color-shadow) 40%, transparent);
+  box-shadow: 0 24px 60px -20px rgb(23 19 15 / 40%);
 }
-.dialog::backdrop { background: color-mix(in oklab, var(--color-shadow) 30%, transparent); }
+.dialog::backdrop { background: rgb(23 19 15 / 30%); }
 .dialog h2 { font-size: var(--text-lg); margin-bottom: var(--space-xs); }
 .dialog p { color: var(--color-muted); font-size: var(--text-sm); }
 .dialog-actions { display: flex; justify-content: flex-end; gap: var(--space-xs); margin-top: var(--space-lg); }
 
 .toast {
   position: fixed; bottom: calc(var(--foot-h) + var(--space-md)); left: 50%; z-index: var(--z-toast);
-  translate: -50% 0; padding: var(--space-xs) var(--space-md); border-radius: 10px;
+  transform: translateX(-50%); padding: var(--space-xs) var(--space-md); border-radius: 10px;
   background: var(--color-ink); color: var(--color-paper-2); font-size: var(--text-sm);
   opacity: 0; pointer-events: none; transition: opacity var(--dur-short) var(--ease-out);
 }
@@ -310,9 +310,9 @@ select[dir="rtl"] { background-position: left 14px center, left 19px center; }
   .saved { display: none; }
 }
 @media (max-width: 60rem) {
-  .topbar { gap: var(--space-sm); padding-inline: var(--space-md); }
+  .topbar { gap: var(--space-sm); padding-left: var(--space-md); padding-right: var(--space-md); }
   .wordmark span:last-child, #btn-new { display: none; }
-  .tabs a { padding-inline: var(--space-xs); }
+  .tabs a { padding-left: var(--space-xs); padding-right: var(--space-xs); }
   .keys { display: none; }
 }
 @media (max-width: 40rem) {
