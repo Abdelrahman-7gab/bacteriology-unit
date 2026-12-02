@@ -4,7 +4,7 @@
   'use strict';
   const { $, $$, esc, mark, toast, confirmDialog, setRadio, combobox } = root.BU.ui;
   const { LABEL, todayIso, buildExportFileName, sortedTrades, buildReportData, countForDisplay } = root.BU.report;
-  const { rankAntibiotics, filterOrganisms } = root.BU.search;
+  const { rankAntibiotics, notPicked, filterOrganisms } = root.BU.search;
   const storage = root.BU.storage;
   const app = root.BU.state = root.BU.state || {}; // { antibiotics, organisms, template }, filled by main.js
 
@@ -230,7 +230,8 @@
     for (const input of $$('[data-add]')) {
       const k = input.dataset.add;
       combobox(input, $('#' + input.getAttribute('aria-controls')), {
-        items: q => rankAntibiotics(app.antibiotics, q),
+        // A drug already in any of the three lists is not offered again.
+        items: q => rankAntibiotics(notPicked(app.antibiotics, Object.values(ed.lists)), q),
         render: (a, q) => `
           <span class="m-main"><span class="m-top"><span class="m-name">${mark(a.generic, q)}</span><span class="m-class">${esc(a.category || '')}</span></span>
           <span class="m-trade">${esc(sortedTrades(a) || 'No trade names listed')}</span></span>`,
@@ -241,7 +242,9 @@
           input.value = '';
           requestAnimationFrame(() => input.focus());
         },
-        empty: q => q ? `Not in the database. <button type="button" class="link-btn" data-free>Add “${esc(q)}” as typed</button>` : 'Start typing a name',
+        empty: q => !q ? 'Start typing a name'
+          : rankAntibiotics(app.antibiotics, q).length ? 'Already on this report'
+          : `Not in the database. <button type="button" class="link-btn" data-free>Add “${esc(q)}” as typed</button>`,
       });
     }
 

@@ -31,13 +31,24 @@
     return tiers.flat();
   }
 
+  /**
+   * The antibiotics not yet on the report, so a drug picked once is not offered again.
+   * Compares generic names without case, as adding a drug does.
+   * @param {Antibiotic[]} antibiotics
+   * @param {{ generic: string }[][]} lists the Sensitive, Intermediate and Resistant rows
+   */
+  function notPicked(antibiotics, lists) {
+    const picked = new Set(lists.flat().map(r => r.generic.trim().toLowerCase()));
+    return antibiotics.filter(ab => !picked.has(ab.generic.trim().toLowerCase()));
+  }
+
   /** @param {Organism[]} organisms @param {string} query */
   function filterOrganisms(organisms, query) {
     const q = query.trim().toLowerCase();
     return organisms.filter(o => o.name.toLowerCase().includes(q)).sort((a, b) => a.name.localeCompare(b.name));
   }
 
-  const api = { rankAntibiotics, filterOrganisms };
+  const api = { rankAntibiotics, notPicked, filterOrganisms };
   root.BU = root.BU || {};
   root.BU.search = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

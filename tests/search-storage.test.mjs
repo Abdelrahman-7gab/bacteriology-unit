@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const { rankAntibiotics, filterOrganisms } = require('../js/search.js');
+const { rankAntibiotics, notPicked, filterOrganisms } = require('../js/search.js');
 const storage = require('../js/storage.js');
 const { DEFAULT_ANTIBIOTICS, DEFAULT_ORGANISMS, DEFAULT_TEMPLATE_CONFIG } = require('../js/data.js');
 
@@ -15,6 +15,15 @@ test('search finds the expected drug first', () => {
   assert.equal(first('sep'), 'Trimethoprim/Sulfamethoxazol');
   assert.equal(first('AMIK'), 'Amikacin');
   assert.equal(rankAntibiotics(DEFAULT_ANTIBIOTICS, 'zzzz').length, 0);
+});
+
+test('a drug already in any list is not offered again', () => {
+  const lists = [[{ generic: 'Ciprofloxacin' }], [], [{ generic: ' amikacin ' }]];
+  const left = notPicked(DEFAULT_ANTIBIOTICS, lists).map(a => a.generic);
+  assert.equal(left.length, DEFAULT_ANTIBIOTICS.length - 2);
+  assert.ok(!left.includes('Ciprofloxacin') && !left.includes('Amikacin'));
+  assert.notEqual(rankAntibiotics(notPicked(DEFAULT_ANTIBIOTICS, lists), 'cip')[0]?.generic, 'Ciprofloxacin');
+  assert.equal(notPicked(DEFAULT_ANTIBIOTICS, [[], [], []]).length, DEFAULT_ANTIBIOTICS.length);
 });
 
 test('an empty search lists every drug A to Z', () => {
