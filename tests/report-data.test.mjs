@@ -67,6 +67,33 @@ test('export file names', () => {
   assert.match(buildExportFileName('bacteriology_lab_data', '', '.json'), /^bacteriology_lab_data_\d{4}-\d{2}-\d{2}_\d{6}\.json$/);
 });
 
+test('the count field shows powers only where the Word file raises them', () => {
+  const { countForDisplay, countFromDisplay } = require('../js/report.js');
+  assert.equal(countForDisplay('>105 organisms/ml of the same species'), '>10⁵ organisms/ml of the same species');
+  assert.equal(countForDisplay('104 - 105 organisms/ml'), '10⁴ - 10⁵ organisms/ml');
+  assert.equal(countForDisplay('<104 organisms/ml (Non-significant bacteriuria)'), '<10⁴ organisms/ml (Non-significant bacteriuria)');
+  // Not in the builder's position, so left as typed: part of a longer number, or after a letter.
+  assert.equal(countForDisplay('1050 CFU/ml'), '1050 CFU/ml');
+  assert.equal(countForDisplay('x105 CFU'), 'x105 CFU');
+  assert.equal(countForDisplay('More than 100,000 CFU/ml'), 'More than 100,000 CFU/ml');
+  for (const data of Object.values(fixtures)) {
+    assert.equal(countFromDisplay(countForDisplay(data.bacterial_count)), data.bacterial_count);
+    assert.equal(countForDisplay(data.bacterial_count).length, data.bacterial_count.length);
+  }
+});
+
+test('a count shown with powers exports the exact same Word file', async () => {
+  const { countForDisplay } = require('../js/report.js');
+  const { hashReport } = await import('./golden-helpers.mjs');
+  const golden = JSON.parse((await import('node:fs')).readFileSync(new URL('./fixtures/golden.json', import.meta.url), 'utf8'));
+  for (const name of ['typical-arabic', 'count-10-4-to-10-5', 'non-significant-no-organism']) {
+    const shown = { ...fixtures[name], bacterial_count: countForDisplay(fixtures[name].bacterial_count) };
+    const fromForm = buildReportData(form({ count: shown.bacterial_count }), lists(), DEFAULT_TEMPLATE_CONFIG);
+    assert.equal(fromForm.bacterial_count, fixtures[name].bacterial_count);
+    assert.equal(await hashReport({ ...fixtures[name], bacterial_count: fromForm.bacterial_count }), golden[name]);
+  }
+});
+
 test('trade names are listed A to Z, ignoring case', () => {
   assert.equal(sortedTrades({ tradeNames: ['zeta', 'Alpha', 'beta'] }), 'Alpha, beta, zeta');
   assert.equal(sortedTrades({}), '');

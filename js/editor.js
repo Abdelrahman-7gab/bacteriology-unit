@@ -3,7 +3,7 @@
 (function (root) {
   'use strict';
   const { $, $$, esc, mark, toast, confirmDialog, setRadio, combobox } = root.BU.ui;
-  const { LABEL, todayIso, buildExportFileName, sortedTrades, buildReportData } = root.BU.report;
+  const { LABEL, todayIso, buildExportFileName, sortedTrades, buildReportData, countForDisplay } = root.BU.report;
   const { rankAntibiotics, filterOrganisms } = root.BU.search;
   const storage = root.BU.storage;
   const app = root.BU.state = root.BU.state || {}; // { antibiotics, organisms, template }, filled by main.js
@@ -55,6 +55,16 @@
     setChoice('unit', d.unit || 'Years');
     setChoice('sex', d.sex || 'Female');
     if (d.lists) ed.lists = { ...emptyLists(), ...d.lists };
+  }
+
+  // Shows ">105" as ">10⁵" in the count field. The text keeps its length, so the caret stays where it was.
+  // The report data turns it back into plain digits (see countFromDisplay in report.js).
+  function showCountAsPower() {
+    const el = $('#f-count'), shown = countForDisplay(el.value);
+    if (shown === el.value) return;
+    const start = el.selectionStart, end = el.selectionEnd;
+    el.value = shown;
+    if (document.activeElement === el) el.setSelectionRange(start, end);
   }
 
   // ---------- antibiotic lists ----------
@@ -167,6 +177,7 @@
   async function newReport() {
     if (!(await confirmDialog('Start a new report?', 'The patient details and antibiotics on screen will be cleared.', 'Clear report'))) return;
     resetForm();
+    showCountAsPower();
     localStorage.removeItem(storage.KEYS.draft);
     changed();
     $('#p-name').focus();
@@ -230,9 +241,10 @@
         return;
       }
       const f = e.target.closest('[data-fill]');
-      if (f) { $('#' + f.dataset.fill).value = f.dataset.value; changed({ keepLists: true }); }
+      if (f) { $('#' + f.dataset.fill).value = f.dataset.value; showCountAsPower(); changed({ keepLists: true }); }
     });
     $('#editor').addEventListener('input', e => {
+      if (e.target.id === 'f-count') showCountAsPower();
       if (!e.target.closest('.lists')) changed({ keepLists: true });
     });
     $('#editor').addEventListener('submit', e => e.preventDefault());
@@ -243,6 +255,7 @@
     new ResizeObserver(() => fit()).observe($('#stage'));
 
     restoreDraft();
+    showCountAsPower();
     renderLists();
   }
 

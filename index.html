@@ -109,9 +109,9 @@
           <label for="f-count">2A, bacterial count</label>
           <input id="f-count" value=">105 organisms/ml of the same species" list="count-options">
           <datalist id="count-options">
-            <option value=">105 organisms/ml of the same species">
-            <option value="104 - 105 organisms/ml of the same species">
-            <option value="<104 organisms/ml (Non-significant bacteriuria)">
+            <option value=">10⁵ organisms/ml of the same species">
+            <option value="10⁴ - 10⁵ organisms/ml of the same species">
+            <option value="<10⁴ organisms/ml (Non-significant bacteriuria)">
           </datalist>
           <div class="chips" aria-label="Common counts">
             <button type="button" data-fill="f-count" data-value=">105 organisms/ml of the same species">&gt;10<sup>5</sup></button>
@@ -129,7 +129,7 @@
           </div>
           <div class="field">
             <label for="f-std">Sensitivity according to</label>
-            <input id="f-std" placeholder="Leave empty to omit" list="std-options">
+            <input id="f-std" placeholder="Leave empty to omit, or enter CLSI" list="std-options">
             <datalist id="std-options"><option value="CLSI"><option value="CLSI (M100)"><option value="EUCAST"></datalist>
             <div class="chips" aria-label="Standards">
               <button type="button" data-fill="f-std" data-value="CLSI"><abbr title="Clinical and Laboratory Standards Institute">CLSI</abbr></button>

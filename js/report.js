@@ -54,6 +54,26 @@
     return [prefix, sanitizeFileNamePart(label), date, suffix].filter(Boolean).join('_') + ext;
   }
 
+  // The bacterial count field shows 10⁵ as a power. docx_builder.js turns "105" into 10 with a
+  // superscript 5 only in this position: after the start, a space, >, < or ~, and before a space,
+  // , / . ) - or the end. The field uses the same rule, and the report data gets plain digits back,
+  // so the Word file is byte for byte what it was.
+  const SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+  const COUNT_PLAIN = /(^|[\s><~])10([456789])(?=[\s,/.)-]|$)/g;
+  const COUNT_RAISED = /(^|[\s><~])10([⁴⁵⁶⁷⁸⁹])(?=[\s,/.)-]|$)/g;
+
+  /** ">105 organisms/ml" becomes ">10⁵ organisms/ml". Keeps the length, so the caret stays put.
+   * @param {string} text */
+  function countForDisplay(text) {
+    return (text || '').replace(COUNT_PLAIN, (_, before, d) => before + '10' + SUP[+d]);
+  }
+
+  /** The reverse of countForDisplay: ">10⁵ organisms/ml" becomes ">105 organisms/ml".
+   * @param {string} text */
+  function countFromDisplay(text) {
+    return (text || '').replace(COUNT_RAISED, (_, before, s) => before + '10' + SUP.indexOf(s));
+  }
+
   /** Trade names A to Z, comma separated. @param {{ tradeNames?: string[] }} ab */
   function sortedTrades(ab) {
     return [...(ab.tradeNames || [])].sort((a, b) => a.localeCompare(b, undefined, { sensitivity: 'base' })).join(', ');
@@ -83,12 +103,12 @@
         dateSamplingRaw: f.sampled, dateReportRaw: f.reported,
         dateSampling: formatIsoDateToDisplay(f.sampled), dateReport: formatIsoDateToDisplay(f.reported),
       },
-      bacterial_count: f.count.trim(), bacteria_name: f.organism.trim(), sensitivity_standard: f.std.trim(), comment: f.comment.trim(),
+      bacterial_count: countFromDisplay(f.count).trim(), bacteria_name: f.organism.trim(), sensitivity_standard: f.std.trim(), comment: f.comment.trim(),
       sensitive: section('sensitive'), intermediate: section('intermediate'), resistant: section('resistant'),
     };
   }
 
-  const api = { LABEL, formatIsoDateToDisplay, todayIso, sanitizeFileNamePart, buildExportFileName, sortedTrades, buildReportData };
+  const api = { LABEL, formatIsoDateToDisplay, todayIso, sanitizeFileNamePart, buildExportFileName, countForDisplay, countFromDisplay, sortedTrades, buildReportData };
   root.BU = root.BU || {};
   root.BU.report = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
