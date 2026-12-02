@@ -24,12 +24,40 @@
   /** @param {KeyValueStore} store @param {string} key @param {unknown} value */
   function write(store, key, value) { store.setItem(key, JSON.stringify(value)); }
 
+  /** @param {unknown} s */
+  const text = s => typeof s === 'string' && s.trim() !== '';
+
+  /**
+   * Keeps only entries the screens can show: each needs a name (`generic` or `name`) as text.
+   * A missing id is made from the name, as a new database row's is. Text lists drop anything
+   * that is not text, and a class that is not text is removed. Valid entries are left exactly
+   * as they are, so a lab's saved data reads back unchanged.
+   * @param {unknown} list @param {'generic' | 'name'} nameKey @returns {any[]}
+   */
+  function clean(list, nameKey) {
+    if (!Array.isArray(list)) return [];
+    return list.filter(x => x && typeof x === 'object' && text(x[nameKey])).map(x => {
+      if (!text(x.id)) x.id = x[nameKey].toLowerCase().replace(/[^a-z0-9]/g, '_');
+      if (x.category !== undefined && typeof x.category !== 'string') delete x.category;
+      for (const k of ['aliases', 'tradeNames']) {
+        if (x[k] === undefined) continue;
+        if (Array.isArray(x[k])) x[k] = x[k].filter(text);
+        else delete x[k];
+      }
+      return x;
+    });
+  }
+
   /**
    * Built-in antibiotics missing from the saved list are added back, as the first version does.
    * @param {KeyValueStore} store @param {any[]} defaults
    */
   function loadAntibiotics(store, defaults) {
     let db = read(store, KEYS.antibiotics);
+    if (Array.isArray(db)) {
+      const kept = clean(clone(db), 'generic');
+      if (JSON.stringify(kept) !== JSON.stringify(db)) write(store, KEYS.antibiotics, (db = kept));
+    }
     if (!Array.isArray(db) || db.length === 0) {
       db = clone(defaults);
       write(store, KEYS.antibiotics, db);
@@ -55,6 +83,10 @@
   /** @param {KeyValueStore} store @param {any[]} defaults */
   function loadOrganisms(store, defaults) {
     let db = read(store, KEYS.organisms);
+    if (Array.isArray(db)) {
+      const kept = clean(clone(db), 'name');
+      if (JSON.stringify(kept) !== JSON.stringify(db)) write(store, KEYS.organisms, (db = kept));
+    }
     if (!Array.isArray(db) || db.length === 0) { db = clone(defaults); write(store, KEYS.organisms, db); }
     return db.sort(/** @param {any} a @param {any} b */ (a, b) => a.name.localeCompare(b.name));
   }
@@ -73,16 +105,21 @@
     return { appName: 'Bacteriology Lab Assistant', version: 2, exportedAt: new Date().toISOString(), antibiotics, organisms };
   }
 
-  /** Reads an export file, or a bare antibiotic list. Returns null when it is neither.
+  /** Reads an export file, or a bare antibiotic list. Returns null when it has nothing usable.
+   * Entries without a name are dropped, so a damaged file cannot stop the app from starting.
    * @param {unknown} data @returns {{ antibiotics?: any[], organisms?: any[] } | null} */
   function parseImport(data) {
-    if (Array.isArray(data)) return data[0]?.generic ? { antibiotics: data } : null;
+    if (Array.isArray(data)) {
+      const antibiotics = clean(data, 'generic');
+      return antibiotics.length ? { antibiotics } : null;
+    }
     if (!data || typeof data !== 'object') return null;
     /** @type {{ antibiotics?: any[], organisms?: any[] }} */
     const out = {};
     const d = /** @type {any} */ (data);
-    if (Array.isArray(d.antibiotics) && d.antibiotics.length) out.antibiotics = d.antibiotics;
-    if (Array.isArray(d.organisms) && d.organisms.length) out.organisms = d.organisms;
+    const antibiotics = clean(d.antibiotics, 'generic'), organisms = clean(d.organisms, 'name');
+    if (antibiotics.length) out.antibiotics = antibiotics;
+    if (organisms.length) out.organisms = organisms;
     return out.antibiotics || out.organisms ? out : null;
   }
 

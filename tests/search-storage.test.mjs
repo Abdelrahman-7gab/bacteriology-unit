@@ -92,3 +92,35 @@ test('database import accepts the first version’s export file and a bare list'
   assert.equal(storage.parseImport([1, 2]), null);
   assert.equal(storage.parseImport('text'), null);
 });
+
+test('a damaged import file is cleaned instead of breaking the app', () => {
+  const parsed = storage.parseImport({
+    antibiotics: [{ generic: 'Zeta', tradeNames: [null, 'B', 3] }, { nope: 1 }, null, { generic: 'Alpha', aliases: 'x' }],
+    organisms: [{ id: 'x' }, { name: 'E. coli', category: 5 }],
+  });
+  assert.deepEqual(parsed.antibiotics, [
+    { generic: 'Zeta', tradeNames: ['B'], id: 'zeta' },
+    { generic: 'Alpha', id: 'alpha' },
+  ]);
+  assert.deepEqual(parsed.organisms, [{ name: 'E. coli', id: 'e__coli' }]);
+  assert.equal(storage.parseImport({ antibiotics: [{ nope: 1 }] }), null);
+  assert.equal(storage.parseImport([{ generic: '' }]), null);
+});
+
+test('damaged saved data is repaired on load, and valid data is left alone', () => {
+  const s = memoryStore({
+    bacteriology_antibiotics_db: [{ id: 'a', generic: 'A', tradeNames: [null, 'b'] }, { id: 'bad' }],
+    bacteriology_organisms_db: [{ id: 'x' }, { id: 'y', name: 'B' }, { id: 'z', name: 'A' }],
+  });
+  const abs = storage.loadAntibiotics(s, DEFAULT_ANTIBIOTICS);
+  assert.deepEqual(abs[0], { id: 'a', generic: 'A', tradeNames: ['b'] });
+  assert.ok(abs.every(a => typeof a.generic === 'string'));
+  assert.deepEqual(storage.loadOrganisms(s, DEFAULT_ORGANISMS).map(o => o.name), ['A', 'B']);
+  assert.equal(JSON.parse(s.getItem('bacteriology_organisms_db')).length, 2);
+
+  const good = DEFAULT_ORGANISMS.slice(0, 3);
+  const g = memoryStore({ bacteriology_organisms_db: good });
+  const before = g.getItem('bacteriology_organisms_db');
+  storage.loadOrganisms(g, DEFAULT_ORGANISMS);
+  assert.equal(g.getItem('bacteriology_organisms_db'), before);
+});
