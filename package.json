@@ -1,0 +1,13 @@
+{
+  "name": "bacteriology-unit",
+  "private": true,
+  "description": "Static site, no build step. This file is only for the tests and the type check.",
+  "scripts": {
+    "test": "node --test \"tests/*.test.mjs\"",
+    "check": "tsc -p jsconfig.json",
+    "serve": "npx --yes serve -l 5173 ."
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}

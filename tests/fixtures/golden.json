@@ -1,0 +1,20 @@
+{
+  "blank-defaults": "321c80be4968cdbd90c8f14fe9b4e4b231298ebefd212316219d56756253e9d0",
+  "typical-arabic": "378688086830f9b4a6ff07fb20ecea29218ac4f1e4d8f81209910ff8b1ab67c4",
+  "no-standard": "9c3de4a40e1e4163f43c102126da2307f1bcd6da7c778dc97f5d44e9b547725a",
+  "eucast-male-months": "304b0c4b3a4b7c8738f23ca50dd773090c786207876889421851eb752ae16839",
+  "days-no-sex-age-only": "78c898602cf6b6142cafbe4f5ffcdece18a888a9cacc59613555d21308bbc5bd",
+  "english-titles": "1865ef895d9702396c767b2a92eceb18cd87c6a3b65fffa2da14bfbd77c0f3b7",
+  "no-titles": "9c25a35f86e8b258539039824ddf82ebe76eea75637617853787c637828a778b",
+  "long-lists-two-pages": "e4e569885390e395da01f25f6105aa74e781fa3434691c61e9df0f595245f106",
+  "only-resistant": "ac341ad4948392758922e8e29b549242db5157a711f2931e7c79a7411af5dba2",
+  "count-10-4-to-10-5": "0474cc3ffca6674dc94049b8e412dc72f81f94ee85e542034b006a884d302644",
+  "non-significant-no-organism": "0b9d8703eafe2b82647d4b4942fc2efc85a72cc7fa62ca9df10dcf940ac2ae3e",
+  "free-text-count": "67f5a1f960f1d60a3a307adce4c50a8de4c4144ce5c0941f5e8435297e6ca4a4",
+  "arabic-comment": "90d6973557bfc224918b0b008e67d04ea0347f5697787ead062658892bfcdffe",
+  "letterhead-off-margins": "20f4078220b9af9705808c555ec9bcf2f6ca4aa5892e8494d454c9d421dab44d",
+  "custom-wording": "5eddae04be9bc1bc40da9e54faedc99107db69ff0a40ecd92bdec89fd33bfb9b",
+  "free-text-antibiotic": "ad06c584a11c84d2426856bfb1645140a28bc5e5700dc34ff3a218f485eaa904",
+  "xml-special-chars": "469a93b98ffa89ae03fd002dd39e0600d2bf66bb38a844e2d256de7ec4aed2e0",
+  "browser-verified-custom-stationery": "c31a0696e9d7df6af771131cf68e3ca5f32a4d816a9a02e6418d1c83515657eb"
+}

@@ -1,0 +1,1228 @@
+{
+  "blank-defaults": {
+    "template_config": {
+      "unitName": "Bacteriology Unit",
+      "reportTitle": "2- Urine Culture & Sensitivity:",
+      "label2a": "2A- The bacterial count is ",
+      "label2bPrefix": "2B- Culture revealed the growth of ",
+      "label2bSuffix": ", which is:",
+      "sensPrefix": "* Sensitivity according to ",
+      "sensSuffix": " :-",
+      "colGeneric": "Generic Name (Scientific Name)",
+      "colTrade": "Trade Name (Commercial Name)",
+      "secSensitive": "Sensitive to",
+      "secIntermediate": "Intermediate to",
+      "secResistant": "Resistant to",
+      "footnote1": "Commercial names are listed alphabetically according to pharmaceutical Egyptian market, so far.",
+      "footnote2": "Sensitive antibiotics are listed according to their in-vitro potency on the isolated organism whereas intermediate & resistant antibiotics are listed alphabetically.",
+      "topMargin": 1.85,
+      "bottomMargin": 1.2,
+      "showDocHeader": true,
+      "docHeaderRight1": "مدير فرع منيا القمح",
+      "docHeaderRight2": "أ.د./ محمد حجاب",
+      "docHeaderRight3": "أستاذ الطفيليات الطبية",
+      "docHeaderLeft1": "رئيس مجلس الإدارة",
+      "docHeaderLeft2": "أ.د./ حسام الشرقاوي",
+      "docHeaderLeft3": "أستاذ الميكروبيولوجي والمناعة",
+      "medicalDirectorLabel": "Medical Director",
+      "medicalDirectorName": "D/. Mohamed Hegab",
+      "unitConsultantLabel": "Unit Consultant",
+      "unitConsultantName": "Dr. / Hosam Elsharkawy",
+      "footerAddress": "فرع منيا القمح: شارع سعد زغلول (امام موقف الاتوبيس) - تليفون وفاكس: (+2) 055 3662407 - محمول: (+2) 01065785553"
+    },
+    "patient": {
+      "title": "السيدة/",
+      "name": "",
+      "fullName": "السيدة/",
+      "doctorTitle": "الأستاذ الدكتور/",
+      "doctorName": "",
+      "referredBy": "الأستاذ الدكتور/",
+      "labCode": "",
+      "age": "",
+      "ageUnit": "Years",
+      "sex": "Female",
+      "ageAndSex": "Female",
+      "dateSamplingRaw": "2026-12-01",
+      "dateReportRaw": "2026-12-02",
+      "dateSampling": "1/12/2026",
+      "dateReport": "2/12/2026"
+    },
+    "bacterial_count": ">105 organisms/ml of the same species",
+    "bacteria_name": "",
+    "sensitivity_standard": "",
+    "comment": "",
+    "sensitive": [],
+    "intermediate": [],
+    "resistant": []
+  },
+  "typical-arabic": {
+    "template_config": {
+      "unitName": "Bacteriology Unit",
+      "reportTitle": "2- Urine Culture & Sensitivity:",
+      "label2a": "2A- The bacterial count is ",
+      "label2bPrefix": "2B- Culture revealed the growth of ",
+      "label2bSuffix": ", which is:",
+      "sensPrefix": "* Sensitivity according to ",
+      "sensSuffix": " :-",
+      "colGeneric": "Generic Name (Scientific Name)",
+      "colTrade": "Trade Name (Commercial Name)",
+      "secSensitive": "Sensitive to",
+      "secIntermediate": "Intermediate to",
+      "secResistant": "Resistant to",
+      "footnote1": "Commercial names are listed alphabetically according to pharmaceutical Egyptian market, so far.",
+      "footnote2": "Sensitive antibiotics are listed according to their in-vitro potency on the isolated organism whereas intermediate & resistant antibiotics are listed alphabetically.",
+      "topMargin": 1.85,
+      "bottomMargin": 1.2,
+      "showDocHeader": true,
+      "docHeaderRight1": "مدير فرع منيا القمح",
+      "docHeaderRight2": "أ.د./ محمد حجاب",
+      "docHeaderRight3": "أستاذ الطفيليات الطبية",
+      "docHeaderLeft1": "رئيس مجلس الإدارة",
+      "docHeaderLeft2": "أ.د./ حسام الشرقاوي",
+      "docHeaderLeft3": "أستاذ الميكروبيولوجي والمناعة",
+      "medicalDirectorLabel": "Medical Director",
+      "medicalDirectorName": "D/. Mohamed Hegab",
+      "unitConsultantLabel": "Unit Consultant",
+      "unitConsultantName": "Dr. / Hosam Elsharkawy",
+      "footerAddress": "فرع منيا القمح: شارع سعد زغلول (امام موقف الاتوبيس) - تليفون وفاكس: (+2) 055 3662407 - محمول: (+2) 01065785553"
+    },
+    "patient": {
+      "title": "السيدة/",
+      "name": "منى أحمد",
+      "fullName": "السيدة/ منى أحمد",
+      "doctorTitle": "الأستاذ الدكتور/",
+      "doctorName": "سامح يوسف",
+      "referredBy": "الأستاذ الدكتور/ سامح يوسف",
+      "labCode": "790370/2137039/9/2026",
+      "age": "34",
+      "ageUnit": "Years",
+      "sex": "Female",
+      "ageAndSex": "34 Years, Female",
+      "dateSamplingRaw": "2026-12-01",
+      "dateReportRaw": "2026-12-02",
+      "dateSampling": "1/12/2026",
+      "dateReport": "2/12/2026"
+    },
+    "bacterial_count": ">105 organisms/ml of the same species",
+    "bacteria_name": "E. coli",
+    "sensitivity_standard": "CLSI",
+    "comment": "",
+    "sensitive": [
+      {
+        "generic": "Nitrofurantoin",
+        "trade": "Macrofuran, Uvamin"
+      },
+      {
+        "generic": "Fosfomycin",
+        "trade": "Fosfocina, Monuril, Uro-Fosfomycin"
+      },
+      {
+        "generic": "Amikacin",
+        "trade": "Amikin"
+      }
+    ],
+    "intermediate": [
+      {
+        "generic": "Amoxicillin/Clavulanic acid",
+        "trade": "Amoxilanic, Augementin, Curam, Deltaclav, E-Moxclav, Hibiotic, Magnabiotic, Megamox."
+      }
+    ],
+    "resistant": [
+      {
+        "generic": "Ampicillin",
+        "trade": "Ampicillin, Epicocillin"
+      },
+      {
+        "generic": "Ciprofloxacin",
+        "trade": "Baflox, Cifran, Cipro, Ciprocin, Ciprofar, Miocen, Raniflox, Serviflox"
+      }
+    ]
+  },
+  "no-standard": {
+    "template_config": {
+      "unitName": "Bacteriology Unit",
+      "reportTitle": "2- Urine Culture & Sensitivity:",
+      "label2a": "2A- The bacterial count is ",
+      "label2bPrefix": "2B- Culture revealed the growth of ",
+      "label2bSuffix": ", which is:",
+      "sensPrefix": "* Sensitivity according to ",
+      "sensSuffix": " :-",
+      "colGeneric": "Generic Name (Scientific Name)",
+      "colTrade": "Trade Name (Commercial Name)",
+      "secSensitive": "Sensitive to",
+      "secIntermediate": "Intermediate to",
+      "secResistant": "Resistant to",
+      "footnote1": "Commercial names are listed alphabetically according to pharmaceutical Egyptian market, so far.",
+      "footnote2": "Sensitive antibiotics are listed according to their in-vitro potency on the isolated organism whereas intermediate & resistant antibiotics are listed alphabetically.",
+      "topMargin": 1.85,
+      "bottomMargin": 1.2,
+      "showDocHeader": true,
+      "docHeaderRight1": "مدير فرع منيا القمح",
+      "docHeaderRight2": "أ.د./ محمد حجاب",
+      "docHeaderRight3": "أستاذ الطفيليات الطبية",
+      "docHeaderLeft1": "رئيس مجلس الإدارة",
+      "docHeaderLeft2": "أ.د./ حسام الشرقاوي",
+      "docHeaderLeft3": "أستاذ الميكروبيولوجي والمناعة",
+      "medicalDirectorLabel": "Medical Director",
+      "medicalDirectorName": "D/. Mohamed Hegab",
+      "unitConsultantLabel": "Unit Consultant",
+      "unitConsultantName": "Dr. / Hosam Elsharkawy",
+      "footerAddress": "فرع منيا القمح: شارع سعد زغلول (امام موقف الاتوبيس) - تليفون وفاكس: (+2) 055 3662407 - محمول: (+2) 01065785553"
+    },
+    "patient": {
+      "title": "السيدة/",
+      "name": "هدى علي",
+      "fullName": "السيدة/ هدى علي",
+      "doctorTitle": "الأستاذ الدكتور/",
+      "doctorName": "",
+      "referredBy": "الأستاذ الدكتور/",
+      "labCode": "",
+      "age": "52",
+      "ageUnit": "Years",
+      "sex": "Female",
+      "ageAndSex": "52 Years, Female",
+      "dateSamplingRaw": "2026-12-01",
+      "dateReportRaw": "2026-12-02",
+      "dateSampling": "1/12/2026",
+      "dateReport": "2/12/2026"
+    },
+    "bacterial_count": ">105 organisms/ml of the same species",
+    "bacteria_name": "Klebsiella pneumoniae",
+    "sensitivity_standard": "",
+    "comment": "",
+    "sensitive": [
+      {
+        "generic": "Meropenem",
+        "trade": "Meponem, Meronem, Meropen, Ronem"
+      }
+    ],
+    "intermediate": [],
+    "resistant": [
+      {
+        "generic": "Ceftriaxone",
+        "trade": "Cefaxone, Cefotrix, Mesporin, Oframax, Rocephin, Triaxone"
+      }
+    ]
+  },
+  "eucast-male-months": {
+    "template_config": {
+      "unitName": "Bacteriology Unit",
+      "reportTitle": "2- Urine Culture & Sensitivity:",
+      "label2a": "2A- The bacterial count is ",
+      "label2bPrefix": "2B- Culture revealed the growth of ",
+      "label2bSuffix": ", which is:",
+      "sensPrefix": "* Sensitivity according to ",
+      "sensSuffix": " :-",
+      "colGeneric": "Generic Name (Scientific Name)",
+      "colTrade": "Trade Name (Commercial Name)",
+      "secSensitive": "Sensitive to",
+      "secIntermediate": "Intermediate to",
+      "secResistant": "Resistant to",
+      "footnote1": "Commercial names are listed alphabetically according to pharmaceutical Egyptian market, so far.",
+      "footnote2": "Sensitive antibiotics are listed according to their in-vitro potency on the isolated organism whereas intermediate & resistant antibiotics are listed alphabetically.",
+      "topMargin": 1.85,
+      "bottomMargin": 1.2,
+      "showDocHeader": true,
+      "docHeaderRight1": "مدير فرع منيا القمح",
+      "docHeaderRight2": "أ.د./ محمد حجاب",
+      "docHeaderRight3": "أستاذ الطفيليات الطبية",
+      "docHeaderLeft1": "رئيس مجلس الإدارة",
+      "docHeaderLeft2": "أ.د./ حسام الشرقاوي",
+      "docHeaderLeft3": "أستاذ الميكروبيولوجي والمناعة",
+      "medicalDirectorLabel": "Medical Director",
+      "medicalDirectorName": "D/. Mohamed Hegab",
+      "unitConsultantLabel": "Unit Consultant",
+      "unitConsultantName": "Dr. / Hosam Elsharkawy",
+      "footerAddress": "فرع منيا القمح: شارع سعد زغلول (امام موقف الاتوبيس) - تليفون وفاكس: (+2) 055 3662407 - محمول: (+2) 01065785553"
+    },
+    "patient": {
+      "title": "الطفل/",
+      "name": "يوسف محمد",
+      "fullName": "الطفل/ يوسف محمد",
+      "doctorTitle": "الدكتورة/",
+      "doctorName": "ريم سعيد",
+      "referredBy": "الدكتورة/ ريم سعيد",
+      "labCode": "",
+      "age": "8",
+      "ageUnit": "Months",
+      "sex": "Male",
+      "ageAndSex": "8 Months, Male",
+      "dateSamplingRaw": "2026-12-01",
+      "dateReportRaw": "2026-12-02",
+      "dateSampling": "1/12/2026",
+      "dateReport": "2/12/2026"
+    },
+    "bacterial_count": ">105 organisms/ml of the same species",
+    "bacteria_name": "Proteus mirabilis",
+    "sensitivity_standard": "EUCAST",
+    "comment": "",
+    "sensitive": [
+      {
+        "generic": "Ceftriaxone",
+        "trade": "Cefaxone, Cefotrix, Mesporin, Oframax, Rocephin, Triaxone"
+      }
+    ],
+    "intermediate": [],
+    "resistant": []
+  },
+  "days-no-sex-age-only": {
+    "template_config": {
+      "unitName": "Bacteriology Unit",
+      "reportTitle": "2- Urine Culture & Sensitivity:",
+      "label2a": "2A- The bacterial count is ",
+      "label2bPrefix": "2B- Culture revealed the growth of ",
+      "label2bSuffix": ", which is:",
+      "sensPrefix": "* Sensitivity according to ",
+      "sensSuffix": " :-",
+      "colGeneric": "Generic Name (Scientific Name)",
+      "colTrade": "Trade Name (Commercial Name)",
+      "secSensitive": "Sensitive to",
+      "secIntermediate": "Intermediate to",
+      "secResistant": "Resistant to",
+      "footnote1": "Commercial names are listed alphabetically according to pharmaceutical Egyptian market, so far.",
+      "footnote2": "Sensitive antibiotics are listed according to their in-vitro potency on the isolated organism whereas intermediate & resistant antibiotics are listed alphabetically.",
+      "topMargin": 1.85,
+      "bottomMargin": 1.2,
+      "showDocHeader": true,
+      "docHeaderRight1": "مدير فرع منيا القمح",
+      "docHeaderRight2": "أ.د./ محمد حجاب",
+      "docHeaderRight3": "أستاذ الطفيليات الطبية",
+      "docHeaderLeft1": "رئيس مجلس الإدارة",
+      "docHeaderLeft2": "أ.د./ حسام الشرقاوي",
+      "docHeaderLeft3": "أستاذ الميكروبيولوجي والمناعة",
+      "medicalDirectorLabel": "Medical Director",
+      "medicalDirectorName": "D/. Mohamed Hegab",
+      "unitConsultantLabel": "Unit Consultant",
+      "unitConsultantName": "Dr. / Hosam Elsharkawy",
+      "footerAddress": "فرع منيا القمح: شارع سعد زغلول (امام موقف الاتوبيس) - تليفون وفاكس: (+2) 055 3662407 - محمول: (+2) 01065785553"
+    },
+    "patient": {
+      "title": "الطفلة/",
+      "name": "ليلى",
+      "fullName": "الطفلة/ ليلى",
+      "doctorTitle": "الأستاذ الدكتور/",
+      "doctorName": "",
+      "referredBy": "الأستاذ الدكتور/",
+      "labCode": "",
+      "age": "12",
+      "ageUnit": "Days",
+      "sex": "",
+      "ageAndSex": "12 Days",
+      "dateSamplingRaw": "2026-12-01",
+      "dateReportRaw": "2026-12-02",
+      "dateSampling": "1/12/2026",
+      "dateReport": "2/12/2026"
+    },
+    "bacterial_count": ">105 organisms/ml of the same species",
+    "bacteria_name": "Enterococcus faecalis",
+    "sensitivity_standard": "",
+    "comment": "",
+    "sensitive": [
+      {
+        "generic": "Linezolid",
+        "trade": "Averozolid, Linezolid, Linozid, Zyvox"
+      }
+    ],
+    "intermediate": [],
+    "resistant": []
+  },
+  "english-titles": {
+    "template_config": {
+      "unitName": "Bacteriology Unit",
+      "reportTitle": "2- Urine Culture & Sensitivity:",
+      "label2a": "2A- The bacterial count is ",
+      "label2bPrefix": "2B- Culture revealed the growth of ",
+      "label2bSuffix": ", which is:",
+      "sensPrefix": "* Sensitivity according to ",
+      "sensSuffix": " :-",
+      "colGeneric": "Generic Name (Scientific Name)",
+      "colTrade": "Trade Name (Commercial Name)",
+      "secSensitive": "Sensitive to",
+      "secIntermediate": "Intermediate to",
+      "secResistant": "Resistant to",
+      "footnote1": "Commercial names are listed alphabetically according to pharmaceutical Egyptian market, so far.",
+      "footnote2": "Sensitive antibiotics are listed according to their in-vitro potency on the isolated organism whereas intermediate & resistant antibiotics are listed alphabetically.",
+      "topMargin": 1.85,
+      "bottomMargin": 1.2,
+      "showDocHeader": true,
+      "docHeaderRight1": "مدير فرع منيا القمح",
+      "docHeaderRight2": "أ.د./ محمد حجاب",
+      "docHeaderRight3": "أستاذ الطفيليات الطبية",
+      "docHeaderLeft1": "رئيس مجلس الإدارة",
+      "docHeaderLeft2": "أ.د./ حسام الشرقاوي",
+      "docHeaderLeft3": "أستاذ الميكروبيولوجي والمناعة",
+      "medicalDirectorLabel": "Medical Director",
+      "medicalDirectorName": "D/. Mohamed Hegab",
+      "unitConsultantLabel": "Unit Consultant",
+      "unitConsultantName": "Dr. / Hosam Elsharkawy",
+      "footerAddress": "فرع منيا القمح: شارع سعد زغلول (امام موقف الاتوبيس) - تليفون وفاكس: (+2) 055 3662407 - محمول: (+2) 01065785553"
+    },
+    "patient": {
+      "title": "Mrs.",
+      "name": "Sarah Johnson",
+      "fullName": "Mrs. Sarah Johnson",
+      "doctorTitle": "Dr.",
+      "doctorName": "Mark Lee",
+      "referredBy": "Dr. Mark Lee",
+      "labCode": "",
+      "age": "41",
+      "ageUnit": "Years",
+      "sex": "Female",
+      "ageAndSex": "41 Years, Female",
+      "dateSamplingRaw": "2026-12-01",
+      "dateReportRaw": "2026-12-02",
+      "dateSampling": "1/12/2026",
+      "dateReport": "2/12/2026"
+    },
+    "bacterial_count": ">105 organisms/ml of the same species",
+    "bacteria_name": "Escherichia coli",
+    "sensitivity_standard": "CLSI (M100)",
+    "comment": "",
+    "sensitive": [
+      {
+        "generic": "Fosfomycin",
+        "trade": "Fosfocina, Monuril, Uro-Fosfomycin"
+      }
+    ],
+    "intermediate": [
+      {
+        "generic": "Nitrofurantoin",
+        "trade": "Macrofuran, Uvamin"
+      }
+    ],
+    "resistant": []
+  },
+  "no-titles": {
+    "template_config": {
+      "unitName": "Bacteriology Unit",
+      "reportTitle": "2- Urine Culture & Sensitivity:",
+      "label2a": "2A- The bacterial count is ",
+      "label2bPrefix": "2B- Culture revealed the growth of ",
+      "label2bSuffix": ", which is:",
+      "sensPrefix": "* Sensitivity according to ",
+      "sensSuffix": " :-",
+      "colGeneric": "Generic Name (Scientific Name)",
+      "colTrade": "Trade Name (Commercial Name)",
+      "secSensitive": "Sensitive to",
+      "secIntermediate": "Intermediate to",
+      "secResistant": "Resistant to",
+      "footnote1": "Commercial names are listed alphabetically according to pharmaceutical Egyptian market, so far.",
+      "footnote2": "Sensitive antibiotics are listed according to their in-vitro potency on the isolated organism whereas intermediate & resistant antibiotics are listed alphabetically.",
+      "topMargin": 1.85,
+      "bottomMargin": 1.2,
+      "showDocHeader": true,
+      "docHeaderRight1": "مدير فرع منيا القمح",
+      "docHeaderRight2": "أ.د./ محمد حجاب",
+      "docHeaderRight3": "أستاذ الطفيليات الطبية",
+      "docHeaderLeft1": "رئيس مجلس الإدارة",
+      "docHeaderLeft2": "أ.د./ حسام الشرقاوي",
+      "docHeaderLeft3": "أستاذ الميكروبيولوجي والمناعة",
+      "medicalDirectorLabel": "Medical Director",
+      "medicalDirectorName": "D/. Mohamed Hegab",
+      "unitConsultantLabel": "Unit Consultant",
+      "unitConsultantName": "Dr. / Hosam Elsharkawy",
+      "footerAddress": "فرع منيا القمح: شارع سعد زغلول (امام موقف الاتوبيس) - تليفون وفاكس: (+2) 055 3662407 - محمول: (+2) 01065785553"
+    },
+    "patient": {
+      "title": "",
+      "name": "أحمد سمير",
+      "fullName": "أحمد سمير",
+      "doctorTitle": "",
+      "doctorName": "",
+      "referredBy": "",
+      "labCode": "",
+      "age": "29",
+      "ageUnit": "Years",
+      "sex": "Male",
+      "ageAndSex": "29 Years, Male",
+      "dateSamplingRaw": "2026-12-01",
+      "dateReportRaw": "2026-12-02",
+      "dateSampling": "1/12/2026",
+      "dateReport": "2/12/2026"
+    },
+    "bacterial_count": ">105 organisms/ml of the same species",
+    "bacteria_name": "E. coli",
+    "sensitivity_standard": "",
+    "comment": "",
+    "sensitive": [
+      {
+        "generic": "Gentamicin",
+        "trade": "Garamycin."
+      }
+    ],
+    "intermediate": [],
+    "resistant": []
+  },
+  "long-lists-two-pages": {
+    "template_config": {
+      "unitName": "Bacteriology Unit",
+      "reportTitle": "2- Urine Culture & Sensitivity:",
+      "label2a": "2A- The bacterial count is ",
+      "label2bPrefix": "2B- Culture revealed the growth of ",
+      "label2bSuffix": ", which is:",
+      "sensPrefix": "* Sensitivity according to ",
+      "sensSuffix": " :-",
+      "colGeneric": "Generic Name (Scientific Name)",
+      "colTrade": "Trade Name (Commercial Name)",
+      "secSensitive": "Sensitive to",
+      "secIntermediate": "Intermediate to",
+      "secResistant": "Resistant to",
+      "footnote1": "Commercial names are listed alphabetically according to pharmaceutical Egyptian market, so far.",
+      "footnote2": "Sensitive antibiotics are listed according to their in-vitro potency on the isolated organism whereas intermediate & resistant antibiotics are listed alphabetically.",
+      "topMargin": 1.85,
+      "bottomMargin": 1.2,
+      "showDocHeader": true,
+      "docHeaderRight1": "مدير فرع منيا القمح",
+      "docHeaderRight2": "أ.د./ محمد حجاب",
+      "docHeaderRight3": "أستاذ الطفيليات الطبية",
+      "docHeaderLeft1": "رئيس مجلس الإدارة",
+      "docHeaderLeft2": "أ.د./ حسام الشرقاوي",
+      "docHeaderLeft3": "أستاذ الميكروبيولوجي والمناعة",
+      "medicalDirectorLabel": "Medical Director",
+      "medicalDirectorName": "D/. Mohamed Hegab",
+      "unitConsultantLabel": "Unit Consultant",
+      "unitConsultantName": "Dr. / Hosam Elsharkawy",
+      "footerAddress": "فرع منيا القمح: شارع سعد زغلول (امام موقف الاتوبيس) - تليفون وفاكس: (+2) 055 3662407 - محمول: (+2) 01065785553"
+    },
+    "patient": {
+      "title": "السيدة/",
+      "name": "نادية كمال",
+      "fullName": "السيدة/ نادية كمال",
+      "doctorTitle": "الأستاذ الدكتور/",
+      "doctorName": "",
+      "referredBy": "الأستاذ الدكتور/",
+      "labCode": "",
+      "age": "67",
+      "ageUnit": "Years",
+      "sex": "Female",
+      "ageAndSex": "67 Years, Female",
+      "dateSamplingRaw": "2026-12-01",
+      "dateReportRaw": "2026-12-02",
+      "dateSampling": "1/12/2026",
+      "dateReport": "2/12/2026"
+    },
+    "bacterial_count": ">105 organisms/ml of the same species",
+    "bacteria_name": "Pseudomonas aeruginosa",
+    "sensitivity_standard": "CLSI",
+    "comment": "Repeat culture after completing the course.",
+    "sensitive": [
+      {
+        "generic": "Amikacin",
+        "trade": "Amikin"
+      },
+      {
+        "generic": "Gentamicin",
+        "trade": "Garamycin."
+      },
+      {
+        "generic": "Ciprofloxacin",
+        "trade": "Baflox, Cifran, Cipro, Ciprocin, Ciprofar, Miocen, Raniflox, Serviflox"
+      },
+      {
+        "generic": "Levofloxacin",
+        "trade": "Alfacef, Larivex, Lee-flox, Levanic, Levomagictam, Levoxin, Tavacin, Tavanic"
+      },
+      {
+        "generic": "Nitrofurantoin",
+        "trade": "Macrofuran, Uvamin"
+      },
+      {
+        "generic": "Fosfomycin",
+        "trade": "Fosfocina, Monuril, Uro-Fosfomycin"
+      },
+      {
+        "generic": "Ceftriaxone",
+        "trade": "Cefaxone, Cefotrix, Mesporin, Oframax, Rocephin, Triaxone"
+      },
+      {
+        "generic": "Cefotaxime",
+        "trade": "Ceforan, Cefotax, Cefotaxim, Claforan"
+      },
+      {
+        "generic": "Ceftazidime",
+        "trade": "Cefidime, Cefizim, ceftazime, Ceftidin, Fortum, Inazad, etc..., Kefadim, Sigmazidine"
+      },
+      {
+        "generic": "Cefepime",
+        "trade": "Cefedine, Cefipime, Maxipime, Wincef"
+      }
+    ],
+    "intermediate": [
+      {
+        "generic": "Meropenem",
+        "trade": "Meponem, Meronem, Meropen, Ronem"
+      },
+      {
+        "generic": "Linezolid",
+        "trade": "Averozolid, Linezolid, Linozid, Zyvox"
+      },
+      {
+        "generic": "Vancomycin",
+        "trade": "Celovan, Vancocin, Vancomix"
+      },
+      {
+        "generic": "Doxycycline",
+        "trade": "Doxydo, Doxymycin, Vibramycin"
+      }
+    ],
+    "resistant": [
+      {
+        "generic": "Azithromycin",
+        "trade": "Azitro, Zisukan, Zithromax"
+      },
+      {
+        "generic": "Clindamycin",
+        "trade": "Clindam, Dalacin C"
+      },
+      {
+        "generic": "Norfloxacin",
+        "trade": "Epinefron, Noracin, Norbactin"
+      }
+    ]
+  },
+  "only-resistant": {
+    "template_config": {
+      "unitName": "Bacteriology Unit",
+      "reportTitle": "2- Urine Culture & Sensitivity:",
+      "label2a": "2A- The bacterial count is ",
+      "label2bPrefix": "2B- Culture revealed the growth of ",
+      "label2bSuffix": ", which is:",
+      "sensPrefix": "* Sensitivity according to ",
+      "sensSuffix": " :-",
+      "colGeneric": "Generic Name (Scientific Name)",
+      "colTrade": "Trade Name (Commercial Name)",
+      "secSensitive": "Sensitive to",
+      "secIntermediate": "Intermediate to",
+      "secResistant": "Resistant to",
+      "footnote1": "Commercial names are listed alphabetically according to pharmaceutical Egyptian market, so far.",
+      "footnote2": "Sensitive antibiotics are listed according to their in-vitro potency on the isolated organism whereas intermediate & resistant antibiotics are listed alphabetically.",
+      "topMargin": 1.85,
+      "bottomMargin": 1.2,
+      "showDocHeader": true,
+      "docHeaderRight1": "مدير فرع منيا القمح",
+      "docHeaderRight2": "أ.د./ محمد حجاب",
+      "docHeaderRight3": "أستاذ الطفيليات الطبية",
+      "docHeaderLeft1": "رئيس مجلس الإدارة",
+      "docHeaderLeft2": "أ.د./ حسام الشرقاوي",
+      "docHeaderLeft3": "أستاذ الميكروبيولوجي والمناعة",
+      "medicalDirectorLabel": "Medical Director",
+      "medicalDirectorName": "D/. Mohamed Hegab",
+      "unitConsultantLabel": "Unit Consultant",
+      "unitConsultantName": "Dr. / Hosam Elsharkawy",
+      "footerAddress": "فرع منيا القمح: شارع سعد زغلول (امام موقف الاتوبيس) - تليفون وفاكس: (+2) 055 3662407 - محمول: (+2) 01065785553"
+    },
+    "patient": {
+      "title": "السيدة/",
+      "name": "سعاد",
+      "fullName": "السيدة/ سعاد",
+      "doctorTitle": "الأستاذ الدكتور/",
+      "doctorName": "",
+      "referredBy": "الأستاذ الدكتور/",
+      "labCode": "",
+      "age": "45",
+      "ageUnit": "Years",
+      "sex": "Female",
+      "ageAndSex": "45 Years, Female",
+      "dateSamplingRaw": "2026-12-01",
+      "dateReportRaw": "2026-12-02",
+      "dateSampling": "1/12/2026",
+      "dateReport": "2/12/2026"
+    },
+    "bacterial_count": ">105 organisms/ml of the same species",
+    "bacteria_name": "Acinetobacter baumannii",
+    "sensitivity_standard": "",
+    "comment": "",
+    "sensitive": [],
+    "intermediate": [],
+    "resistant": [
+      {
+        "generic": "Ceftriaxone",
+        "trade": "Cefaxone, Cefotrix, Mesporin, Oframax, Rocephin, Triaxone"
+      },
+      {
+        "generic": "Ciprofloxacin",
+        "trade": "Baflox, Cifran, Cipro, Ciprocin, Ciprofar, Miocen, Raniflox, Serviflox"
+      },
+      {
+        "generic": "Gentamicin",
+        "trade": "Garamycin."
+      }
+    ]
+  },
+  "count-10-4-to-10-5": {
+    "template_config": {
+      "unitName": "Bacteriology Unit",
+      "reportTitle": "2- Urine Culture & Sensitivity:",
+      "label2a": "2A- The bacterial count is ",
+      "label2bPrefix": "2B- Culture revealed the growth of ",
+      "label2bSuffix": ", which is:",
+      "sensPrefix": "* Sensitivity according to ",
+      "sensSuffix": " :-",
+      "colGeneric": "Generic Name (Scientific Name)",
+      "colTrade": "Trade Name (Commercial Name)",
+      "secSensitive": "Sensitive to",
+      "secIntermediate": "Intermediate to",
+      "secResistant": "Resistant to",
+      "footnote1": "Commercial names are listed alphabetically according to pharmaceutical Egyptian market, so far.",
+      "footnote2": "Sensitive antibiotics are listed according to their in-vitro potency on the isolated organism whereas intermediate & resistant antibiotics are listed alphabetically.",
+      "topMargin": 1.85,
+      "bottomMargin": 1.2,
+      "showDocHeader": true,
+      "docHeaderRight1": "مدير فرع منيا القمح",
+      "docHeaderRight2": "أ.د./ محمد حجاب",
+      "docHeaderRight3": "أستاذ الطفيليات الطبية",
+      "docHeaderLeft1": "رئيس مجلس الإدارة",
+      "docHeaderLeft2": "أ.د./ حسام الشرقاوي",
+      "docHeaderLeft3": "أستاذ الميكروبيولوجي والمناعة",
+      "medicalDirectorLabel": "Medical Director",
+      "medicalDirectorName": "D/. Mohamed Hegab",
+      "unitConsultantLabel": "Unit Consultant",
+      "unitConsultantName": "Dr. / Hosam Elsharkawy",
+      "footerAddress": "فرع منيا القمح: شارع سعد زغلول (امام موقف الاتوبيس) - تليفون وفاكس: (+2) 055 3662407 - محمول: (+2) 01065785553"
+    },
+    "patient": {
+      "title": "السيدة/",
+      "name": "فاطمة",
+      "fullName": "السيدة/ فاطمة",
+      "doctorTitle": "الأستاذ الدكتور/",
+      "doctorName": "",
+      "referredBy": "الأستاذ الدكتور/",
+      "labCode": "",
+      "age": "23",
+      "ageUnit": "Years",
+      "sex": "Female",
+      "ageAndSex": "23 Years, Female",
+      "dateSamplingRaw": "2026-12-01",
+      "dateReportRaw": "2026-12-02",
+      "dateSampling": "1/12/2026",
+      "dateReport": "2/12/2026"
+    },
+    "bacterial_count": "104 - 105 organisms/ml of the same species",
+    "bacteria_name": "Staphylococcus saprophyticus",
+    "sensitivity_standard": "",
+    "comment": "",
+    "sensitive": [
+      {
+        "generic": "Nitrofurantoin",
+        "trade": "Macrofuran, Uvamin"
+      }
+    ],
+    "intermediate": [],
+    "resistant": []
+  },
+  "non-significant-no-organism": {
+    "template_config": {
+      "unitName": "Bacteriology Unit",
+      "reportTitle": "2- Urine Culture & Sensitivity:",
+      "label2a": "2A- The bacterial count is ",
+      "label2bPrefix": "2B- Culture revealed the growth of ",
+      "label2bSuffix": ", which is:",
+      "sensPrefix": "* Sensitivity according to ",
+      "sensSuffix": " :-",
+      "colGeneric": "Generic Name (Scientific Name)",
+      "colTrade": "Trade Name (Commercial Name)",
+      "secSensitive": "Sensitive to",
+      "secIntermediate": "Intermediate to",
+      "secResistant": "Resistant to",
+      "footnote1": "Commercial names are listed alphabetically according to pharmaceutical Egyptian market, so far.",
+      "footnote2": "Sensitive antibiotics are listed according to their in-vitro potency on the isolated organism whereas intermediate & resistant antibiotics are listed alphabetically.",
+      "topMargin": 1.85,
+      "bottomMargin": 1.2,
+      "showDocHeader": true,
+      "docHeaderRight1": "مدير فرع منيا القمح",
+      "docHeaderRight2": "أ.د./ محمد حجاب",
+      "docHeaderRight3": "أستاذ الطفيليات الطبية",
+      "docHeaderLeft1": "رئيس مجلس الإدارة",
+      "docHeaderLeft2": "أ.د./ حسام الشرقاوي",
+      "docHeaderLeft3": "أستاذ الميكروبيولوجي والمناعة",
+      "medicalDirectorLabel": "Medical Director",
+      "medicalDirectorName": "D/. Mohamed Hegab",
+      "unitConsultantLabel": "Unit Consultant",
+      "unitConsultantName": "Dr. / Hosam Elsharkawy",
+      "footerAddress": "فرع منيا القمح: شارع سعد زغلول (امام موقف الاتوبيس) - تليفون وفاكس: (+2) 055 3662407 - محمول: (+2) 01065785553"
+    },
+    "patient": {
+      "title": "السيدة/",
+      "name": "منة",
+      "fullName": "السيدة/ منة",
+      "doctorTitle": "الأستاذ الدكتور/",
+      "doctorName": "",
+      "referredBy": "الأستاذ الدكتور/",
+      "labCode": "",
+      "age": "19",
+      "ageUnit": "Years",
+      "sex": "Female",
+      "ageAndSex": "19 Years, Female",
+      "dateSamplingRaw": "2026-12-01",
+      "dateReportRaw": "2026-12-02",
+      "dateSampling": "1/12/2026",
+      "dateReport": "2/12/2026"
+    },
+    "bacterial_count": "<104 organisms/ml (Non-significant bacteriuria)",
+    "bacteria_name": "",
+    "sensitivity_standard": "",
+    "comment": "",
+    "sensitive": [],
+    "intermediate": [],
+    "resistant": []
+  },
+  "free-text-count": {
+    "template_config": {
+      "unitName": "Bacteriology Unit",
+      "reportTitle": "2- Urine Culture & Sensitivity:",
+      "label2a": "2A- The bacterial count is ",
+      "label2bPrefix": "2B- Culture revealed the growth of ",
+      "label2bSuffix": ", which is:",
+      "sensPrefix": "* Sensitivity according to ",
+      "sensSuffix": " :-",
+      "colGeneric": "Generic Name (Scientific Name)",
+      "colTrade": "Trade Name (Commercial Name)",
+      "secSensitive": "Sensitive to",
+      "secIntermediate": "Intermediate to",
+      "secResistant": "Resistant to",
+      "footnote1": "Commercial names are listed alphabetically according to pharmaceutical Egyptian market, so far.",
+      "footnote2": "Sensitive antibiotics are listed according to their in-vitro potency on the isolated organism whereas intermediate & resistant antibiotics are listed alphabetically.",
+      "topMargin": 1.85,
+      "bottomMargin": 1.2,
+      "showDocHeader": true,
+      "docHeaderRight1": "مدير فرع منيا القمح",
+      "docHeaderRight2": "أ.د./ محمد حجاب",
+      "docHeaderRight3": "أستاذ الطفيليات الطبية",
+      "docHeaderLeft1": "رئيس مجلس الإدارة",
+      "docHeaderLeft2": "أ.د./ حسام الشرقاوي",
+      "docHeaderLeft3": "أستاذ الميكروبيولوجي والمناعة",
+      "medicalDirectorLabel": "Medical Director",
+      "medicalDirectorName": "D/. Mohamed Hegab",
+      "unitConsultantLabel": "Unit Consultant",
+      "unitConsultantName": "Dr. / Hosam Elsharkawy",
+      "footerAddress": "فرع منيا القمح: شارع سعد زغلول (امام موقف الاتوبيس) - تليفون وفاكس: (+2) 055 3662407 - محمول: (+2) 01065785553"
+    },
+    "patient": {
+      "title": "MR",
+      "name": "Omar",
+      "fullName": "MR Omar",
+      "doctorTitle": "الأستاذ الدكتور/",
+      "doctorName": "",
+      "referredBy": "الأستاذ الدكتور/",
+      "labCode": "",
+      "age": "33",
+      "ageUnit": "Years",
+      "sex": "Male",
+      "ageAndSex": "33 Years, Male",
+      "dateSamplingRaw": "2026-12-01",
+      "dateReportRaw": "2026-12-02",
+      "dateSampling": "1/12/2026",
+      "dateReport": "2/12/2026"
+    },
+    "bacterial_count": "More than 100,000 CFU/ml",
+    "bacteria_name": "E. coli",
+    "sensitivity_standard": "",
+    "comment": "",
+    "sensitive": [
+      {
+        "generic": "Fosfomycin",
+        "trade": "Fosfocina, Monuril, Uro-Fosfomycin"
+      }
+    ],
+    "intermediate": [],
+    "resistant": []
+  },
+  "arabic-comment": {
+    "template_config": {
+      "unitName": "Bacteriology Unit",
+      "reportTitle": "2- Urine Culture & Sensitivity:",
+      "label2a": "2A- The bacterial count is ",
+      "label2bPrefix": "2B- Culture revealed the growth of ",
+      "label2bSuffix": ", which is:",
+      "sensPrefix": "* Sensitivity according to ",
+      "sensSuffix": " :-",
+      "colGeneric": "Generic Name (Scientific Name)",
+      "colTrade": "Trade Name (Commercial Name)",
+      "secSensitive": "Sensitive to",
+      "secIntermediate": "Intermediate to",
+      "secResistant": "Resistant to",
+      "footnote1": "Commercial names are listed alphabetically according to pharmaceutical Egyptian market, so far.",
+      "footnote2": "Sensitive antibiotics are listed according to their in-vitro potency on the isolated organism whereas intermediate & resistant antibiotics are listed alphabetically.",
+      "topMargin": 1.85,
+      "bottomMargin": 1.2,
+      "showDocHeader": true,
+      "docHeaderRight1": "مدير فرع منيا القمح",
+      "docHeaderRight2": "أ.د./ محمد حجاب",
+      "docHeaderRight3": "أستاذ الطفيليات الطبية",
+      "docHeaderLeft1": "رئيس مجلس الإدارة",
+      "docHeaderLeft2": "أ.د./ حسام الشرقاوي",
+      "docHeaderLeft3": "أستاذ الميكروبيولوجي والمناعة",
+      "medicalDirectorLabel": "Medical Director",
+      "medicalDirectorName": "D/. Mohamed Hegab",
+      "unitConsultantLabel": "Unit Consultant",
+      "unitConsultantName": "Dr. / Hosam Elsharkawy",
+      "footerAddress": "فرع منيا القمح: شارع سعد زغلول (امام موقف الاتوبيس) - تليفون وفاكس: (+2) 055 3662407 - محمول: (+2) 01065785553"
+    },
+    "patient": {
+      "title": "السيدة/",
+      "name": "رانيا",
+      "fullName": "السيدة/ رانيا",
+      "doctorTitle": "الأستاذ الدكتور/",
+      "doctorName": "",
+      "referredBy": "الأستاذ الدكتور/",
+      "labCode": "",
+      "age": "38",
+      "ageUnit": "Years",
+      "sex": "Female",
+      "ageAndSex": "38 Years, Female",
+      "dateSamplingRaw": "2026-12-01",
+      "dateReportRaw": "2026-12-02",
+      "dateSampling": "1/12/2026",
+      "dateReport": "2/12/2026"
+    },
+    "bacterial_count": ">105 organisms/ml of the same species",
+    "bacteria_name": "E. coli",
+    "sensitivity_standard": "",
+    "comment": "يرجى إعادة التحليل بعد انتهاء العلاج.\nThis is a case of bacteruria without significant pyuria.",
+    "sensitive": [
+      {
+        "generic": "Fosfomycin",
+        "trade": "Fosfocina, Monuril, Uro-Fosfomycin"
+      }
+    ],
+    "intermediate": [],
+    "resistant": []
+  },
+  "letterhead-off-margins": {
+    "template_config": {
+      "unitName": "Bacteriology Unit",
+      "reportTitle": "2- Urine Culture & Sensitivity:",
+      "label2a": "2A- The bacterial count is ",
+      "label2bPrefix": "2B- Culture revealed the growth of ",
+      "label2bSuffix": ", which is:",
+      "sensPrefix": "* Sensitivity according to ",
+      "sensSuffix": " :-",
+      "colGeneric": "Generic Name (Scientific Name)",
+      "colTrade": "Trade Name (Commercial Name)",
+      "secSensitive": "Sensitive to",
+      "secIntermediate": "Intermediate to",
+      "secResistant": "Resistant to",
+      "footnote1": "Commercial names are listed alphabetically according to pharmaceutical Egyptian market, so far.",
+      "footnote2": "Sensitive antibiotics are listed according to their in-vitro potency on the isolated organism whereas intermediate & resistant antibiotics are listed alphabetically.",
+      "topMargin": 1,
+      "bottomMargin": 0.8,
+      "showDocHeader": false,
+      "docHeaderRight1": "مدير فرع منيا القمح",
+      "docHeaderRight2": "أ.د./ محمد حجاب",
+      "docHeaderRight3": "أستاذ الطفيليات الطبية",
+      "docHeaderLeft1": "رئيس مجلس الإدارة",
+      "docHeaderLeft2": "أ.د./ حسام الشرقاوي",
+      "docHeaderLeft3": "أستاذ الميكروبيولوجي والمناعة",
+      "medicalDirectorLabel": "Medical Director",
+      "medicalDirectorName": "D/. Mohamed Hegab",
+      "unitConsultantLabel": "Unit Consultant",
+      "unitConsultantName": "Dr. / Hosam Elsharkawy",
+      "footerAddress": "فرع منيا القمح: شارع سعد زغلول (امام موقف الاتوبيس) - تليفون وفاكس: (+2) 055 3662407 - محمول: (+2) 01065785553"
+    },
+    "patient": {
+      "title": "السيدة/",
+      "name": "سلمى",
+      "fullName": "السيدة/ سلمى",
+      "doctorTitle": "الأستاذ الدكتور/",
+      "doctorName": "",
+      "referredBy": "الأستاذ الدكتور/",
+      "labCode": "",
+      "age": "50",
+      "ageUnit": "Years",
+      "sex": "Female",
+      "ageAndSex": "50 Years, Female",
+      "dateSamplingRaw": "2026-12-01",
+      "dateReportRaw": "2026-12-02",
+      "dateSampling": "1/12/2026",
+      "dateReport": "2/12/2026"
+    },
+    "bacterial_count": ">105 organisms/ml of the same species",
+    "bacteria_name": "E. coli",
+    "sensitivity_standard": "",
+    "comment": "",
+    "sensitive": [
+      {
+        "generic": "Amikacin",
+        "trade": "Amikin"
+      }
+    ],
+    "intermediate": [],
+    "resistant": []
+  },
+  "custom-wording": {
+    "template_config": {
+      "unitName": "Microbiology Lab",
+      "reportTitle": "3- Urine Culture:",
+      "label2a": "2A- The bacterial count is ",
+      "label2bPrefix": "2B- Culture revealed the growth of ",
+      "label2bSuffix": ", which is:",
+      "sensPrefix": "* Sensitivity according to ",
+      "sensSuffix": " :-",
+      "colGeneric": "Generic Name (Scientific Name)",
+      "colTrade": "Brand names",
+      "secSensitive": "Susceptible to",
+      "secIntermediate": "Intermediate to",
+      "secResistant": "Not susceptible to",
+      "footnote1": "Brands are listed A to Z.",
+      "footnote2": "Sensitive antibiotics are listed according to their in-vitro potency on the isolated organism whereas intermediate & resistant antibiotics are listed alphabetically.",
+      "topMargin": 1.85,
+      "bottomMargin": 1.2,
+      "showDocHeader": true,
+      "docHeaderRight1": "مدير فرع منيا القمح",
+      "docHeaderRight2": "أ.د./ محمد حجاب",
+      "docHeaderRight3": "أستاذ الطفيليات الطبية",
+      "docHeaderLeft1": "رئيس مجلس الإدارة",
+      "docHeaderLeft2": "أ.د./ حسام الشرقاوي",
+      "docHeaderLeft3": "أستاذ الميكروبيولوجي والمناعة",
+      "medicalDirectorLabel": "Medical Director",
+      "medicalDirectorName": "Dr. Example",
+      "unitConsultantLabel": "Unit Consultant",
+      "unitConsultantName": "Dr. Sample",
+      "footerAddress": "العنوان: شارع التجربة - تليفون 0123"
+    },
+    "patient": {
+      "title": "السيدة/",
+      "name": "هالة",
+      "fullName": "السيدة/ هالة",
+      "doctorTitle": "الأستاذ الدكتور/",
+      "doctorName": "",
+      "referredBy": "الأستاذ الدكتور/",
+      "labCode": "",
+      "age": "61",
+      "ageUnit": "Years",
+      "sex": "Female",
+      "ageAndSex": "61 Years, Female",
+      "dateSamplingRaw": "2026-12-01",
+      "dateReportRaw": "2026-12-02",
+      "dateSampling": "1/12/2026",
+      "dateReport": "2/12/2026"
+    },
+    "bacterial_count": ">105 organisms/ml of the same species",
+    "bacteria_name": "E. coli",
+    "sensitivity_standard": "CLSI",
+    "comment": "",
+    "sensitive": [
+      {
+        "generic": "Amikacin",
+        "trade": "Amikin"
+      }
+    ],
+    "intermediate": [
+      {
+        "generic": "Gentamicin",
+        "trade": "Garamycin."
+      }
+    ],
+    "resistant": [
+      {
+        "generic": "Ampicillin",
+        "trade": "Ampicillin, Epicocillin"
+      }
+    ]
+  },
+  "free-text-antibiotic": {
+    "template_config": {
+      "unitName": "Bacteriology Unit",
+      "reportTitle": "2- Urine Culture & Sensitivity:",
+      "label2a": "2A- The bacterial count is ",
+      "label2bPrefix": "2B- Culture revealed the growth of ",
+      "label2bSuffix": ", which is:",
+      "sensPrefix": "* Sensitivity according to ",
+      "sensSuffix": " :-",
+      "colGeneric": "Generic Name (Scientific Name)",
+      "colTrade": "Trade Name (Commercial Name)",
+      "secSensitive": "Sensitive to",
+      "secIntermediate": "Intermediate to",
+      "secResistant": "Resistant to",
+      "footnote1": "Commercial names are listed alphabetically according to pharmaceutical Egyptian market, so far.",
+      "footnote2": "Sensitive antibiotics are listed according to their in-vitro potency on the isolated organism whereas intermediate & resistant antibiotics are listed alphabetically.",
+      "topMargin": 1.85,
+      "bottomMargin": 1.2,
+      "showDocHeader": true,
+      "docHeaderRight1": "مدير فرع منيا القمح",
+      "docHeaderRight2": "أ.د./ محمد حجاب",
+      "docHeaderRight3": "أستاذ الطفيليات الطبية",
+      "docHeaderLeft1": "رئيس مجلس الإدارة",
+      "docHeaderLeft2": "أ.د./ حسام الشرقاوي",
+      "docHeaderLeft3": "أستاذ الميكروبيولوجي والمناعة",
+      "medicalDirectorLabel": "Medical Director",
+      "medicalDirectorName": "D/. Mohamed Hegab",
+      "unitConsultantLabel": "Unit Consultant",
+      "unitConsultantName": "Dr. / Hosam Elsharkawy",
+      "footerAddress": "فرع منيا القمح: شارع سعد زغلول (امام موقف الاتوبيس) - تليفون وفاكس: (+2) 055 3662407 - محمول: (+2) 01065785553"
+    },
+    "patient": {
+      "title": "السيدة/",
+      "name": "كريم",
+      "fullName": "السيدة/ كريم",
+      "doctorTitle": "الأستاذ الدكتور/",
+      "doctorName": "",
+      "referredBy": "الأستاذ الدكتور/",
+      "labCode": "",
+      "age": "40",
+      "ageUnit": "Years",
+      "sex": "Male",
+      "ageAndSex": "40 Years, Male",
+      "dateSamplingRaw": "2026-12-01",
+      "dateReportRaw": "2026-12-02",
+      "dateSampling": "1/12/2026",
+      "dateReport": "2/12/2026"
+    },
+    "bacterial_count": ">105 organisms/ml of the same species",
+    "bacteria_name": "Citrobacter freundii",
+    "sensitivity_standard": "",
+    "comment": "",
+    "sensitive": [
+      {
+        "generic": "Labcustomcillin",
+        "trade": ""
+      },
+      {
+        "generic": "Newmycin",
+        "trade": "Brandone, Brandtwo"
+      }
+    ],
+    "intermediate": [],
+    "resistant": []
+  },
+  "xml-special-chars": {
+    "template_config": {
+      "unitName": "Bacteriology Unit",
+      "reportTitle": "2- Urine Culture & Sensitivity:",
+      "label2a": "2A- The bacterial count is ",
+      "label2bPrefix": "2B- Culture revealed the growth of ",
+      "label2bSuffix": ", which is:",
+      "sensPrefix": "* Sensitivity according to ",
+      "sensSuffix": " :-",
+      "colGeneric": "Generic Name (Scientific Name)",
+      "colTrade": "Trade Name (Commercial Name)",
+      "secSensitive": "Sensitive to",
+      "secIntermediate": "Intermediate to",
+      "secResistant": "Resistant to",
+      "footnote1": "Commercial names are listed alphabetically according to pharmaceutical Egyptian market, so far.",
+      "footnote2": "Sensitive antibiotics are listed according to their in-vitro potency on the isolated organism whereas intermediate & resistant antibiotics are listed alphabetically.",
+      "topMargin": 1.85,
+      "bottomMargin": 1.2,
+      "showDocHeader": true,
+      "docHeaderRight1": "مدير فرع منيا القمح",
+      "docHeaderRight2": "أ.د./ محمد حجاب",
+      "docHeaderRight3": "أستاذ الطفيليات الطبية",
+      "docHeaderLeft1": "رئيس مجلس الإدارة",
+      "docHeaderLeft2": "أ.د./ حسام الشرقاوي",
+      "docHeaderLeft3": "أستاذ الميكروبيولوجي والمناعة",
+      "medicalDirectorLabel": "Medical Director",
+      "medicalDirectorName": "D/. Mohamed Hegab",
+      "unitConsultantLabel": "Unit Consultant",
+      "unitConsultantName": "Dr. / Hosam Elsharkawy",
+      "footerAddress": "فرع منيا القمح: شارع سعد زغلول (امام موقف الاتوبيس) - تليفون وفاكس: (+2) 055 3662407 - محمول: (+2) 01065785553"
+    },
+    "patient": {
+      "title": "Ms.",
+      "name": "A & B <test> \"quoted\"",
+      "fullName": "Ms. A & B <test> \"quoted\"",
+      "doctorTitle": "الأستاذ الدكتور/",
+      "doctorName": "",
+      "referredBy": "الأستاذ الدكتور/",
+      "labCode": "12/34 & 5",
+      "age": "30",
+      "ageUnit": "Years",
+      "sex": "Female",
+      "ageAndSex": "30 Years, Female",
+      "dateSamplingRaw": "2026-12-01",
+      "dateReportRaw": "2026-12-02",
+      "dateSampling": "1/12/2026",
+      "dateReport": "2/12/2026"
+    },
+    "bacterial_count": ">105 organisms/ml of the same species",
+    "bacteria_name": "E. coli <ESBL> & \"MDR\"",
+    "sensitivity_standard": "CLSI & EUCAST",
+    "comment": "Use < 5 days & > 2 doses.",
+    "sensitive": [
+      {
+        "generic": "Drug <A> & B",
+        "trade": "Brand \"One\" & <Two>"
+      }
+    ],
+    "intermediate": [],
+    "resistant": []
+  },
+  "browser-verified-custom-stationery": {
+    "template_config": {
+      "unitName": "Custom Microbiology Unit",
+      "reportTitle": "2- Urine Culture & Sensitivity:",
+      "label2a": "2A- The bacterial count is ",
+      "label2bPrefix": "2B- Culture revealed the growth of ",
+      "label2bSuffix": ", which is:",
+      "sensPrefix": "* Sensitivity according to ",
+      "sensSuffix": " :-",
+      "colGeneric": "Generic Name (Scientific Name)",
+      "colTrade": "Trade Name (Commercial Name)",
+      "secSensitive": "Sensitive to",
+      "secIntermediate": "Intermediate to",
+      "secResistant": "Resistant to",
+      "footnote1": "Commercial names are listed alphabetically according to pharmaceutical Egyptian market, so far.",
+      "footnote2": "Sensitive antibiotics are listed according to their in-vitro potency on the isolated organism whereas intermediate & resistant antibiotics are listed alphabetically.",
+      "topMargin": 1.5,
+      "bottomMargin": 1.2,
+      "showDocHeader": true,
+      "docHeaderRight1": "مدير فرع منيا القمح",
+      "docHeaderRight2": "أ.د./ محمد حجاب",
+      "docHeaderRight3": "أستاذ الطفيليات الطبية",
+      "docHeaderLeft1": "رئيس مجلس الإدارة",
+      "docHeaderLeft2": "أ.د./ حسام الشرقاوي",
+      "docHeaderLeft3": "أستاذ الميكروبيولوجي والمناعة",
+      "medicalDirectorLabel": "Medical Director",
+      "medicalDirectorName": "Dr. Test Name",
+      "unitConsultantLabel": "Unit Consultant",
+      "unitConsultantName": "Dr. / Hosam Elsharkawy",
+      "footerAddress": "فرع منيا القمح: شارع سعد زغلول (امام موقف الاتوبيس) - تليفون وفاكس: (+2) 055 3662407 - محمول: (+2) 01065785553"
+    },
+    "patient": {
+      "title": "السيدة/",
+      "name": "منى أحمد",
+      "fullName": "السيدة/ منى أحمد",
+      "doctorTitle": "الأستاذ الدكتور/",
+      "doctorName": "سامح يوسف",
+      "referredBy": "الأستاذ الدكتور/ سامح يوسف",
+      "labCode": "123/45",
+      "age": "34",
+      "ageUnit": "Years",
+      "sex": "Female",
+      "ageAndSex": "34 Years, Female",
+      "dateSamplingRaw": "2026-12-01",
+      "dateReportRaw": "2026-12-02",
+      "dateSampling": "1/12/2026",
+      "dateReport": "2/12/2026"
+    },
+    "bacterial_count": ">105 organisms/ml of the same species",
+    "bacteria_name": "Testella labensis",
+    "sensitivity_standard": "CLSI",
+    "comment": "Repeat test.",
+    "sensitive": [
+      {
+        "generic": "Spiramycin",
+        "trade": "Rovamycine"
+      },
+      {
+        "generic": "Amikacin",
+        "trade": "Amikin, Zeta-Test Brand"
+      },
+      {
+        "generic": "Labcustomcillin",
+        "trade": "Customax"
+      }
+    ],
+    "intermediate": [
+      {
+        "generic": "Amoxicillin/Clavulanic acid",
+        "trade": "Amoxilanic, Augementin, Curam, Deltaclav, E-Moxclav, Hibiotic, Magnabiotic, Megamox."
+      }
+    ],
+    "resistant": [
+      {
+        "generic": "Ciprofloxacin",
+        "trade": "Baflox, Cifran, Cipro, Ciprocin, Ciprofar, Miocen, Raniflox, Serviflox"
+      }
+    ]
+  }
+}
